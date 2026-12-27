@@ -1,0 +1,3 @@
+*.lean text eol=lf
+*.sh text eol=lf
+Vendor/** text eol=lf linguist-vendored

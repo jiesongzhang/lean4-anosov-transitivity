@@ -1,0 +1,25 @@
+name = "oneSidedTransitivity"
+version = "0.2.0"
+defaultTargets = ["OneSided"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[require]]
+name = "smoothDynamics"
+git = "https://github.com/jiesongzhang/lean4-smooth-dynamics.git"
+rev = "a7f62edfdee7e7bb3ad503aa006a14873ed0be57"
+
+[[lean_lib]]
+name = "OneSided"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "TauCeti"
+srcDir = "Vendor"
+
+[[lean_lib]]
+name = "PaperLib"
+srcDir = "Vendor"
