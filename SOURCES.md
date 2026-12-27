@@ -2,6 +2,12 @@
 
 This inventory distinguishes the proofs used by the build from results checked for possible reuse. The searches covered relevant Mathlib files, public Lean projects on GitHub and the two periodic approximation papers. A negative search result records the scope of this review.
 
+## Direct theorem and optional imports
+
+[Equation (1.1)](OneSided/Subexponential.lean) is an independent entry point. The fixed-time supremum is attained by compactness. Its running maximum inherits the uniform upper bound by [Subexp.envelope](OneSided/Growth.lean). This direction uses neither subadditivity nor ergodic theory. For the equivalent single-length and arithmetic subsequence tests, [Mathlib’s Fekete lemma](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Subadditive.lean#L109-L162) gives the limit of the normalized logarithm.
+
+The [standalone test](CheckEq11.lean) checks the import boundary. The references below to PaperLib, TauCeti, Lyapunov theory, recurrence, closing and periodic approximation concern the optional route to (1.1).
+
 ## Sources used by the build
 
 | Source | Result used here | Where it enters |
@@ -14,13 +20,13 @@ This inventory distinguishes the proofs used by the build from results checked f
 | [SmoothDynamics](https://github.com/jiesongzhang/lean4-smooth-dynamics/blob/a7f62edfdee7e7bb3ad503aa006a14873ed0be57/SmoothDynamics/JacobianDistortion.lean) | `JacobianSample.compare` | [Rescale](OneSided/Rescale.lean) compares two speed samples to a common center Jacobian. The Hölder and singular-value constructors are available to build the samples. |
 | [Mathlib Jacobian](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Function/Jacobian.lean#L1184) | Image formula for an injective differentiable restriction | [ChangeOfVariables](OneSided/ChangeOfVariables.lean) combines this with the inverse function theorem and Lindelöf to construct `BranchChange` from chart data. This is a separate constructor for the volume hypotheses. |
 
-The [upstream inventory](Vendor/README.md) gives exact Lean 4.36.0 revisions, checksums and licenses for the 21 PaperLib and TauCeti files. The two entry modules and every non-Mathlib import they need are kept unchanged. This avoids importing an entire collection of unrelated papers. The main theorem audit checks that both entry theorems occur in the proof term.
+The [upstream inventory](Vendor/README.md) gives exact Lean 4.36.0 revisions, checksums and licenses for the 21 PaperLib and TauCeti files. The two entry modules and every non-Mathlib import they need are kept unchanged. This avoids importing an entire collection of unrelated papers. The audit of the detection proof checks that both entry theorems occur in its proof term. [Tempered](OneSided/Tempered.lean) also uses the pointwise ergodic theorem already included among these files.
 
 Other sources considered for the ergodic step include the [CantorSzemeredi decomposition](https://github.com/lacey-gatech/CantorSzemeredi/blob/d443965bcfc693d1b5d8bc72696c82e934a7b5ca/CantorSzemeredi/Proof/ErgodicDecomposition.lean), [TauCeti's later decomposition](https://github.com/TauCetiProject/TauCeti/blob/017645e1e702a05c75900a92601120c608b8fde3/TauCeti/Probability/Ergodic/Decomposition.lean) and the [ergodic form of Kingman's theorem](https://github.com/marcmorningstar/lean4-ergodic-theory/blob/ae16fa3851e3ff46b64d05e3a2639662ece39863/ErgodicTheory/Ergodic/Kingman/Convergence.lean). PaperLib supplies both required results in one toolchain and gives the invariant limit for a general invariant probability.
 
 ## Orbit brackets, closing and periodic approximation
 
-The relevant target is `Cocycle.PeriodicApproximation` in `OneSided.PaperLib`. Given the almost-sure rate of log distortion for one ergodic probability and any positive tolerance, it asks for a single positive-period orbit whose **asymptotic return rate** is within that tolerance. Density of periodic points or approximation of a finite orbit segment alone does not imply this statement. I found no theorem with this conclusion for general Anosov derivatives in the sources below.
+The strongest optional input here is `Cocycle.PeriodicApproximation` in `OneSided.PaperLib`. Given the almost-sure rate of log distortion for one ergodic probability and any positive tolerance, it asks for a single positive-period orbit whose **asymptotic return rate** is within that tolerance. Density of periodic points or approximation of a finite orbit segment alone does not imply this statement. I found no theorem with this conclusion for general Anosov derivatives in the sources below.
 
 ### Geometric inputs
 
@@ -39,7 +45,11 @@ For the paper's derivative, [Wang and Sun, Theorem 1.1](https://arxiv.org/pdf/19
 
 ### What the qualitative argument needs
 
-[Detection](OneSided/Detection.lean) only asks whether a positive ergodic gap produces **some** positive periodic gap. A second sufficient criterion uses [cyclic shadowing and contracting orbit cores](OneSided/Closing.lean) to obtain exponential orbit tracking. [RegularReturns](OneSided/RegularReturns.lean) applies recurrence and [a finite cone test for conjugation](OneSided/Cone.lean) to produce the periodic witness. The remaining hypothesis `Cocycle.ConeBlocks` asks for a positive-measure block on which all sufficiently long near returns have the cone estimates on exponentially close segments. Building the block from a measurable splitting, adapted norms, Hölder estimates and control of their variation is still open in this development. No theorem about periodic exponents is inferred just from shadowing.
+[Detection](OneSided/Detection.lean) only asks whether a positive ergodic gap produces **some** positive periodic gap. A second sufficient criterion uses [cyclic shadowing and contracting orbit cores](OneSided/Closing.lean) to obtain exponential orbit tracking. [RegularReturns](OneSided/RegularReturns.lean) applies recurrence and [a finite cone test for conjugation](OneSided/Cone.lean) to produce the periodic witness. That route uses `Cocycle.ConeBlocks` on all tracking segments.
+
+[FromSplitting](OneSided/FromSplitting.lean) supplies the periodic witness directly under a projection form of the two-sided multiplicative ergodic theorem. It does not assert `ConeBlocks` for arbitrary nonperiodic segments. In local frames the terminal isometry is identified with the initial isometry by periodicity and a common measurable chart label. The proof uses [adapted norms](OneSided/EnvelopeNorm.lean), [two-sided tempering](OneSided/Tempered.lean), [block selection](OneSided/BlockSelection.lean), [Hölder comparison](OneSided/Comparison.lean) and [cone transport](OneSided/ShadowCone.lean).
+
+The closest candidate for the remaining input is [`ErgodicTheory.oseledets_splitting`](https://github.com/marcmorningstar/lean4-ergodic-theory/blob/ae16fa3851e3ff46b64d05e3a2639662ece39863/ErgodicTheory/TwoSided/Splitting.lean#L631-L657), which supplies measurable Euclidean subspaces and both growth limits. [NormedSpace.lean](https://github.com/marcmorningstar/lean4-ergodic-theory/blob/ae16fa3851e3ff46b64d05e3a2639662ece39863/ErgodicTheory/Lyapunov/NormedSpace.lean) handles several coordinate changes. Neither file is imported. A bridge would need to transport the matrix products and vector limits to the endomorphism space and construct measurable projections along the other bands. The orthogonal projections onto the separate subspaces need not themselves be equivariant.
 
 ## Geometric analysis
 

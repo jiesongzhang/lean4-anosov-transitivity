@@ -11,8 +11,8 @@ public import Mathlib.Dynamics.Ergodic.Conservative
 Poincaré recurrence is applied to the intersections of the block with a
 countable basis. This gives simultaneous return to the block and the desired
 small ambient ball, after an arbitrary minimum time. The cone hypothesis is
-a finite-segment statement on the block. Constructing such blocks for a
-Hölder cocycle with a positive gap requires further work.
+a finite-segment statement on the block. The alternative in
+`FromSplitting` only needs cone estimates along periodic tracking orbits.
 -/
 
 @[expose] public section

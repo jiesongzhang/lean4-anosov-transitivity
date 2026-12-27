@@ -178,4 +178,17 @@ theorem short_track_times {θ H ξ η C : ℝ} (hθ : 0 < θ) (hθ' : θ < 1)
           (add_le_add (add_le_add le_rfl (mul_le_mul_of_nonneg_right hm' hlogH)) le_rfl) hq.le
       _ = _ := by ring
 
+/-- The original envelope sampled at multiples of N controls all
+segments for the iterated system. -/
+theorem Subexp.iterate {D : ℕ → ℝ} (hs : Subexp D) (N : ℕ) : Subexp (fun j => D (N * j)) := by
+  intro δ hδ
+  obtain ⟨A, hA⟩ := hs (δ / ((N : ℝ) + 1)) (by positivity)
+  refine ⟨A, fun j => (hA (N * j)).trans ?_⟩
+  rw [Nat.cast_mul, ← mul_assoc]
+  have hdiv : δ / ((N : ℝ) + 1) * N ≤ δ := by
+    apply (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one)
+      (by positivity : 0 ≤ δ / ((N : ℝ) + 1))).trans
+    rw [div_mul_cancel₀ _ (by positivity)]
+  exact add_le_add le_rfl (mul_le_mul_of_nonneg_right hdiv (Nat.cast_nonneg _))
+
 end OneSided

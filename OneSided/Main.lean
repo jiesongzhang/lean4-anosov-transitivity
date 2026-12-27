@@ -2,7 +2,7 @@ module
 
 public import OneSided.Transitivity
 public import OneSided.LeastPeriod
-public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import OneSided.Subexponential
 
 /-!
 # Transitivity from the moduli of periodic returns
@@ -20,16 +20,6 @@ namespace OneSided
 variable {M E : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E]
   {f : M ≃ₜ M} (C : Cocycle (⇑f) E)
-
-/-- Geometric inputs for a fixed positive iterate. The hypotheses describe
-local plaques, volume comparison data, and the geometry of short holonomies.
-They have to be instantiated separately for the smooth problem. -/
-structure GeometricInputs where
-  dimension : 2 ≤ Module.finrank ℝ E
-  N : ℕ
-  positive : 0 < N
-  spectral : Spectral (power f N)
-  leaves : LeafGeometry (power f N) (Module.finrank ℝ E) (fun j => C.envelope (N * j))
 
 /-- Conditional form of the mixing conclusion of Theorem A. No rates of
 different periodic points are compared. -/

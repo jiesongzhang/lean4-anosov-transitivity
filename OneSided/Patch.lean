@@ -1,7 +1,7 @@
 module
 
 public import OneSided.Rescale
-public import OneSided.Cocycle
+public import OneSided.Distortion
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.Congr
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic

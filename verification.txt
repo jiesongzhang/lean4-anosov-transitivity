@@ -6,7 +6,30 @@ The checked-in Lake manifest uses Git URLs and commit revisions.
 The theorems are conditional. See README.md for the remaining inputs.
 
 Build and audit
-Build completed successfully (6735 jobs).
+Build completed successfully (6785 jobs).
+OneSided.open_sets_of_eq11 {M E : Type} [MetricSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompactSpace M]
+  [ConnectedSpace M] {f : M ≃ₜ M} (C : Cocycle (⇑f) E) (geometry : GeometricInputs C) (h : C.Equation11) (U V : Set M)
+  (hu : IsOpen U) (u : U.Nonempty) (hv : IsOpen V) (v : V.Nonempty) : ∃ N, ∀ n ≥ N, ∃ x ∈ U, (⇑f)^[n] x ∈ V
+OneSided.mixing_of_intrinsic_eq11 {M : Type} {V : M → Type} [(x : M) → NormedAddCommGroup (V x)]
+  [(x : M) → NormedSpace ℝ (V x)] [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  (C : FiberCocycle (⇑f) V) {d N : ℕ} (hN : 0 < N) (s : Spectral (power f N))
+  (leaves : LeafGeometry (power f N) d fun j => C.envelope (N * j)) (h : C.Equation11) : Mixing ⇑f
+'OneSided.mixing_of_intrinsic_eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.mixing_of_fiber_eq11 {M : Type} {V : M → Type} [(x : M) → NormedAddCommGroup (V x)]
+  [(x : M) → NormedSpace ℝ (V x)] [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M} {E : Type}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] (C : FiberCocycle (⇑f) V) (J : (x : M) → V x ≃ₗᵢ[ℝ] E)
+  (geometry : GeometricInputs (C.framed J)) (h : C.Equation11) : Mixing ⇑f
+'OneSided.mixing_of_fiber_eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.mixing_of_inverse_eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Cocycle.FrameChange.equation11_iff_of_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Cocycle.equation11_iff_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Cocycle.equation11_of_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.transitive_of_splitting {M E : Type} [MetricSpace M] [CompactSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [Nontrivial E] [FiniteDimensional ℝ E] {f : M ≃ₜ M} (C : Cocycle (⇑f) E) {γ ε τ : ℝ} [ConnectedSpace M]
+  (m : C.MeasurableSteps) (splits : C.HasSplittings m) (H : C.HolderFrames) (cores : ContractingCores f γ ε τ)
+  (shadow : CyclicShadowing ⇑f) (geometry : GeometricInputs C) (periodic : C.leastPeriodModuli) : Transitive ⇑f
+'OneSided.transitive_of_splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Cocycle.equation11_of_globalHolder' depends on axioms: [propext, Classical.choice, Quot.sound]
 OneSided.transitive_of_detection {M E : Type} [MetricSpace M] [CompactSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Nontrivial E] [ConnectedSpace M] {f : M ≃ₜ M} (C : Cocycle (⇑f) E) (h : DetectsPositiveGaps (⇑f) C.logDist)
   (geometry : GeometricInputs C) (periodic : C.leastPeriodModuli) : Transitive ⇑f
@@ -25,40 +48,61 @@ OneSided.no_repeller {M : Type} [MetricSpace M] {d : ℕ} {D : ℕ → ℝ} {g :
   (geometry : LeafGeometry g d D) (hs : Subexp D) : IsEmpty (Repeller g)
 'OneSided.transitive_of_periodic_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OneSided.mixing_of_periodic_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
-OneSided.Bracket  36 declarations
-OneSided.Radial  19 declarations
-OneSided.Lifting  31 declarations
-OneSided.Patch  41 declarations
-OneSided.Geometry  36 declarations
-OneSided.ChangeOfVariables  8 declarations
-OneSided.PaperLib  7 declarations
-OneSided.Detection  5 declarations
-OneSided.Cone  10 declarations
-OneSided.Closing  25 declarations
-OneSided.RegularReturns  8 declarations
-OneSided.Growth  9 declarations
-OneSided.Periodic  45 declarations
-OneSided.Cocycle  66 declarations
-OneSided.Gelfand  48 declarations
-OneSided.LeastPeriod  11 declarations
+OneSided.Adapted  26 declarations
+OneSided.Adjoint  24 declarations
 OneSided.Basin  43 declarations
-OneSided.Plaques  49 declarations
-OneSided.Spectral  44 declarations
-OneSided.Volume  107 declarations
-OneSided.Energy  104 declarations
-OneSided.Dyadic  4 declarations
-OneSided.LocalScale  4 declarations
+OneSided.BlockSelection  5 declarations
 OneSided.Boundary  65 declarations
-OneSided.Rescale  29 declarations
-OneSided.Tracks  3 declarations
+OneSided.Bracket  36 declarations
+OneSided.ChangeOfVariables  8 declarations
+OneSided.Closing  25 declarations
+OneSided.Cocycle  26 declarations
+OneSided.Comparison  52 declarations
+OneSided.Cone  10 declarations
+OneSided.ConeAssembly  12 declarations
+OneSided.Conjugation  27 declarations
 OneSided.Continuation  54 declarations
+OneSided.Detection  5 declarations
+OneSided.Distortion  40 declarations
+OneSided.Dyadic  4 declarations
+OneSided.Energy  104 declarations
+OneSided.EnvelopeNorm  19 declarations
 OneSided.Exclusion  4 declarations
-OneSided.Transitivity  34 declarations
-OneSided.Main  23 declarations
+OneSided.Fibers  49 declarations
+OneSided.FromSplitting  11 declarations
+OneSided.Gelfand  48 declarations
+OneSided.GeometricCore  32 declarations
+OneSided.Geometry  36 declarations
+OneSided.GlobalHolder  24 declarations
+OneSided.Growth  10 declarations
+OneSided.LeastPeriod  11 declarations
+OneSided.Lifting  31 declarations
+OneSided.LocalScale  4 declarations
+OneSided.Main  3 declarations
+OneSided.MetricChange  46 declarations
+OneSided.PaperLib  7 declarations
+OneSided.Patch  41 declarations
+OneSided.Periodic  44 declarations
+OneSided.Plaques  49 declarations
+OneSided.Profiles  2 declarations
+OneSided.Radial  19 declarations
+OneSided.RateSplit  77 declarations
+OneSided.RegularReturns  8 declarations
+OneSided.Rescale  29 declarations
+OneSided.ShadowCone  3 declarations
+OneSided.Spectral  44 declarations
+OneSided.Splitting  29 declarations
+OneSided.Subexponential  40 declarations
+OneSided.Tempered  5 declarations
+OneSided.Tracks  3 declarations
+OneSided.Transitivity  2 declarations
+OneSided.Volume  107 declarations
 SmoothDynamics.JacobianDistortion  8 declarations
-Axiom audit passed for 980 declarations (518 theorems, including generated ones).
-The main proof uses 44 checked local steps and all 3 required dependencies.
+Axiom audit passed for 1411 declarations (809 theorems, including generated ones).
+The direct proof uses all 18 checked steps from (1.1) to transitivity.
+The detection proof uses 44 checked local steps and all 3 required dependencies.
 The cone argument uses exponential closing, recurrence, the cone chain and return growth.
+The optional splitting proof uses all 21 checked steps.
 
 Vendored file checksums
 PaperLib/Analysis/LectureErgodicTransformations/MeanDecorrelation.lean: OK
@@ -85,34 +129,65 @@ TauCeti/Probability/Ergodic/InvariantSigma.lean: OK
 TauCeti/Probability/Ergodic/MeanErgodic.lean: OK
 TauCeti/Probability/Kernel/Invariant.lean: OK
 
-Kernel replay (replay.sh --vendor)
+Standalone import check, shear example and kernel replay with vendored modules
+OneSided.transitive_of_eq11 {M E : Type} [MetricSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompactSpace M]
+  [ConnectedSpace M] {f : M ≃ₜ M} (C : Cocycle (⇑f) E) (geometry : GeometricInputs C) (h : C.Equation11) : Transitive ⇑f
+OneSided.mixing_of_eq11 {M E : Type} [MetricSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompactSpace M]
+  [ConnectedSpace M] {f : M ≃ₜ M} (C : Cocycle (⇑f) E) (geometry : GeometricInputs C) (h : C.Equation11) : Mixing ⇑f
+'OneSided.mixing_of_eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.no_repeller_of_eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Cocycle.equation11_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Cocycle.equation11_iff_good_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Direct import check passed. No project periodic route, PaperLib or TauCeti.
+'Shear.equation11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shear.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying OneSided.Adapted
+replaying OneSided.Adjoint
 replaying OneSided.Basin
+replaying OneSided.BlockSelection
 replaying OneSided.Boundary
 replaying OneSided.Bracket
 replaying OneSided.ChangeOfVariables
 replaying OneSided.Closing
 replaying OneSided.Cocycle
+replaying OneSided.Comparison
 replaying OneSided.Cone
+replaying OneSided.ConeAssembly
+replaying OneSided.Conjugation
 replaying OneSided.Continuation
 replaying OneSided.Detection
+replaying OneSided.Distortion
 replaying OneSided.Dyadic
 replaying OneSided.Energy
+replaying OneSided.EnvelopeNorm
 replaying OneSided.Exclusion
+replaying OneSided.Fibers
+replaying OneSided.FromSplitting
 replaying OneSided.Gelfand
+replaying OneSided.GeometricCore
 replaying OneSided.Geometry
+replaying OneSided.GlobalHolder
 replaying OneSided.Growth
 replaying OneSided.LeastPeriod
 replaying OneSided.Lifting
 replaying OneSided.LocalScale
 replaying OneSided.Main
+replaying OneSided.MetricChange
 replaying OneSided.PaperLib
 replaying OneSided.Patch
 replaying OneSided.Periodic
 replaying OneSided.Plaques
+replaying OneSided.Profiles
 replaying OneSided.Radial
+replaying OneSided.RateSplit
 replaying OneSided.RegularReturns
 replaying OneSided.Rescale
+replaying OneSided.ShadowCone
 replaying OneSided.Spectral
+replaying OneSided.Splitting
+replaying OneSided.Subexponential
+replaying OneSided.Tempered
 replaying OneSided.Tracks
 replaying OneSided.Transitivity
 replaying OneSided.Volume
