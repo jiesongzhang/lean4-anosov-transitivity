@@ -1,10 +1,14 @@
-# Sources of the ergodic theory modules
+# Pinned sources for topological dynamics and ergodic theory
 
-The two imported results are the ergodic decomposition of invariant probability measures
-and Kingman's subadditive ergodic theorem. All 21 Lean files are unchanged upstream
-source files. They form the transitive import closure of
-`PaperLib.Probability.Ergodic.ErgodicDecomposition` and
-`PaperLib.Probability.Ergodic.KingmanSubadditive` outside Mathlib.
+The 24 unmodified Lean source files form the non-Mathlib import closures of
+
+* `PaperLib.Dynamics.TopologicalAnosovRigidity.Shadowing.BowenWalters` (three files),
+* `PaperLib.Probability.Ergodic.ErgodicDecomposition` and
+  `PaperLib.Probability.Ergodic.KingmanSubadditive` (21 files together).
+
+The first group supplies canonical coordinates, expansivity, uniform plaque
+contraction and the Bowen–Walters theorem. The second group is used in the
+optional periodic route.
 
 | Directory | Upstream commit | License |
 |---|---|---|
@@ -15,5 +19,7 @@ Both upstream releases use Lean v4.36.0 and Mathlib commit
 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. File paths below each upstream project
 root are preserved, except each root license is placed under its module directory.
 The check `sha256sum -c SHA256SUMS` from this directory verifies the exact source files
-and licenses. The local application of the two results is in
-[`OneSided/PaperLib.lean`](../OneSided/PaperLib.lean).
+and licenses. See the applications in
+[Canonical](../OneSided/Canonical.lean), [FixedScale](../OneSided/FixedScale.lean),
+[TopologicalSource](../OneSided/TopologicalSource.lean) and
+[PaperLib](../OneSided/PaperLib.lean).

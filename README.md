@@ -33,6 +33,19 @@ open OneSided
 
 [Pointwise.lean](OneSided/Pointwise.lean) also proves that if $n^{-1}\log K(A_n(x))\to0$ for **every** $x$, then (1.1) holds. For a fixed tolerance, continuity and compactness bound the lengths of the good blocks needed at different points. Subadditivity combines the blocks with a bounded remainder. The corresponding transitivity theorem is `transitive_of_pointwise_zero`. Exact conformality, $\log K(A_1(x))=0$ at every point, gives `transitive_of_zero_step`.
 
+### Building the leaves from orbit estimates
+
+[CheckAtlas.lean](CheckAtlas.lean) tests the following results without the periodic route, ergodic theory imports, spectral decomposition or mixing.
+
+* [`transitive_or_repeller_of_topologicalAnosov`](OneSided/TopologicalSource.lean) uses only two-sided expansivity and two-sided shadowing of a homeomorphism on a nonempty compact metric space. It gives transitivity or a proper repeller with a strict inverse trapping neighborhood and arbitrarily late relative backward visits.
+* The two [`OrbitRates`](OneSided/OrbitDistance.lean) describe exponential contraction of pairs on orbit cores and a Lipschitz bound for the opposite map. Given these rates, [one intersection scale](OneSided/FixedScale.lean) suffices for canonical coordinates and two-sided shadowing via Bowen–Walters. The radii may differ. Only one bundle carries a distortion restriction.
+* [Local graph boxes](OneSided/GraphBox.lean) and the SmoothDynamics stable graph theorem give uniformly short arcs in orbit cores. Short arcs may also be supplied directly. On the full forward asymptotic class $W^s(x)$ minimize $L$ over paths $c$ joining the endpoints with $\operatorname{Lip}(g^n\circ c)\le\theta^n L$ for every $n\ge0$. [Compactness](OneSided/OrbitLimits.lean) gives attainment. [Closed balls are compact and minimizing segments exist](OneSided/LeafBalls.lean). [Length comparison](OneSided/LeafVariation.lean) proves that intrinsic and ambient variations agree for every leaf-continuous curve, and the metric equals the least ambient length. Length uses `eVariationOn`. Identification with an integral of smooth speed is a separate question.
+* [Local products](OneSided/IntrinsicBoxes.lean) exist at arbitrary intrinsic radii and are unique at sufficiently small radii. On a nontrivial compact connected space [every stable leaf realizes every nonnegative radius](OneSided/StablePartners.lean). These results require no repeller, cocycle or transport hypotheses.
+* [Backward volume](OneSided/AtlasVolume.lean) uses both leaf distances to obtain boxes, measurable balls and shrinking tracks. One-step change of variables gives finiteness of all pullbacks. Separately, [local metric and density bounds](OneSided/LocalVolume.lean) yield positive finite ball volumes, doubling and integrability. The critical diameter estimate also requires cutoff transport and the weak mean inequality. This last constructor is available for checking the local energy hypotheses.
+* [`transitive_of_measured_graphs`](OneSided/MeasuredCharts.lean) combines the two sets of rates and graph boxes, a single intersection scale, (1.1) and `MeasuredSlides`. The latter still asks for measured disks, slide Jacobian and branch estimates, local projections and first-contact `Transport` data for each hypothetical proper repeller. The measured system uses the original space and map.
+
+**Logical scope.** [Scope.lean](OneSided/Scope.lean) proves that with the orbit and leaf inputs and (1.1) fixed, `Nonempty (MeasuredSlides …)` is equivalent to transitivity of the chosen iterate $g=f^N$. In the reverse direction there are no proper repellers to index the data. This explains why an independent smooth construction remains essential. The proof of transitivity does not use the reverse implication.
+
 ### Why no spectral input is needed
 
 1. Choose a [minimal nonempty closed invariant union of stable sets](OneSided/MinimalSaturated.lean) $K$. Compactness and the backward contraction of orbit brackets give [uniform forward convergence](OneSided/CoreDecay.lean) on stable orbit cores.
@@ -80,7 +93,7 @@ The proof identifies the [norm of conjugation](OneSided/Adjoint.lean) with disto
 
 * Construct the stable derivative on its actual fibers and establish continuity of each scalar distortion function.
 * For the mixing theorem only, supply [cyclic source data](OneSided/Spectral.lean), including relative mixing of the return on a cyclic piece.
-* Construct proper intrinsic leaves with minimizing segments, contracting orbit brackets, volume data and local holonomy boxes. [ChangeOfVariables](OneSided/ChangeOfVariables.lean) supplies a separate constructor for the branch estimate under smooth coordinate and density hypotheses.
+* Obtain the adapted orbit estimates, local short arcs or graph boxes, and fixed-scale intersection directly from the smooth splitting. Supply the measured disks and local holonomy estimates. [ChangeOfVariables](OneSided/ChangeOfVariables.lean) supplies a separate constructor for the branch estimate under smooth coordinate and density hypotheses.
 * Realize the local Jacobian samples, cutoff transport and weak Poincaré inequality. Construct admissible prefixes and prove the extension, displacement continuity, track and local disk hypotheses in [Transport](OneSided/Continuation.lean). The segment estimate is a theorem derived from these data.
 
 ## Build and verify
@@ -106,8 +119,8 @@ lake env lean -DwarningAsError=true Audit.lean
 lake env bash replay.sh --vendor
 ```
 
-[Audit.lean](Audit.lean) typechecks the open-set conclusion and checks every declaration from the project modules and the shared Jacobian module for unsafe declarations and unexpected axioms. It also traces the actual proof terms of the direct route and of the optional periodic arguments. The replay script runs Lean's kernel checker separately on each project module and the shared Jacobian module. The optional `--vendor` flag adds the imported PaperLib and TauCeti sources. See [verification.txt](verification.txt) for the local run.
+[Audit.lean](Audit.lean) typechecks the open-set conclusion and checks every declaration from the project modules and the three shared SmoothDynamics modules for unsafe declarations and unexpected axioms. It also traces the actual proof terms of the direct route and of the optional periodic arguments. The replay script runs Lean's kernel checker separately on each project module and the three shared SmoothDynamics modules. The optional `--vendor` flag adds the imported PaperLib and TauCeti sources. See [verification.txt](verification.txt) for the local run.
 
 ## Dependencies and license
 
-[Lean 4 Mathlib](https://github.com/leanprover-community/mathlib4) and [lean4-smooth-dynamics](https://github.com/jiesongzhang/lean4-smooth-dynamics) are pinned by Lake. [Vendor](Vendor/README.md) preserves the upstream code, revisions, checksums and licenses of the ergodic theory imports. Repository code is available under [Apache-2.0](LICENSE). Development and verification used OpenAI Codex.
+[Lean 4 Mathlib](https://github.com/leanprover-community/mathlib4) and [lean4-smooth-dynamics](https://github.com/jiesongzhang/lean4-smooth-dynamics) are pinned by Lake. [Vendor](Vendor/README.md) preserves the upstream code, revisions, checksums and licenses of the topology and ergodic theory imports. Repository code is available under [Apache-2.0](LICENSE). Development and verification used OpenAI Codex.

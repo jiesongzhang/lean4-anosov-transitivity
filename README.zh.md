@@ -33,6 +33,19 @@ open OneSided
 
 [Pointwise.lean](OneSided/Pointwise.lean) 还证明了逐点版本。若对**每个** $x$ 都有 $n^{-1}\log K(A_n(x))\to0$，则固定精度后，连续性和紧性给出各点所需轨道段长度的统一上界。次可加性将这些轨道段拼接起来，剩余段长度有界，从而得到 (1.1)。相应的传递性定理是 `transitive_of_pointwise_zero`。若每一步都有 $\log K(A_1(x))=0$，可使用 `transitive_of_zero_step`。
 
+### 从轨道条件构造稳定叶
+
+[CheckAtlas.lean](CheckAtlas.lean) 单独检查下列定理。这条路线使用 PaperLib 的拓扑动力系统模块，不依赖遍历分解、Kalinin 周期逼近、混合性或谱分解。
+
+* [拓扑二择一](OneSided/TopologicalSource.lean) 只假设非空紧致度量空间上的同胚有双侧扩张性和双侧跟踪性。`transitive_or_repeller_of_topologicalAnosov` 证明它拓扑传递，或存在带严格反向捕获邻域和任意晚相对访问性质的真排斥子。
+* [固定尺度交会](OneSided/FixedScale.lean) 允许正反向轨道核的半径不同。假设两个方向都有 [`OrbitRates`](OneSided/OrbitDistance.lean) 的环境距离估计，邻近点对应的轨道核在这两个固定半径下相交。紧性、扩张性与 Bowen–Walters 定理给出双侧跟踪性。这里反向只要求双曲性估计，没有加反向畸变条件。
+* [局部图](OneSided/GraphBox.lean) 借助 SmoothDynamics 的稳定图定理产生轨道核内的一致短弧。也可以直接给短弧条件。对完整的正向渐近类 $W^s(x)$，在连接两点的路径 $c$ 上最小化满足 $\operatorname{Lip}(g^n\circ c)\le\theta^n L$ 对所有 $n\ge0$ 成立的 $L$。[紧性](OneSided/OrbitLimits.lean) 保证最小值取到。[叶闭球紧且存在极小线段](OneSided/LeafBalls.lean)。[长度定理](OneSided/LeafVariation.lean) 证明叶内连续曲线的内在总变差与环境总变差相等，叶距离就是最小环境长度。这里用的是 `eVariationOn`，尚未和光滑曲线的弧长积分对接。
+* [局部乘积](OneSided/IntrinsicBoxes.lean) 给出两侧任意小内在叶球的交会及充分小尺度下的唯一性。在至少有两点的紧连通空间上，[每一条稳定叶都有不同于中心的点，并实现任意非负半径](OneSided/StablePartners.lean)。这些结论不使用排斥子、余循环或滑移数据。
+* [反向体积](OneSided/AtlasVolume.lean) 由两个方向的内在距离得到盒子、球的可测性和轨迹收缩，由一步换元上界得到任意次拉回的有限性。[局部体积](OneSided/LocalVolume.lean) 从局部度量与密度比较推出正性、有限性、倍增及可积性。另给截断函数的传输条件及弱 Poincaré 均值估计后，可推出临界直径界。该构造可以用来验证局部能量条件，尚未在光滑叶上构造这些截断函数。
+* [`transitive_of_measured_graphs`](OneSided/MeasuredCharts.lean) 将两侧轨道估计、局部图与固定尺度交会接入 (1.1) 的传递性证明。还需 `MeasuredSlides`，其中包含对每个假想真排斥子的测度、盘族、Jacobian 与分支换元控制、局部投影及首次接触处的 `Transport`。测度所在的空间和动力系统与原系统一致。
+
+**逻辑范围。** [Scope.lean](OneSided/Scope.lean) 证明，在上述轨道、叶和 (1.1) 条件固定后，`Nonempty (MeasuredSlides …)` 等价于所选迭代 $g=f^N$ 的传递性。反向蕴含利用传递系统没有真排斥子，因而按排斥子索引的条件为空。这解释了为何还需要从光滑假设独立构造滑移数据。以下证明不调用这个反向蕴含。
+
 ### 如何省去谱分解
 
 1. 在非空闭不变且稳定饱和的集合中[选出一个按包含关系极小的集合](OneSided/MinimalSaturated.lean) $K$。紧性和反向收缩给出局部稳定轨道的[一致正向收敛](OneSided/CoreDecay.lean)。
@@ -92,8 +105,8 @@ $$
 |---|---|
 | 稳定导数 | 在实际稳定丛上构造导数作用，并验证每个固定长度的畸变函数连续。 |
 | 谱分解（仅混合性版本） | 源基本集的反向捕获邻域、循环分解与一个循环块上返回映射的相对混合性。 |
-| 叶几何 | 固有叶度量的紧球与极小线段、括号映射、局部滑动族、短步延拓和轨道控制。 |
-| 几何分析 | 叶体积与 Jacobian 的坐标实现、截断函数的分支及导数控制、局部倍增和弱 Poincaré 不等式。 |
+| 叶几何 | 从光滑分裂得到适应度量的收缩估计、局部图或短弧及固定尺度交会。构造局部滑移族，验证短步延拓与轨道控制。 |
+| 几何分析 | 叶体积与 Jacobian 的坐标实现、截断函数的分支及导数控制、局部度量与密度比较、弱 Poincaré 不等式。 |
 
 ## 复现
 
@@ -118,6 +131,6 @@ lake env lean -DwarningAsError=true Audit.lean
 lake env bash replay.sh --vendor
 ```
 
-[Audit.lean](Audit.lean) 检查全部本地模块及共享 Jacobian 模块的声明与公理依赖，并分别遍历直接证明和各条周期点路线的证明项。`leanchecker` 逐模块复核，选项 `--vendor` 也会检查随仓库提供的外部模块。公理审计不会自动验证光滑实现的假设。
+[Audit.lean](Audit.lean) 检查全部本地模块及所用的三个 SmoothDynamics 模块的声明与公理依赖，并分别遍历直接证明和各条周期点路线的证明项。`leanchecker` 逐模块复核，选项 `--vendor` 也会检查随仓库提供的外部模块。公理审计不会自动验证光滑实现的假设。
 
 许可为 [Apache-2.0](LICENSE)。[Vendor](Vendor/README.md) 记录了所用外部源文件的许可、版本和校验值。
