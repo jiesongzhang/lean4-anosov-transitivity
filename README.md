@@ -1,10 +1,10 @@
-# One-sided subexponential distortion and Anosov transitivity
+# On Anosov diffeomorphisms with subexponential distortion
 
-[中文说明](README.zh.md) · [Transitivity test](CheckTransitivity.lean) · [Mixing test](CheckEq11.lean) · [Sources](SOURCES.md) · [Audit](Audit.lean) · [GitHub Actions](https://github.com/jiesongzhang/lean4-anosov-transitivity/actions/workflows/lean.yml)
+[中文说明](README.zh.md) · [Transitivity test](CheckTransitivity.lean) · [Direct mixing test](CheckDirectMixing.lean) · [Sources](SOURCES.md) · [Audit](Audit.lean) · [GitHub Actions](https://github.com/jiesongzhang/lean4-anosov-transitivity/actions/workflows/lean.yml)
 
-This Lean 4 project proves **topological transitivity from zero distortion rate and explicit leaf geometry**. The proof constructs a transitive source directly from the local brackets. It needs no spectral decomposition, periodic approximation or mixing assumption. A separate mixing result takes cyclic source data. Constructing the leaf data for a general smooth Anosov diffeomorphism remains open in Lean.
+This is a **partial Lean 4 formalization** of [JZM:2612.0003v1](https://jiesongzhang.github.io/jzm/2612.0003v1/). The main input is the uniform subexponential distortion limit (1.1). With explicit leaf geometry for a positive iterate, Lean proves topological mixing without any cyclic decomposition or periodic approximation. Separate results establish the polynomial product estimate and the abelian Lie algebra conclusion under geometric and analytic hypotheses. **The full classification in Theorem A remains open in Lean.**
 
-## Main theorem
+## Distortion hypothesis and conditional results
 
 Let $f$ be a homeomorphism of a compact connected metric space and let $A$ be an invertible real linear cocycle with continuous finite-time distortion functions. Write $A_n(x)$ for the product over the orbit segment starting at $x$. For the stable derivative, the hypothesis is
 
@@ -14,6 +14,27 @@ K_s(n)=\sup_{x\in M}\bigl(\lVert A_n(x)\rVert\,\lVert A_n(x)^{-1}\rVert\bigr),
 $$
 
 Both norms use the same segment. The supremum is taken at exactly time $n$. No rate assumption is imposed on the other bundle.
+
+### Direct mixing
+
+[DirectMixing.lean](OneSided/DirectMixing.lean) proves **`mixing_of_zero_rate`**. Take the same `LeafGeometry` as in the transitivity theorem below and assume $N>0$. Given nonempty open sets $U,V$, for **every sufficiently large** $n$ there is an $x\in U$ with $f^n x\in V$. [CheckDirectMixing.lean](CheckDirectMixing.lean) spells out the quantifiers. The varying-fiber version is `mixing_of_intrinsic_zero_rate`. [MeasuredMixing.lean](OneSided/MeasuredMixing.lean) gives the corresponding theorem for graph boxes and measured slides.
+
+The step from transitivity to mixing has its own theorem, `OrbitBrackets.mixing_of_transitive`. It replaces the use of cyclic decomposition in §6.2 with a direct argument.
+
+1. Join long orbit segments whose successive endpoints lie near the same point. Choose a return time $p$ at the source. The set reachable in a multiple of $p$ is open and closed. Indeed, near any endpoint we may repeat a local return $p$ times and perturb its last endpoint. Connectedness gives every point.
+2. Choose a final segment of each residue modulo $p$. Padding at the source with the original return realizes all sufficiently large lengths.
+3. Trace the two endpoints by a genuine orbit. Splicing at time $n$ moves the starting point by at most $\gamma\tau^n$. Reserving $2\gamma\tau^n$ suffices when each segment of length $m$ has $\tau^m\le 1/2$. Uniform forward shrinking controls the far endpoint.
+
+### Classification steps and their inputs
+
+| Manuscript | Checked implication | Inputs still required |
+|---|---|---|
+| [Lemma 7.1](OneSided/PathIndependence.lean) | Expansivity gives local equality of two transports at a coincidence. Connectedness gives global equality and the slice inverse identity. | The transports, their local plaque and track bounds, and the product covering construction. |
+| [Proposition 7.2](OneSided/PolynomialProduct.lean) | `LiftedProduct.polynomial_of_eq11` proves (7.2), both projection inequalities and a polynomial bound on the sum of the two leaf distances. | A metric cover with a product bracket, a short projection estimate, and radial profiles with local energy and inradius bounds. The cover argument uses `CoverCharts` without a proper repeller. |
+| [Lemma 8.1 and Proposition 8.2](OneSided/ModelSpectrum.lean) | `translation_bound_of_local` integrates the local estimate and chains unit translations. `model_average_cutoff` gives (8.4) under its stated hypotheses. `model_modulus_of_eq11` proves separation of supports, compares growth and forces equality of the stable moduli. | `ModelComparison` includes (8.2)–(8.5) and volume scaling. The first two auxiliary theorems supply parts of these inputs separately. The smooth estimates, slow vector and identification of the spectrum remain to be constructed. |
+| [Section 8.4](OneSided/AbelianModel.lean) | The generalized eigenspace product rule puts the derived algebra in the unstable space. Contraction and discreteness force lattice commutators to vanish. Compact representatives and nilpotence give an abelian Lie algebra. | The nilpotent model, logarithm identities, lattice, complexification data and contraction on the unstable subspace. |
+
+[ModelRigidity.lean](OneSided/ModelRigidity.lean) connects the last two steps in **`abelian_model_of_eq11`**. The logarithmic rates in the energy bound come from the same list of moduli used to classify eigenvalues of the bracket-preserving operator. The proof concludes equality of these moduli and `IsLieAbelian L`. Hammerlindl’s classification theorem, construction of the lifted conjugacy and descent to a free finite affine quotient of a torus are outside this development.
 
 ### Transitivity alone
 
@@ -53,9 +74,9 @@ open OneSided
 3. Brackets also give a [strict inverse trapping neighborhood](OneSided/CoreTrap.lean) of $K$. If $K$ is proper we obtain a repeller with exactly the visit property used by the volume argument. Otherwise the visits already give transitivity. [Source.lean](OneSided/Source.lean) proves this alternative.
 4. The [geometric exclusion](OneSided/LeafCore.lean) eliminates the proper case under (1.1). Transitivity passes from the iterate to $f$.
 
-### Mixing with cyclic source data
+### Alternative proof with cyclic source data
 
-[Subexponential.lean](OneSided/Subexponential.lean) retains `mixing_of_eq11` and `transitive_of_eq11` for `GeometricInputs`. This version asks for dimension at least two, a positive iterate, its [cyclic source data](OneSided/Spectral.lean) and its leaf geometry. [CheckEq11.lean](CheckEq11.lean) tests the stronger conclusion for every sufficiently large time.
+[Subexponential.lean](OneSided/Subexponential.lean) retains `mixing_of_eq11` and `transitive_of_eq11` for `GeometricInputs`. This version asks for dimension at least two, a positive iterate, its [cyclic source data](OneSided/Spectral.lean) and its leaf geometry. [CheckEq11.lean](CheckEq11.lean) tests this conclusion for every sufficiently large time.
 
 ## Ways to verify and transport (1.1)
 
@@ -92,18 +113,19 @@ The proof identifies the [norm of conjugation](OneSided/Adjoint.lean) with disto
 ## Remaining smooth inputs for the direct theorem
 
 * Construct the stable derivative on its actual fibers and establish continuity of each scalar distortion function.
-* For the mixing theorem only, supply [cyclic source data](OneSided/Spectral.lean), including relative mixing of the return on a cyclic piece.
 * Obtain the adapted orbit estimates, local short arcs or graph boxes, and fixed-scale intersection directly from the smooth splitting. Supply the measured disks and local holonomy estimates. [ChangeOfVariables](OneSided/ChangeOfVariables.lean) supplies a separate constructor for the branch estimate under smooth coordinate and density hypotheses.
 * Realize the local Jacobian samples, cutoff transport and weak Poincaré inequality. Construct admissible prefixes and prove the extension, displacement continuity, track and local disk hypotheses in [Transport](OneSided/Continuation.lean). The segment estimate is a theorem derived from these data.
 
 ## Build and verify
 
-For **(1.1) alone**, use the checked-in Lean 4.36.0 toolchain and manifest.
+To check the direct arguments starting from **(1.1)**, use the checked-in Lean 4.36.0 toolchain and manifest.
 
 ```sh
 lake exe cache get
 lake build OneSided.Direct
 lake env lean -DwarningAsError=true CheckTransitivity.lean
+lake build OneSided.DirectMixing
+lake env lean -DwarningAsError=true CheckDirectMixing.lean
 lake build OneSided.Subexponential
 lake env lean -DwarningAsError=true CheckEq11.lean
 lake env lean -DwarningAsError=true Shear.lean
@@ -119,7 +141,7 @@ lake env lean -DwarningAsError=true Audit.lean
 lake env bash replay.sh --vendor
 ```
 
-[Audit.lean](Audit.lean) typechecks the open-set conclusion and checks every declaration from the project modules and the three shared SmoothDynamics modules for unsafe declarations and unexpected axioms. It also traces the actual proof terms of the direct route and of the optional periodic arguments. The replay script runs Lean's kernel checker separately on each project module and the three shared SmoothDynamics modules. The optional `--vendor` flag adds the imported PaperLib and TauCeti sources. See [verification.txt](verification.txt) for the local run.
+[Audit.lean](Audit.lean) typechecks the open-set conclusion and checks every declaration from the project modules and the three shared SmoothDynamics modules for unsafe declarations and unexpected axioms. It also traces the actual proof terms of the direct mixing, polynomial product, model rigidity and optional periodic arguments. The replay script runs Lean's kernel checker separately on each project module and the three shared SmoothDynamics modules. The optional `--vendor` flag adds the imported PaperLib and TauCeti sources. See [verification.txt](verification.txt) for the local run.
 
 ## Dependencies and license
 

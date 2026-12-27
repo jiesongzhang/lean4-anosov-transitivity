@@ -3,6 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 export LEAN_NUM_THREADS=1
 lean -DwarningAsError=true CheckTransitivity.lean
+lean -DwarningAsError=true CheckDirectMixing.lean
 lean -DwarningAsError=true CheckAtlas.lean
 lean -DwarningAsError=true CheckEq11.lean
 lean -DwarningAsError=true Shear.lean

@@ -12,6 +12,19 @@ example {M E : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M]
       ∃ n : ℕ, ∃ x ∈ U, f^[n] x ∈ V :=
   transitive_iff.mp (transitive_of_detection C b a h)
 
+#check OneSided.mixing_of_zero_rate
+#check OneSided.mixing_of_measured_graphs
+#check OneSided.LiftedProduct.polynomial_of_eq11
+#check OneSided.abelian_model_of_eq11
+#print axioms OneSided.mixing_of_zero_rate
+#print axioms OneSided.mixing_of_intrinsic_zero_rate
+#print axioms OneSided.mixing_of_measured_graphs
+#print axioms OneSided.transport_eq_of_agree
+#print axioms OneSided.LiftedProduct.polynomial_of_eq11
+#print axioms OneSided.model_average_cutoff
+#print axioms OneSided.translation_bound_of_local
+#print axioms OneSided.model_modulus_of_eq11
+#print axioms OneSided.abelian_model_of_eq11
 #check OneSided.transitive_of_measured_graphs
 #print axioms OneSided.measuredSlides_iff_transitive_power
 #print axioms OneSided.PathAtlas.full_radii
@@ -86,7 +99,8 @@ run_cmd do
       unless [`propext, `Classical.choice, `Quot.sound].contains ax do
         throwError "Unexpected axiom {ax} in {n}"
     count := count + 1
-  for mod in [`Adapted, `Adjoint, `AtlasTransitivity, `AtlasVolume, `Basin, `BlockSelection,
+  for mod in [`AbelianModel, `DirectMixing, `MeasuredMixing, `ModelSpectrum, `ModelRigidity,
+      `PathIndependence, `PolynomialProduct, `Adapted, `Adjoint, `AtlasTransitivity, `AtlasVolume, `Basin, `BlockSelection,
       `Boundary, `Bracket, `Canonical, `ChangeOfVariables, `Closing, `Cocycle,
       `Comparison, `Cone, `ConeAssembly, `Conjugation, `Continuation, `CoreArcs,
       `CoreDecay, `CoreTrap, `Detection, `Direct, `Distortion, `Dyadic,
@@ -120,6 +134,34 @@ run_cmd do
       `Mixing.transitive, `transitive_of_eq11, `Cocycle.subexp_of_detection] do
     if simple.contains (`OneSided ++ n) then throwError "Unexpected transitivity dependency: {n}"
   logInfo m!"Transitivity alone uses all {simpleSteps.length} tested steps, without the mixing proof."
+  let mix := ((traverseLocal env `OneSided.mixing_of_measured_graphs).run {}).2
+  for n in [`mixing_of_zero_rate, `OrbitBrackets.mixing_of_transitive,
+      `OrbitBrackets.trace_endpoints, `Itinerary.eventually, `eventually_of_local_returns,
+      `OrbitBrackets.transitive_or_repeller, `mixing_of_iterate, `no_repeller_of_eq11,
+      `Transport.complete, `EnergyData.dist_le, `MeasuredCharts.toCharts] do
+    unless mix.contains (`OneSided ++ n) do throwError "Missing direct mixing step {n}"
+  for n in [`Spectral.mixing, `Spectral.alternative, `Spectral.visits, `mixing_of_eq11,
+      `measuredSlides_iff_transitive_power, `no_repeller_of_transitive, `leafGeometry_of_transitive,
+      `Cocycle.subexp_of_detection] do
+    if mix.contains (`OneSided ++ n) then throwError "Unexpected direct mixing dependency {n}"
+  logInfo "Direct mixing uses endpoint tracing and connectedness without cyclic source data."
+  let poly := ((traverseLocal env `OneSided.LiftedProduct.polynomial_of_eq11).run {}).2
+  for n in [`LiftedProduct.polynomial_global_product, `LiftedProduct.stable_projection,
+      `LiftedProduct.unstable_projection, `polynomial_of_cross_bounds, `growth_bound,
+      `LiftedProduct.smallTransport_of_profiles, `LiftedProduct.CoverCharts.diameter,
+      `Cocycle.subexp_of_eq11, `EnergyData.dist_le] do
+    unless poly.contains (`OneSided ++ n) do throwError "Missing polynomial product step {n}"
+  for n in [`BackwardVolume.forbidden, `Charts.diameter, `no_repeller] do
+    if poly.contains (`OneSided ++ n) then throwError "Unexpected basin dependency {n}"
+  let model := ((traverseLocal env `OneSided.abelian_model_of_eq11).run {}).2
+  for n in [`model_modulus_of_eq11, `model_spectrum_of_eq11, `ModelComparison.sum_le,
+      `ModelComparison.translation_lower, `translated_cutoff_zero, `translation_rate_bound,
+      `abelian_model_of_single_modulus, `derived_le_unstable_of_single_modulus,
+      `bracket_mem_product_eigenspace, `log_commutator_mem_derived, `abelian_model_of_lattice,
+      `lattice_commute_of_contraction, `span_mod_derived_of_compact_representatives,
+      `abelian_of_commuting_mod_derived] do
+    unless model.contains (`OneSided ++ n) do throwError "Missing algebraic model step {n}"
+  logInfo "Polynomial product and model rigidity dependencies verified."
   let topo := ((traverseLocal env `OneSided.transitive_or_repeller_of_topologicalAnosov).run {}).2
   for n in [`minimal_saturated, `bracket_of_shadowing, `coreDecay_of_expansive, `lateSet.saturated_of_uniform,
       `SaturatedCore.late_visits, `UniformBrackets.core_trap, `SaturatedCore.transitive_or_repeller] do

@@ -1,10 +1,10 @@
-# 单侧次指数畸变与 Anosov 传递性
+# 单侧次指数畸变、Anosov 混合性与分类
 
-[English](README.md) · [传递性测试](CheckTransitivity.lean) · [混合性测试](CheckEq11.lean) · [外部定理与源码清单](SOURCES.md) · [公理审计](Audit.lean) · [构建记录](verification.txt)
+[English](README.md) · [传递性测试](CheckTransitivity.lean) · [直接混合性测试](CheckDirectMixing.lean) · [外部定理与源码清单](SOURCES.md) · [公理审计](Audit.lean) · [构建记录](verification.txt)
 
-本仓库在 Lean 4 中证明了**单侧畸变增长率为零加上叶几何条件推出拓扑传递性**。证明从局部交会条件直接构造传递的排斥集，无需谱分解、混合性假设或周期逼近。从光滑 Anosov 定义构造叶几何输入仍待完成。另有一条附加循环分解条件的混合性定理。
+本项目是 [JZM:2612.0003v1](https://jiesongzhang.github.io/jzm/2612.0003v1/) 的 **Lean 4 部分形式化**。从正文的单侧次指数畸变条件 (1.1) 和某个正次迭代的叶几何输入出发，Lean 证明了拓扑混合性，无需循环分解或周期逼近。另在明确的几何和分析假设下证明了多项式整体乘积估计和模型李代数的交换性。**尚未从光滑 Anosov 定义出发完整证明定理 A。**
 
-## 主定理
+## 畸变条件与已证明的条件性结论
 
 设 $f$ 是紧连通度量空间上的同胚，$A$ 为可逆实线性余循环，各时刻的畸变函数连续。目标应用取 $A_n(x)=Df_x^n|_{E^s_x}$，假设
 
@@ -14,6 +14,27 @@ K_s(n)=\sup_{x\in M}\bigl(\lVert A_n(x)\rVert\,\lVert A_n(x)^{-1}\rVert\bigr),
 $$
 
 两项范数取自同一条长度恰为 $n$ 的轨道段。另一方向不加指数条件。
+
+### 不用谱分解的混合性证明
+
+[DirectMixing.lean](OneSided/DirectMixing.lean) 的 **`mixing_of_zero_rate`** 使用下文传递性定理中的 `LeafGeometry`，并要求 $N>0$。对任意非空开集 $U,V$，**每个充分大的** $n$ 都有 $x\in U$ 使得 $f^n x\in V$。[独立测试](CheckDirectMixing.lean) 展开了式 (1.1) 和结论中的全部量词。`mixing_of_intrinsic_zero_rate` 允许纤维随底点变化。[MeasuredMixing.lean](OneSided/MeasuredMixing.lean) 把这一结论接到局部图和带测度的滑移数据。
+
+从传递性到混合性的步骤单独写成了 `OrbitBrackets.mixing_of_transitive`。它给出正文 §6.2 中循环分解论证的一个替代证明。
+
+1. 把相邻端点落在同一个小球里的长轨道段接起来。固定起点的一次近似返回时间 $p$。用 $p$ 的整数倍时间可以到达的点集既开又闭，因为在任意终点都可以重复 $p$ 次局部近似返回，最后一次允许微调终点。连通性说明这个集合是全空间。
+2. 末段的长度取遍模 $p$ 的余数，在起点重复原来的近似返回，便能实现所有充分大的总长度。
+3. 用真轨道跟踪两个端点。在时刻 $n$ 拼接，起点偏移至多 $\gamma\tau^n$。每一段的长度 $m$ 都满足 $\tau^m\le1/2$，因而预留 $2\gamma\tau^n$ 的误差就够了。正向一致收缩控制终点。
+
+### 分类部分的证明范围
+
+| 正文 | Lean 已证明 | 仍需给出的输入 |
+|---|---|---|
+| [引理 7.1](OneSided/PathIndependence.lean) | 由扩张性证明两个输运映射在重合点附近相等，再由连通性证明整体相等并得到切片的逆映射公式。 | 整体输运映射、局部叶片和轨迹估计，以及乘积覆盖的构造。 |
+| [命题 7.2](OneSided/PolynomialProduct.lean) | `LiftedProduct.polynomial_of_eq11` 证明 (7.2)、两条投影估计和两个叶距离之和的多项式上界。 | 覆盖空间的乘积结构、短弧投影估计，以及包含局部能量和内半径控制的径向数据。`CoverCharts` 不要求真排斥子。 |
+| [引理 8.1 和命题 8.2](OneSided/ModelSpectrum.lean) | `translation_bound_of_local` 证明局部估计的积分与分段步骤。`model_average_cutoff` 在给定收缩和体积等条件下证明 (8.4)。`model_modulus_of_eq11` 证明支集分离，比较增长率，得到稳定特征值等模。 | `ModelComparison` 接收 (8.2)–(8.5) 和体积伸缩公式。前两个辅助定理分别处理其中一部分。局部分析估计、能量代价、慢方向向量和实际谱的识别仍待构造。 |
+| [§8.4](OneSided/AbelianModel.lean) | 广义特征空间的乘积法则推出导代数位于不稳定空间，再用收缩性与离散性证明格子交换，最后由紧代表集和幂零性证明李代数交换。 | 代数模型、对数映射的恒等式、格子、复化数据和不稳定方向的逆向收缩。 |
+
+[ModelRigidity.lean](OneSided/ModelRigidity.lean) 中的 **`abelian_model_of_eq11`** 串联最后两步。能量比较中的对数增长率来自同一列特征值的模，结论同时给出等模性和 `IsLieAbelian L`。Hammerlindl 分类定理、提升共轭的构造以及下降到环面的自由有限仿射商都未在本工程中形式化。
 
 ### 只证明拓扑传递性
 
@@ -53,7 +74,7 @@ open OneSided
 3. 局部交会还给出 $K$ 的[严格反向捕获邻域](OneSided/CoreTrap.lean)。若 $K$ 是真子集，便得到体积论证所需的真排斥集。否则上一步已经给出传递性。[Source.lean](OneSided/Source.lean) 证明了这一二择一结论。
 4. [几何排除定理](OneSided/LeafCore.lean) 在 (1.1) 下排除真排斥集。由 $g$ 的传递性得到 $f$ 的传递性。
 
-### 附加循环分解条件的混合性定理
+### 另一条使用循环分解的证明
 
 [Subexponential.lean](OneSided/Subexponential.lean) 保留了以 `GeometricInputs` 为条件的 `mixing_of_eq11` 和 `transitive_of_eq11`。这一版本指定维数至少为二，给定某个正次迭代的[循环分解](OneSided/Spectral.lean)及叶几何。[混合性测试](CheckEq11.lean) 检查对所有充分大的时间均有命中的结论。
 
@@ -75,7 +96,7 @@ open OneSided
 
 | 论文部分 | 证明和代码 |
 |---|---|
-| §3 排斥子 | [Basin](OneSided/Basin.lean) 和 [Plaques](OneSided/Plaques.lean) 证明吸引域开且真、饱和性、反向进入、通往排斥子的非稳定叶以及稳定叶上的首个边界点。[Spectral](OneSided/Spectral.lean) 在混合性版本中从一个源基本集的循环分解得到所需的相对访问性质。 |
+| §3 排斥子 | [Basin](OneSided/Basin.lean) 和 [Plaques](OneSided/Plaques.lean) 证明吸引域开且真、饱和性、反向进入、通往排斥子的非稳定叶以及稳定叶上的首个边界点。[Spectral](OneSided/Spectral.lean) 在可选循环分解版本中从一个源基本集的循环分解得到所需的相对访问性质。 |
 | §3 反向体积 | [Volume](OneSided/Volume.lean) 在源端将可数个单射分支分割成不交集，证明面积上界、紧性给出的统一访问时间、体积比较和小盘像不能包含固定半径球的结论。 |
 | §4 临界能量 | [Energy](OneSided/Energy.lean) 证明极大分支接触点处的导数比较、临界能量上界、嵌套球均值比较、二进求和与连通集上不交球的能量计数，得到直径估计。 |
 | §5 边界估计 | [JacobianDistortion](https://github.com/jiesongzhang/lean4-smooth-dynamics/blob/a7f62edfdee7e7bb3ad503aa006a14873ed0be57/SmoothDynamics/JacobianDistortion.lean)、[Rescale](OneSided/Rescale.lean)、[LocalScale](OneSided/LocalScale.lean)、[Dyadic](OneSided/Dyadic.lean) 和 [Boundary](OneSided/Boundary.lean) 比较同一中心的两个 Jacobian 样本，截断首次越界时间，选取源半径和二进层数，得到一致上界。 |
@@ -104,7 +125,6 @@ $$
 | 输入 | 待验证的数学内容 |
 |---|---|
 | 稳定导数 | 在实际稳定丛上构造导数作用，并验证每个固定长度的畸变函数连续。 |
-| 谱分解（仅混合性版本） | 源基本集的反向捕获邻域、循环分解与一个循环块上返回映射的相对混合性。 |
 | 叶几何 | 从光滑分裂得到适应度量的收缩估计、局部图或短弧及固定尺度交会。构造局部滑移族，验证短步延拓与轨道控制。 |
 | 几何分析 | 叶体积与 Jacobian 的坐标实现、截断函数的分支及导数控制、局部度量与密度比较、弱 Poincaré 不等式。 |
 
@@ -116,6 +136,8 @@ $$
 lake exe cache get
 lake build OneSided.Direct
 lake env lean -DwarningAsError=true CheckTransitivity.lean
+lake build OneSided.DirectMixing
+lake env lean -DwarningAsError=true CheckDirectMixing.lean
 lake build OneSided.Subexponential
 lake env lean -DwarningAsError=true CheckEq11.lean
 lake env lean -DwarningAsError=true Shear.lean
@@ -131,6 +153,6 @@ lake env lean -DwarningAsError=true Audit.lean
 lake env bash replay.sh --vendor
 ```
 
-[Audit.lean](Audit.lean) 检查全部本地模块及所用的三个 SmoothDynamics 模块的声明与公理依赖，并分别遍历直接证明和各条周期点路线的证明项。`leanchecker` 逐模块复核，选项 `--vendor` 也会检查随仓库提供的外部模块。公理审计不会自动验证光滑实现的假设。
+[Audit.lean](Audit.lean) 检查全部本地模块及所用的三个 SmoothDynamics 模块的声明与公理依赖，并分别遍历直接混合性、多项式乘积、代数模型和周期点路线的证明项。`leanchecker` 逐模块复核，选项 `--vendor` 也会检查随仓库提供的外部模块。公理审计不会自动验证光滑实现的假设。
 
 许可为 [Apache-2.0](LICENSE)。[Vendor](Vendor/README.md) 记录了所用外部源文件的许可、版本和校验值。

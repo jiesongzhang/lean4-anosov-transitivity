@@ -1,12 +1,81 @@
-One-sided transitivity and mixing | Lean 4.36.0
+On Anosov diffeomorphisms with subexponential distortion | Lean 4.36.0
 Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 SmoothDynamics a7f62edfdee7e7bb3ad503aa006a14873ed0be57
 Local verification used Lake path overrides for the pinned source checkouts.
 The checked-in Lake manifest uses Git URLs and commit revisions.
 The theorems are conditional. See README.md for the remaining inputs.
 
+Vendor integrity
+PaperLib/Analysis/LectureErgodicTransformations/MeanDecorrelation.lean: OK
+PaperLib/Analysis/LectureErgodicTransformations/PointwiseErgodic.lean: OK
+PaperLib/Dynamics/Topological/Expansivity.lean: OK
+PaperLib/Dynamics/TopologicalAnosovRigidity/Shadowing/Basic.lean: OK
+PaperLib/Dynamics/TopologicalAnosovRigidity/Shadowing/BowenWalters.lean: OK
+PaperLib/LICENSE: OK
+PaperLib/Probability/Ergodic/ErgodicDecomposition.lean: OK
+PaperLib/Probability/Ergodic/KingmanSubadditive.lean: OK
+PaperLib/Probability/Ergodic/SubadditiveCocycle.lean: OK
+TauCeti/Algebra/Order/Ring/Abs.lean: OK
+TauCeti/Data/ENNReal/Inv.lean: OK
+TauCeti/LICENSE: OK
+TauCeti/MeasureTheory/Function/Lp/CompMeasurePreservingEquiv.lean: OK
+TauCeti/MeasureTheory/Function/LpSeminorm/CompareExp.lean: OK
+TauCeti/MeasureTheory/Measure/GiryMonad.lean: OK
+TauCeti/MeasureTheory/Measure/ProbabilityMeasure/Coding.lean: OK
+TauCeti/MeasureTheory/Measure/ProbabilityMeasure/Ext.lean: OK
+TauCeti/MeasureTheory/Measure/ZeroOne.lean: OK
+TauCeti/MeasureTheory/OuterMeasure/SymmDiff.lean: OK
+TauCeti/Order/SymmDiff.lean: OK
+TauCeti/Probability/Ergodic/BirkhoffLp.lean: OK
+TauCeti/Probability/Ergodic/CondExpProjection.lean: OK
+TauCeti/Probability/Ergodic/FixedSpace.lean: OK
+TauCeti/Probability/Ergodic/InvariantSigma.lean: OK
+TauCeti/Probability/Ergodic/MeanErgodic.lean: OK
+TauCeti/Probability/Kernel/Invariant.lean: OK
+
 Build and audit
-Build completed successfully (6875 jobs).
+✔ [6935/6939] Built OneSided.PathIndependence (2.3s)
+✔ [6937/6939] Built OneSided (1.9s)
+Build completed successfully (6939 jobs).
+OneSided.mixing_of_zero_rate {M : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M} {N : ℕ}
+  {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (C : Cocycle (⇑f) E) (hN : 0 < N)
+  (leaves : LeafGeometry (power f N) (Module.finrank ℝ E) fun j => C.envelope (N * j)) (h : C.Equation11) : Mixing ⇑f
+OneSided.mixing_of_measured_graphs {M E : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M] [Nontrivial M]
+  [MeasurableSpace M] [BorelSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E] [FiniteDimensional ℝ E]
+  {f : M ≃ₜ M} {N : ℕ} (C : Cocycle (⇑f) E) (hN : 0 < N) (R : OrbitRates (power f N)) (V : OrbitRates (power f N).symm)
+  (S : LocalGraphBoxes (power f N) R.γ) (T : LocalGraphBoxes (power f N).symm V.γ) (hB : FixedScale R V)
+  (I : MeasuredSlides C (R.ofGraphs S) (V.ofGraphs T) hB) (h : C.Equation11) : Mixing ⇑f
+OneSided.LiftedProduct.polynomial_of_eq11.{u_1} {X : Type u_1} [MetricSpace X] (P : LiftedProduct X) {M E : Type}
+  [MetricSpace M] [CompactSpace M] [Nonempty M] [NormedAddCommGroup E] [NormedSpace ℝ E] {g : M → M} (C : Cocycle g E)
+  {N d : ℕ} {G : LiftedProduct.CoverCharts d fun j => C.envelope (N * j)} (h : P.SlideProfiles G) (hD : C.Equation11) :
+  ∃ K q, 0 < K ∧ 0 < q ∧ ∀ (x y : X), P.du x (P.b x y) + P.ds y (P.b x y) ≤ K * (1 + dist x y) ^ q
+OneSided.abelian_model_of_eq11.{u_1, u_2, u_3, u_4, u_5} {X E : Type} [MetricSpace X] [CompactSpace X] [Nonempty X]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E] {f : X → X} {S : Type u_1} [Group S] [MetricSpace S]
+  [IsIsometricSMul S S] [MeasurableSpace S] [OpensMeasurableSpace S] {𝕜 : Type u_2} {M : Type u_3} [NormedField 𝕜]
+  [IsAlgClosed 𝕜] [LieRing M] [LieAlgebra ℝ M] [LieAlgebra 𝕜 M] [FiniteDimensional 𝕜 M] {L : Type u_4} {G : Type u_5}
+  [LieRing L] [LieAlgebra ℝ L] [Group G] [TopologicalSpace G] [LieModule.IsNilpotent L L] [TopologicalSpace L]
+  [IsTopologicalAddGroup L] [ContinuousSMul ℝ L] [T2Space L] [FiniteDimensional ℝ L] (C : Cocycle f E)
+  (h : C.Equation11) (ι : L →ₗ⁅ℝ⁆ M) (A : Module.End 𝕜 M) (hA : ∀ (x y : M), A ⁅x, y⁆ = ⁅A x, A y⁆) {d : ℕ}
+  (σ : Fin d → 𝕜) (hσ : ∀ (i : Fin d), 0 < ‖σ i‖) (hspec : ∀ (α : 𝕜), A.HasEigenvalue α → (∃ i, σ i = α) ∨ 1 < ‖α‖)
+  {a : ℝ} (cmp : ModelComparison S C.Ks (fun i => Real.log ‖σ i‖⁻¹) a) (Λ : Subgroup G) (hd : IsDiscrete ↑Λ)
+  (T : G ≃* G) (hT : ∀ x ∈ Λ, T x ∈ Λ) (logG : G → L) (hsurj : Function.Surjective logG) (hcont : Continuous logG)
+  (hmul : ∀ (x y : G), logG (x * y) - logG x - logG y ∈ LieModule.lowerCentralSeries ℝ L L 1)
+  (hcomm : ∀ (x y : G), Commute x y → ⁅logG x, logG y⁆ = 0)
+  (hcompact : ∃ K, IsCompact K ∧ ∀ (x : G), ∃ u ∈ K, ∃ b ∈ Λ, u * b = x)
+  (hunstable :
+    ∀ (g : G),
+      ι (logG g) ∈ ⨆ α, ⨆ (_ : 1 < ‖α‖), A.maxGenEigenspace α →
+        Filter.Tendsto (fun n => (⇑T)^[n] g) Filter.atTop (nhds 1)) :
+  (∀ (i : Fin d), ‖σ i‖ = Real.exp (-a)) ∧ IsLieAbelian L
+'OneSided.mixing_of_zero_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.mixing_of_intrinsic_zero_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.mixing_of_measured_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transport_eq_of_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LiftedProduct.polynomial_of_eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.model_average_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.translation_bound_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.model_modulus_of_eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.abelian_model_of_eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
 OneSided.transitive_of_measured_graphs {M E : Type} [MetricSpace M] [CompactSpace M] [NormedAddCommGroup E]
   [NormedSpace ℝ E] [Nontrivial E] {f : M ≃ₜ M} {N : ℕ} [MeasurableSpace M] [BorelSpace M] [FiniteDimensional ℝ E]
   [ConnectedSpace M] [Nontrivial M] (C : Cocycle (⇑f) E) (R : OrbitRates (power f N)) (V : OrbitRates (power f N).symm)
@@ -68,6 +137,13 @@ OneSided.no_repeller {M : Type} [MetricSpace M] {d : ℕ} {D : ℕ → ℝ} {g :
   (geometry : LeafGeometry g d D) (hs : Subexp D) : IsEmpty (Repeller g)
 'OneSided.transitive_of_periodic_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OneSided.mixing_of_periodic_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.AbelianModel  12 declarations
+OneSided.DirectMixing  31 declarations
+OneSided.MeasuredMixing  1 declarations
+OneSided.ModelSpectrum  50 declarations
+OneSided.ModelRigidity  1 declarations
+OneSided.PathIndependence  21 declarations
+OneSided.PolynomialProduct  86 declarations
 OneSided.Adapted  26 declarations
 OneSided.Adjoint  24 declarations
 OneSided.AtlasTransitivity  66 declarations
@@ -156,8 +232,10 @@ OneSided.Volume  107 declarations
 SmoothDynamics.JacobianDistortion  8 declarations
 SmoothDynamics.StableGraph  37 declarations
 SmoothDynamics.BallVolume  6 declarations
-Axiom audit passed for 2010 declarations (1179 theorems, including generated ones).
+Axiom audit passed for 2212 declarations (1297 theorems, including generated ones).
 Transitivity alone uses all 17 tested steps, without the mixing proof.
+Direct mixing uses endpoint tracing and connectedness without cyclic source data.
+Polynomial product and model rigidity dependencies verified.
 Topological dependencies correct.
 Graph construction passes 13 local and two external dependency checks.
 Measured charts use all 25 tested steps.
@@ -167,43 +245,7 @@ The detection proof uses 44 checked local steps and all 3 required dependencies.
 The cone argument uses exponential closing, recurrence, the cone chain and return growth.
 The optional splitting proof uses all 21 checked steps.
 
-Independent clean build of the atlas route with the following project modules and three PaperLib sources
-AtlasTransitivity AtlasVolume Basin Boundary Bracket Canonical Continuation CoreArcs CoreDecay CoreTrap Direct Distortion Dyadic Energy Equation11 Exclusion FiberProducts FixedScale Geometry GraphArc GraphBox Growth IntrinsicBoxes LateVisits LeafBalls LeafCore LeafDynamics LeafExtent LeafLength LeafRadial LeafVariation Lifting LocalScale LocalVolume MeasuredCharts MinimalSaturated OrbitDistance OrbitJoin OrbitLimits OrbitShift OrbitSubarc Patch Plaques Pointwise Radial RealPlaques Rescale Scope SomePartner Source StablePartners TopologicalSource Tracks Volume
-Vendor/PaperLib/Dynamics/Topological/Expansivity.lean
-Vendor/PaperLib/Dynamics/TopologicalAnosovRigidity/Shadowing/Basic.lean
-Vendor/PaperLib/Dynamics/TopologicalAnosovRigidity/Shadowing/BowenWalters.lean
-Build completed successfully (5614 jobs).
-Atlas import check passed. No Spectral, Mixing, periodic route, PaperLib.Probability or TauCeti.
-
-Vendored file checksums
-PaperLib/Analysis/LectureErgodicTransformations/MeanDecorrelation.lean: OK
-PaperLib/Analysis/LectureErgodicTransformations/PointwiseErgodic.lean: OK
-PaperLib/Dynamics/Topological/Expansivity.lean: OK
-PaperLib/Dynamics/TopologicalAnosovRigidity/Shadowing/Basic.lean: OK
-PaperLib/Dynamics/TopologicalAnosovRigidity/Shadowing/BowenWalters.lean: OK
-PaperLib/LICENSE: OK
-PaperLib/Probability/Ergodic/ErgodicDecomposition.lean: OK
-PaperLib/Probability/Ergodic/KingmanSubadditive.lean: OK
-PaperLib/Probability/Ergodic/SubadditiveCocycle.lean: OK
-TauCeti/Algebra/Order/Ring/Abs.lean: OK
-TauCeti/Data/ENNReal/Inv.lean: OK
-TauCeti/LICENSE: OK
-TauCeti/MeasureTheory/Function/Lp/CompMeasurePreservingEquiv.lean: OK
-TauCeti/MeasureTheory/Function/LpSeminorm/CompareExp.lean: OK
-TauCeti/MeasureTheory/Measure/GiryMonad.lean: OK
-TauCeti/MeasureTheory/Measure/ProbabilityMeasure/Coding.lean: OK
-TauCeti/MeasureTheory/Measure/ProbabilityMeasure/Ext.lean: OK
-TauCeti/MeasureTheory/Measure/ZeroOne.lean: OK
-TauCeti/MeasureTheory/OuterMeasure/SymmDiff.lean: OK
-TauCeti/Order/SymmDiff.lean: OK
-TauCeti/Probability/Ergodic/BirkhoffLp.lean: OK
-TauCeti/Probability/Ergodic/CondExpProjection.lean: OK
-TauCeti/Probability/Ergodic/FixedSpace.lean: OK
-TauCeti/Probability/Ergodic/InvariantSigma.lean: OK
-TauCeti/Probability/Ergodic/MeanErgodic.lean: OK
-TauCeti/Probability/Kernel/Invariant.lean: OK
-
-Standalone tests, shear example and kernel replay including vendored modules (REPLAY_JOBS=3)
+Independent tests and kernel replay (92 OneSided, 3 SmoothDynamics, 24 vendor modules)
 OneSided.transitive_of_zero_rate {M : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M} {N : ℕ}
   {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (C : Cocycle (⇑f) E)
   (leaves : LeafGeometry (power f N) (Module.finrank ℝ E) fun j => C.envelope (N * j)) (h : C.Equation11) :
@@ -226,6 +268,20 @@ OneSided.transitive_of_intrinsic_zero_rate {M : Type} [MetricSpace M] [CompactSp
 'OneSided.transitive_of_zero_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OneSided.transitive_of_intrinsic_zero_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 Transitivity import check passed. No Spectral, Mixing, periodic route, PaperLib or TauCeti.
+OneSided.OrbitBrackets.mixing_of_transitive {M : Type} [MetricSpace M] {g : M ≃ₜ M} {S : M → Type}
+  [(x : M) → MetricSpace (S x)] {o : (x : M) → S x} {incl : (x : M) → S x → M} [CompactSpace M] [PreconnectedSpace M]
+  (B : OrbitBrackets g S o incl) (ht : Transitive ⇑g) : Mixing ⇑g
+OneSided.mixing_of_zero_rate {M : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M} {N : ℕ}
+  {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (C : Cocycle (⇑f) E) (hN : 0 < N)
+  (leaves : LeafGeometry (power f N) (Module.finrank ℝ E) fun j => C.envelope (N * j)) (h : C.Equation11) : Mixing ⇑f
+OneSided.mixing_of_intrinsic_zero_rate {M : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {N d : ℕ} {V : M → Type} [(x : M) → NormedAddCommGroup (V x)] [(x : M) → NormedSpace ℝ (V x)]
+  (C : FiberCocycle (⇑f) V) (hN : 0 < N) (leaves : LeafGeometry (power f N) d fun j => C.envelope (N * j))
+  (h : C.Equation11) : Mixing ⇑f
+'OneSided.OrbitBrackets.mixing_of_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.mixing_of_zero_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.mixing_of_intrinsic_zero_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Direct mixing import check passed.
 OneSided.transitive_or_repeller_of_topologicalAnosov {M : Type} [MetricSpace M] [CompactSpace M] {g : M ≃ₜ M}
   [Nonempty M] (hg : Dynamics.IsTopologicalAnosov g) : Transitive ⇑g ∨ Nonempty (Repeller g)
 OneSided.transitive_of_measured_charts {M E : Type} [MetricSpace M] [CompactSpace M] [NormedAddCommGroup E]
@@ -283,43 +339,45 @@ Direct import check passed. No project periodic route, PaperLib or TauCeti.
 'Shear.equation11' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Shear.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying OneSided.AtlasTransitivity
+replaying OneSided.AbelianModel
 replaying OneSided.Adapted
 replaying OneSided.Adjoint
 replaying OneSided.Basin
-replaying OneSided.BlockSelection
 replaying OneSided.AtlasVolume
+replaying OneSided.BlockSelection
+replaying OneSided.Boundary
 replaying OneSided.Bracket
 replaying OneSided.Canonical
-replaying OneSided.Boundary
-replaying OneSided.ChangeOfVariables
 replaying OneSided.Closing
+replaying OneSided.ChangeOfVariables
 replaying OneSided.Cocycle
 replaying OneSided.Cone
-replaying OneSided.Comparison
 replaying OneSided.ConeAssembly
+replaying OneSided.Comparison
 replaying OneSided.CoreArcs
-replaying OneSided.Conjugation
-replaying OneSided.Continuation
 replaying OneSided.CoreDecay
+replaying OneSided.Continuation
+replaying OneSided.Conjugation
 replaying OneSided.CoreTrap
 replaying OneSided.Detection
 replaying OneSided.Direct
+replaying OneSided.DirectMixing
 replaying OneSided.Distortion
 replaying OneSided.Dyadic
-replaying OneSided.EnvelopeNorm
 replaying OneSided.Energy
+replaying OneSided.EnvelopeNorm
 replaying OneSided.Equation11
 replaying OneSided.Exclusion
 replaying OneSided.FiberProducts
 replaying OneSided.Fibers
 replaying OneSided.FixedScale
 replaying OneSided.FromSplitting
-replaying OneSided.Gelfand
 replaying OneSided.GeometricCore
+replaying OneSided.Gelfand
 replaying OneSided.Geometry
 replaying OneSided.GlobalHolder
-replaying OneSided.GraphBox
 replaying OneSided.GraphArc
+replaying OneSided.GraphBox
 replaying OneSided.Growth
 replaying OneSided.LateVisits
 replaying OneSided.IntrinsicBoxes
@@ -330,14 +388,17 @@ replaying OneSided.LeafExtent
 replaying OneSided.LeafLength
 replaying OneSided.LeafRadial
 replaying OneSided.LeafVariation
-replaying OneSided.LeastPeriod
 replaying OneSided.Lifting
+replaying OneSided.LeastPeriod
 replaying OneSided.LocalScale
 replaying OneSided.LocalVolume
-replaying OneSided.Main
 replaying OneSided.MeasuredCharts
-replaying OneSided.MinimalSaturated
+replaying OneSided.Main
+replaying OneSided.MeasuredMixing
 replaying OneSided.MetricChange
+replaying OneSided.MinimalSaturated
+replaying OneSided.ModelRigidity
+replaying OneSided.ModelSpectrum
 replaying OneSided.OrbitDistance
 replaying OneSided.OrbitJoin
 replaying OneSided.OrbitLimits
@@ -345,19 +406,21 @@ replaying OneSided.OrbitShift
 replaying OneSided.OrbitSubarc
 replaying OneSided.PaperLib
 replaying OneSided.Patch
+replaying OneSided.PathIndependence
 replaying OneSided.Periodic
 replaying OneSided.Plaques
 replaying OneSided.Pointwise
+replaying OneSided.PolynomialProduct
 replaying OneSided.Profiles
 replaying OneSided.Radial
 replaying OneSided.RateSplit
 replaying OneSided.RealPlaques
-replaying OneSided.RegularReturns
 replaying OneSided.Rescale
+replaying OneSided.RegularReturns
 replaying OneSided.Scope
+replaying OneSided.Source
 replaying OneSided.ShadowCone
 replaying OneSided.SomePartner
-replaying OneSided.Source
 replaying OneSided.Spectral
 replaying OneSided.Splitting
 replaying OneSided.StablePartners
@@ -371,23 +434,23 @@ replaying SmoothDynamics.JacobianDistortion
 replaying SmoothDynamics.StableGraph
 replaying SmoothDynamics.BallVolume
 replaying PaperLib.Analysis.LectureErgodicTransformations.MeanDecorrelation
-replaying PaperLib.Analysis.LectureErgodicTransformations.PointwiseErgodic
 replaying PaperLib.Dynamics.Topological.Expansivity
 replaying PaperLib.Dynamics.TopologicalAnosovRigidity.Shadowing.Basic
+replaying PaperLib.Analysis.LectureErgodicTransformations.PointwiseErgodic
 replaying PaperLib.Dynamics.TopologicalAnosovRigidity.Shadowing.BowenWalters
 replaying PaperLib.Probability.Ergodic.ErgodicDecomposition
 replaying PaperLib.Probability.Ergodic.KingmanSubadditive
-replaying TauCeti.Algebra.Order.Ring.Abs
 replaying PaperLib.Probability.Ergodic.SubadditiveCocycle
+replaying TauCeti.Algebra.Order.Ring.Abs
 replaying TauCeti.Data.ENNReal.Inv
 replaying TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 replaying TauCeti.MeasureTheory.Function.Lp.CompMeasurePreservingEquiv
 replaying TauCeti.MeasureTheory.Measure.GiryMonad
 replaying TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Coding
-replaying TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Ext
 replaying TauCeti.MeasureTheory.Measure.ZeroOne
-replaying TauCeti.MeasureTheory.OuterMeasure.SymmDiff
+replaying TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Ext
 replaying TauCeti.Order.SymmDiff
+replaying TauCeti.MeasureTheory.OuterMeasure.SymmDiff
 replaying TauCeti.Probability.Ergodic.BirkhoffLp
 replaying TauCeti.Probability.Ergodic.CondExpProjection
 replaying TauCeti.Probability.Ergodic.FixedSpace
