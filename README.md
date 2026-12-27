@@ -1,8 +1,8 @@
 # One-sided subexponential distortion and Anosov transitivity
 
-[中文说明](README.zh.md) · [Standalone test](CheckEq11.lean) · [Sources](SOURCES.md) · [Audit](Audit.lean) · [GitHub Actions](https://github.com/jiesongzhang/lean4-anosov-transitivity/actions/workflows/lean.yml)
+[中文说明](README.zh.md) · [Transitivity test](CheckTransitivity.lean) · [Mixing test](CheckEq11.lean) · [Sources](SOURCES.md) · [Audit](Audit.lean) · [GitHub Actions](https://github.com/jiesongzhang/lean4-anosov-transitivity/actions/workflows/lean.yml)
 
-This Lean 4 project proves a **conditional mixing theorem** from equation (1.1) of *One-sided periodic data and the classification of Anosov diffeomorphisms*. It formalizes the geometric argument in Sections 3–6. The construction of the geometric inputs for an arbitrary smooth Anosov system remains open. Topological classification is outside the scope of the project.
+This Lean 4 project proves **topological transitivity from zero distortion rate and explicit leaf geometry**. The proof constructs a transitive source directly from the local brackets. It needs no spectral decomposition, periodic approximation or mixing assumption. A separate mixing result takes cyclic source data. Constructing the leaf data for a general smooth Anosov diffeomorphism remains open in Lean.
 
 ## Main theorem
 
@@ -15,19 +15,34 @@ $$
 
 Both norms use the same segment. The supremum is taken at exactly time $n$. No rate assumption is imposed on the other bundle.
 
-[Subexponential.lean](OneSided/Subexponential.lean) proves **`mixing_of_eq11`** and **`transitive_of_eq11`** for $f$ from (1.1) and `GeometricInputs`. The latter specifies dimension at least two, a positive iterate $f^N$, [cyclic source data](OneSided/Spectral.lean) for this iterate and [leaf geometry](OneSided/GeometricCore.lean) with the distortion bound $D_j=\max_{0\le i\le Nj} K_s(i)$. The proof derives subexponential growth of $D_j$ directly, excludes proper repellers, then uses connectedness and the spectral input to recover mixing of $f$. The exclusion step `no_repeller_of_eq11` uses no spectral decomposition.
+### Transitivity alone
+
+[Direct.lean](OneSided/Direct.lean) proves **`transitive_of_zero_rate`**. In addition to (1.1), give [`LeafGeometry`](OneSided/LeafCore.lean) for an iterate $g=f^N$ with the envelope $D_j=\max_{0\le i\le Nj} K_s(i)$. The conclusion of `hit_of_zero_rate` is that for every pair of nonempty open sets $U,V$ there exist $n\ge 0$ and $x\in U$ such that $f^n x\in V$. The proof also works with [intrinsic products on different fibers](OneSided/FiberProducts.lean).
 
 ```lean
-import OneSided.Subexponential
+import OneSided.Direct
 open OneSided
 
-#check mixing_of_eq11
-#check transitive_of_eq11
-#check open_sets_of_eq11
-#print axioms mixing_of_eq11
+#check transitive_of_zero_rate
+#check hit_of_zero_rate
+#check transitive_of_intrinsic_zero_rate
+#print axioms transitive_of_zero_rate
 ```
 
-The [standalone test](CheckEq11.lean) expands (1.1) and the conclusion on open sets. It rejects imports of the periodic route, PaperLib and TauCeti. No periodic spectrum, periodic approximation, Lyapunov decomposition or shadowing hypothesis is required by this proof.
+[CheckTransitivity.lean](CheckTransitivity.lean) unfolds the limit and the open-set assertion. It fails if the spectral or mixing modules, the periodic proof or the external ergodic libraries are imported.
+
+[Pointwise.lean](OneSided/Pointwise.lean) also proves that if $n^{-1}\log K(A_n(x))\to0$ for **every** $x$, then (1.1) holds. For a fixed tolerance, continuity and compactness bound the lengths of the good blocks needed at different points. Subadditivity combines the blocks with a bounded remainder. The corresponding transitivity theorem is `transitive_of_pointwise_zero`. Exact conformality, $\log K(A_1(x))=0$ at every point, gives `transitive_of_zero_step`.
+
+### Why no spectral input is needed
+
+1. Choose a [minimal nonempty closed invariant union of stable sets](OneSided/MinimalSaturated.lean) $K$. Compactness and the backward contraction of orbit brackets give [uniform forward convergence](OneSided/CoreDecay.lean) on stable orbit cores.
+2. Fix $p\in K$. Let $L_p$ consist of points $x$ such that arbitrarily long orbit segments in $K$ start in any neighborhood of $x$ and end in any neighborhood of $p$. The set contains a backward accumulation point of $p$ and is closed and invariant. To see that it is stable-saturated, let $y$ be forward asymptotic to $x$. At a large intermediate time $m$, splice the old segment with the orbit of $y$ using a bracket. Backward contraction puts the new starting point near $y$. Uniform forward convergence puts the new endpoint near $p$ when the remaining length is large. The new segment lies in $K$ by stable saturation. Thus $L_p=K$ by minimality. This proves [arbitrarily late relative visits](OneSided/LateVisits.lean).
+3. Brackets also give a [strict inverse trapping neighborhood](OneSided/CoreTrap.lean) of $K$. If $K$ is proper we obtain a repeller with exactly the visit property used by the volume argument. Otherwise the visits already give transitivity. [Source.lean](OneSided/Source.lean) proves this alternative.
+4. The [geometric exclusion](OneSided/LeafCore.lean) eliminates the proper case under (1.1). Transitivity passes from the iterate to $f$.
+
+### Mixing with cyclic source data
+
+[Subexponential.lean](OneSided/Subexponential.lean) retains `mixing_of_eq11` and `transitive_of_eq11` for `GeometricInputs`. This version asks for dimension at least two, a positive iterate, its [cyclic source data](OneSided/Spectral.lean) and its leaf geometry. [CheckEq11.lean](CheckEq11.lean) tests the stronger conclusion for every sufficiently large time.
 
 ## Ways to verify and transport (1.1)
 
@@ -37,7 +52,7 @@ The [standalone test](CheckEq11.lean) expands (1.1) and the conclusion on open s
 | For each $\varepsilon>0$ a single length $n>0$ with $\log K_s(n)<\varepsilon n$ suffices. The length is uniform in $x$. | `Cocycle.equation11_iff_good_lengths` |
 | Testing along multiples of any fixed positive integer suffices. | `Cocycle.equation11_iff_multiples` |
 | Uniform quasiconformality or a uniform polynomial bound implies (1.1). | `Cocycle.equation11_of_bounded`, `Cocycle.equation11_of_polynomial` |
-| [Varying fibers](OneSided/Fibers.lean) admit the intrinsic formulation. Pointwise isometric frames preserve each distortion and need no regularity. | `mixing_of_intrinsic_eq11`, `FiberCocycle.framed_Ks`, `mixing_of_fiber_eq11` |
+| [Varying fibers](OneSided/FiberProducts.lean) admit the intrinsic formulation. Pointwise isometric frames preserve each distortion and need no regularity. | `mixing_of_intrinsic_eq11`, `FiberCocycle.framed_Ks`, `mixing_of_fiber_eq11` |
 | A [change of frame](OneSided/MetricChange.lean) with uniformly bounded condition number preserves (1.1). Only the endpoint coordinate changes enter. | `Cocycle.FrameChange.equation11_iff_of_condition` |
 | Applying the hypotheses to the inverse gives mixing in forward time. | `mixing_of_inverse_eq11` |
 
@@ -64,7 +79,7 @@ The proof identifies the [norm of conjugation](OneSided/Adjoint.lean) with disto
 ## Remaining smooth inputs for the direct theorem
 
 * Construct the stable derivative on its actual fibers and establish continuity of each scalar distortion function.
-* Supply a trapping neighborhood and the cyclic structure of a source basic set. The [spectral input](OneSided/Spectral.lean) includes relative mixing of the return on one cyclic piece.
+* For the mixing theorem only, supply [cyclic source data](OneSided/Spectral.lean), including relative mixing of the return on a cyclic piece.
 * Construct proper intrinsic leaves with minimizing segments, contracting orbit brackets, volume data and local holonomy boxes. [ChangeOfVariables](OneSided/ChangeOfVariables.lean) supplies a separate constructor for the branch estimate under smooth coordinate and density hypotheses.
 * Realize the local Jacobian samples, cutoff transport and weak Poincaré inequality. Construct admissible prefixes and prove the extension, displacement continuity, track and local disk hypotheses in [Transport](OneSided/Continuation.lean). The segment estimate is a theorem derived from these data.
 
@@ -74,6 +89,8 @@ For **(1.1) alone**, use the checked-in Lean 4.36.0 toolchain and manifest.
 
 ```sh
 lake exe cache get
+lake build OneSided.Direct
+lake env lean -DwarningAsError=true CheckTransitivity.lean
 lake build OneSided.Subexponential
 lake env lean -DwarningAsError=true CheckEq11.lean
 lake env lean -DwarningAsError=true Shear.lean

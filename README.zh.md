@@ -1,8 +1,8 @@
 # 单侧次指数畸变与 Anosov 传递性
 
-[English](README.md) · [独立测试](CheckEq11.lean) · [外部定理与源码清单](SOURCES.md) · [公理审计](Audit.lean) · [构建记录](verification.txt)
+[English](README.md) · [传递性测试](CheckTransitivity.lean) · [混合性测试](CheckEq11.lean) · [外部定理与源码清单](SOURCES.md) · [公理审计](Audit.lean) · [构建记录](verification.txt)
 
-本仓库形式化了 *One-sided periodic data and the classification of Anosov diffeomorphisms* 中从式 (1.1) 经第 3–6 节得到拓扑混合与拓扑传递的论证。**目前的 Lean 结论以谱分解和叶几何为条件。** 从光滑 Anosov 定义构造这些输入仍待完成。后续分类部分不在本仓库的范围内。
+本仓库在 Lean 4 中证明了**单侧畸变增长率为零加上叶几何条件推出拓扑传递性**。证明从局部交会条件直接构造传递的排斥集，无需谱分解、混合性假设或周期逼近。从光滑 Anosov 定义构造叶几何输入仍待完成。另有一条附加循环分解条件的混合性定理。
 
 ## 主定理
 
@@ -15,19 +15,34 @@ $$
 
 两项范数取自同一条长度恰为 $n$ 的轨道段。另一方向不加指数条件。
 
-[Subexponential.lean](OneSided/Subexponential.lean) 的 **`mixing_of_eq11`** 和 **`transitive_of_eq11`** 从 (1.1) 与 `GeometricInputs` 推出原映射的拓扑混合与传递性。几何输入指定纤维维数至少为二，并给出某个正次迭代 $f^N$ 的[源基本集循环分解](OneSided/Spectral.lean)与[叶几何](OneSided/GeometricCore.lean)。其中用到的畸变界是 $D_j=\max_{0\le i\le Nj}K_s(i)$。Lean 先从 (1.1) 证明 $D_j$ 次指数增长，再排除真排斥子，最后利用连通性和循环分解得到原映射的混合性。排除真排斥子的定理 `no_repeller_of_eq11` 单独成立，无需谱分解。
+### 只证明拓扑传递性
+
+[Direct.lean](OneSided/Direct.lean) 中的 **`transitive_of_zero_rate`** 从式 (1.1) 和迭代 $g=f^N$ 的 [`LeafGeometry`](OneSided/LeafCore.lean) 推出原映射的传递性。这里 $D_j=\max_{0\le i\le Nj}K_s(i)$。`hit_of_zero_rate` 的结论是对任意两个非空开集 $U,V$，存在 $n\ge 0$ 和 $x\in U$ 使得 $f^n x\in V$。也可直接使用[不同纤维之间的内在乘积](OneSided/FiberProducts.lean)。
 
 ```lean
-import OneSided.Subexponential
+import OneSided.Direct
 open OneSided
 
-#check mixing_of_eq11
-#check transitive_of_eq11
-#check open_sets_of_eq11
-#print axioms mixing_of_eq11
+#check transitive_of_zero_rate
+#check hit_of_zero_rate
+#check transitive_of_intrinsic_zero_rate
+#print axioms transitive_of_zero_rate
 ```
 
-[独立测试](CheckEq11.lean) 将 (1.1) 和对任意两个非空开集、任意充分大的时间均有命中的结论完全展开，并检查没有导入周期点路线、PaperLib 或 TauCeti。这一证明不需要 Kalinin、Wang–Sun、Oseledets、遍历分解或周期跟踪。
+[独立测试](CheckTransitivity.lean) 展开极限和开集命中结论。若导入谱分解、混合性、周期点路线或外部遍历论模块，测试就会失败。
+
+[Pointwise.lean](OneSided/Pointwise.lean) 还证明了逐点版本。若对**每个** $x$ 都有 $n^{-1}\log K(A_n(x))\to0$，则固定精度后，连续性和紧性给出各点所需轨道段长度的统一上界。次可加性将这些轨道段拼接起来，剩余段长度有界，从而得到 (1.1)。相应的传递性定理是 `transitive_of_pointwise_zero`。若每一步都有 $\log K(A_1(x))=0$，可使用 `transitive_of_zero_step`。
+
+### 如何省去谱分解
+
+1. 在非空闭不变且稳定饱和的集合中[选出一个按包含关系极小的集合](OneSided/MinimalSaturated.lean) $K$。紧性和反向收缩给出局部稳定轨道的[一致正向收敛](OneSided/CoreDecay.lean)。
+2. 固定 $p\in K$。记 $L_p$ 为满足以下条件的点 $x$ 的全体。任给 $x$ 和 $p$ 的邻域，都有任意长的 $K$ 内轨道段从前者出发到达后者。该集合含有 $p$ 的反向聚点，闭且不变。若 $y$ 与 $x$ 正向渐近，选取足够大的中间时刻，让现有轨道段与 $y$ 的轨道在该时刻局部交会。反向收缩保证新起点接近 $y$，剩余时间足够长时一致正向收敛保证新终点接近 $p$。稳定饱和性保证新轨道仍在 $K$ 中。因此 $L_p$ 稳定饱和，由极小性得到 $L_p=K$，即[任意晚的相对访问](OneSided/LateVisits.lean)。
+3. 局部交会还给出 $K$ 的[严格反向捕获邻域](OneSided/CoreTrap.lean)。若 $K$ 是真子集，便得到体积论证所需的真排斥集。否则上一步已经给出传递性。[Source.lean](OneSided/Source.lean) 证明了这一二择一结论。
+4. [几何排除定理](OneSided/LeafCore.lean) 在 (1.1) 下排除真排斥集。由 $g$ 的传递性得到 $f$ 的传递性。
+
+### 附加循环分解条件的混合性定理
+
+[Subexponential.lean](OneSided/Subexponential.lean) 保留了以 `GeometricInputs` 为条件的 `mixing_of_eq11` 和 `transitive_of_eq11`。这一版本指定维数至少为二，给定某个正次迭代的[循环分解](OneSided/Spectral.lean)及叶几何。[混合性测试](CheckEq11.lean) 检查对所有充分大的时间均有命中的结论。
 
 ## 如何使用式 (1.1)
 
@@ -47,7 +62,7 @@ open OneSided
 
 | 论文部分 | 证明和代码 |
 |---|---|
-| §3 排斥子 | [Basin](OneSided/Basin.lean) 和 [Plaques](OneSided/Plaques.lean) 证明吸引域开且真、饱和性、反向进入、通往排斥子的非稳定叶以及稳定叶上的首个边界点。[Spectral](OneSided/Spectral.lean) 从一个源基本集的循环分解得到所需的相对访问性质。 |
+| §3 排斥子 | [Basin](OneSided/Basin.lean) 和 [Plaques](OneSided/Plaques.lean) 证明吸引域开且真、饱和性、反向进入、通往排斥子的非稳定叶以及稳定叶上的首个边界点。[Spectral](OneSided/Spectral.lean) 在混合性版本中从一个源基本集的循环分解得到所需的相对访问性质。 |
 | §3 反向体积 | [Volume](OneSided/Volume.lean) 在源端将可数个单射分支分割成不交集，证明面积上界、紧性给出的统一访问时间、体积比较和小盘像不能包含固定半径球的结论。 |
 | §4 临界能量 | [Energy](OneSided/Energy.lean) 证明极大分支接触点处的导数比较、临界能量上界、嵌套球均值比较、二进求和与连通集上不交球的能量计数，得到直径估计。 |
 | §5 边界估计 | [JacobianDistortion](https://github.com/jiesongzhang/lean4-smooth-dynamics/blob/a7f62edfdee7e7bb3ad503aa006a14873ed0be57/SmoothDynamics/JacobianDistortion.lean)、[Rescale](OneSided/Rescale.lean)、[LocalScale](OneSided/LocalScale.lean)、[Dyadic](OneSided/Dyadic.lean) 和 [Boundary](OneSided/Boundary.lean) 比较同一中心的两个 Jacobian 样本，截断首次越界时间，选取源半径和二进层数，得到一致上界。 |
@@ -76,7 +91,7 @@ $$
 | 输入 | 待验证的数学内容 |
 |---|---|
 | 稳定导数 | 在实际稳定丛上构造导数作用，并验证每个固定长度的畸变函数连续。 |
-| 谱分解 | 源基本集的反向捕获邻域、循环分解与一个循环块上返回映射的相对混合性。 |
+| 谱分解（仅混合性版本） | 源基本集的反向捕获邻域、循环分解与一个循环块上返回映射的相对混合性。 |
 | 叶几何 | 固有叶度量的紧球与极小线段、括号映射、局部滑动族、短步延拓和轨道控制。 |
 | 几何分析 | 叶体积与 Jacobian 的坐标实现、截断函数的分支及导数控制、局部倍增和弱 Poincaré 不等式。 |
 
@@ -86,6 +101,8 @@ $$
 
 ```sh
 lake exe cache get
+lake build OneSided.Direct
+lake env lean -DwarningAsError=true CheckTransitivity.lean
 lake build OneSided.Subexponential
 lake env lean -DwarningAsError=true CheckEq11.lean
 lake env lean -DwarningAsError=true Shear.lean

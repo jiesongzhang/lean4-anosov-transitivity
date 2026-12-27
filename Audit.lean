@@ -12,6 +12,10 @@ example {M E : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M]
       ∃ n : ℕ, ∃ x ∈ U, f^[n] x ∈ V :=
   transitive_iff.mp (transitive_of_detection C b a h)
 
+#check OneSided.hit_of_zero_rate
+#print axioms OneSided.transitive_of_zero_rate
+#print axioms OneSided.transitive_of_pointwise_zero
+#print axioms OneSided.transitive_of_intrinsic_zero_rate
 #check OneSided.open_sets_of_eq11
 #check OneSided.mixing_of_intrinsic_eq11
 #print axioms OneSided.mixing_of_intrinsic_eq11
@@ -72,7 +76,9 @@ run_cmd do
       unless [`propext, `Classical.choice, `Quot.sound].contains ax do
         throwError "Unexpected axiom {ax} in {n}"
     count := count + 1
-  for mod in [`Adapted, `Adjoint, `Basin, `BlockSelection, `Boundary, `Bracket,
+  for mod in [`CoreDecay, `CoreTrap, `MinimalSaturated, `LateVisits, `Source,
+      `Direct, `Pointwise, `Equation11, `LeafCore, `FiberProducts,
+      `Adapted, `Adjoint, `Basin, `BlockSelection, `Boundary, `Bracket,
       `ChangeOfVariables, `Closing, `Cocycle, `Comparison, `Cone, `ConeAssembly, `Conjugation,
       `Continuation, `Detection, `Distortion, `Dyadic, `Energy, `EnvelopeNorm, `Exclusion,
       `Fibers, `FromSplitting, `Gelfand, `GeometricCore, `Geometry, `GlobalHolder, `Growth,
@@ -85,6 +91,18 @@ run_cmd do
   unless byMod.contains `SmoothDynamics.JacobianDistortion do throwError "Missing Jacobian module"
   logInfo m!"SmoothDynamics.JacobianDistortion  {byMod.getD `SmoothDynamics.JacobianDistortion 0} declarations"
   logInfo m!"Axiom audit passed for {count} declarations ({thms} theorems, including generated ones)."
+  let simple := ((traverseLocal env `OneSided.hit_of_zero_rate).run {}).2
+  let simpleSteps := [`Cocycle.subexp_of_eq11, `no_repeller_of_eq11,
+    `OrbitBrackets.transitive_or_repeller, `minimal_saturated, `OrbitBrackets.core_decay,
+    `OrbitBrackets.core_trap, `lateSet.saturated, `OrbitBrackets.late_visits, `Repeller.edge,
+    `BackwardVolume.forbidden, `EnergyData.dist_le, `Charts.diameter, `growth_bound,
+    `Transport.complete, `Edge.exclude, `no_repeller, `of_iterate]
+  for n in simpleSteps do
+    unless simple.contains (`OneSided ++ n) do throwError "Missing from transitivity: {n}"
+  for n in [`Spectral.mixing, `Spectral.alternative, `mixing_of_iterate, `mixing_of_eq11,
+      `Mixing.transitive, `transitive_of_eq11, `Cocycle.subexp_of_detection] do
+    if simple.contains (`OneSided ++ n) then throwError "Unexpected transitivity dependency: {n}"
+  logInfo m!"Transitivity alone uses all {simpleSteps.length} tested steps, without the mixing proof."
   let direct := ((traverseLocal env `OneSided.transitive_of_eq11).run {}).2
   let directSteps := [`Cocycle.subexp_of_eq11, `Cocycle.envelope_eq_Ks, `Cocycle.attained,
     `Subexp.of_tendsto_zero, `Subexp.envelope, `Subexp.iterate, `no_repeller_of_eq11,

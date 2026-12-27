@@ -6,7 +6,14 @@ The checked-in Lake manifest uses Git URLs and commit revisions.
 The theorems are conditional. See README.md for the remaining inputs.
 
 Build and audit
-Build completed successfully (6785 jobs).
+Build completed successfully (6805 jobs).
+OneSided.hit_of_zero_rate {M : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M} {N : ℕ} {E : Type}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] (C : Cocycle (⇑f) E)
+  (leaves : LeafGeometry (power f N) (Module.finrank ℝ E) fun j => C.envelope (N * j)) (h : C.Equation11) (U V : Set M)
+  (hu : IsOpen U) (u : U.Nonempty) (hv : IsOpen V) (v : V.Nonempty) : ∃ n, ∃ x ∈ U, (⇑f)^[n] x ∈ V
+'OneSided.transitive_of_zero_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_pointwise_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_intrinsic_zero_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 OneSided.open_sets_of_eq11 {M E : Type} [MetricSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompactSpace M]
   [ConnectedSpace M] {f : M ≃ₜ M} (C : Cocycle (⇑f) E) (geometry : GeometricInputs C) (h : C.Equation11) (U V : Set M)
   (hu : IsOpen U) (u : U.Nonempty) (hv : IsOpen V) (v : V.Nonempty) : ∃ N, ∀ n ≥ N, ∃ x ∈ U, (⇑f)^[n] x ∈ V
@@ -48,6 +55,16 @@ OneSided.no_repeller {M : Type} [MetricSpace M] {d : ℕ} {D : ℕ → ℝ} {g :
   (geometry : LeafGeometry g d D) (hs : Subexp D) : IsEmpty (Repeller g)
 'OneSided.transitive_of_periodic_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OneSided.mixing_of_periodic_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.CoreDecay  2 declarations
+OneSided.CoreTrap  1 declarations
+OneSided.MinimalSaturated  3 declarations
+OneSided.LateVisits  12 declarations
+OneSided.Source  1 declarations
+OneSided.Direct  7 declarations
+OneSided.Pointwise  4 declarations
+OneSided.Equation11  16 declarations
+OneSided.LeafCore  28 declarations
+OneSided.FiberProducts  49 declarations
 OneSided.Adapted  26 declarations
 OneSided.Adjoint  24 declarations
 OneSided.Basin  43 declarations
@@ -68,10 +85,10 @@ OneSided.Dyadic  4 declarations
 OneSided.Energy  104 declarations
 OneSided.EnvelopeNorm  19 declarations
 OneSided.Exclusion  4 declarations
-OneSided.Fibers  49 declarations
+OneSided.Fibers  4 declarations
 OneSided.FromSplitting  11 declarations
 OneSided.Gelfand  48 declarations
-OneSided.GeometricCore  32 declarations
+OneSided.GeometricCore  4 declarations
 OneSided.Geometry  36 declarations
 OneSided.GlobalHolder  24 declarations
 OneSided.Growth  10 declarations
@@ -79,7 +96,7 @@ OneSided.LeastPeriod  11 declarations
 OneSided.Lifting  31 declarations
 OneSided.LocalScale  4 declarations
 OneSided.Main  3 declarations
-OneSided.MetricChange  46 declarations
+OneSided.MetricChange  42 declarations
 OneSided.PaperLib  7 declarations
 OneSided.Patch  41 declarations
 OneSided.Periodic  44 declarations
@@ -92,17 +109,22 @@ OneSided.Rescale  29 declarations
 OneSided.ShadowCone  3 declarations
 OneSided.Spectral  44 declarations
 OneSided.Splitting  29 declarations
-OneSided.Subexponential  40 declarations
+OneSided.Subexponential  24 declarations
 OneSided.Tempered  5 declarations
 OneSided.Tracks  3 declarations
 OneSided.Transitivity  2 declarations
 OneSided.Volume  107 declarations
 SmoothDynamics.JacobianDistortion  8 declarations
-Axiom audit passed for 1411 declarations (809 theorems, including generated ones).
+Axiom audit passed for 1441 declarations (835 theorems, including generated ones).
+Transitivity alone uses all 17 tested steps, without the mixing proof.
 The direct proof uses all 18 checked steps from (1.1) to transitivity.
 The detection proof uses 44 checked local steps and all 3 required dependencies.
 The cone argument uses exponential closing, recurrence, the cone chain and return growth.
 The optional splitting proof uses all 21 checked steps.
+
+Transitivity-only clean build from the following local sources plus pinned dependencies
+Basin Boundary Bracket Continuation CoreDecay CoreTrap Direct Distortion Dyadic Energy Equation11 Exclusion FiberProducts Geometry Growth LateVisits LeafCore Lifting LocalScale MinimalSaturated Patch Plaques Pointwise Radial Rescale Source Tracks Volume
+CheckTransitivity.lean passed without the project spectral, mixing or periodic modules.
 
 Vendored file checksums
 PaperLib/Analysis/LectureErgodicTransformations/MeanDecorrelation.lean: OK
@@ -129,7 +151,29 @@ TauCeti/Probability/Ergodic/InvariantSigma.lean: OK
 TauCeti/Probability/Ergodic/MeanErgodic.lean: OK
 TauCeti/Probability/Kernel/Invariant.lean: OK
 
-Standalone import check, shear example and kernel replay with vendored modules
+Standalone tests, shear example and kernel replay including vendored modules
+OneSided.transitive_of_zero_rate {M : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M} {N : ℕ}
+  {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (C : Cocycle (⇑f) E)
+  (leaves : LeafGeometry (power f N) (Module.finrank ℝ E) fun j => C.envelope (N * j)) (h : C.Equation11) :
+  Transitive ⇑f
+OneSided.transitive_of_pointwise_zero {M : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {N : ℕ} {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (C : Cocycle (⇑f) E) [Nontrivial E]
+  (leaves : LeafGeometry (power f N) (Module.finrank ℝ E) fun j => C.envelope (N * j))
+  (h : ∀ (x : M), Tendsto (fun n => C.logDist n x / ↑n) atTop (𝓝 0)) : Transitive ⇑f
+OneSided.transitive_of_zero_step {M : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M} {N : ℕ}
+  {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (C : Cocycle (⇑f) E) [Nontrivial E]
+  (leaves : LeafGeometry (power f N) (Module.finrank ℝ E) fun j => C.envelope (N * j))
+  (h : ∀ (x : M), Real.log (distortion (C.step x)) = 0) : Transitive ⇑f
+OneSided.transitive_of_intrinsic_zero_rate {M : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {N d : ℕ} {V : M → Type} [(x : M) → NormedAddCommGroup (V x)] [(x : M) → NormedSpace ℝ (V x)]
+  (C : FiberCocycle (⇑f) V) (leaves : LeafGeometry (power f N) d fun j => C.envelope (N * j)) (h : C.Equation11) :
+  Transitive ⇑f
+'OneSided.OrbitBrackets.transitive_or_repeller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_zero_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_pointwise_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_zero_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_intrinsic_zero_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transitivity import check passed. No Spectral, Mixing, periodic route, PaperLib or TauCeti.
 OneSided.transitive_of_eq11 {M E : Type} [MetricSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompactSpace M]
   [ConnectedSpace M] {f : M ≃ₜ M} (C : Cocycle (⇑f) E) (geometry : GeometricInputs C) (h : C.Equation11) : Transitive ⇑f
 OneSided.mixing_of_eq11 {M E : Type} [MetricSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompactSpace M]
@@ -156,12 +200,17 @@ replaying OneSided.Cone
 replaying OneSided.ConeAssembly
 replaying OneSided.Conjugation
 replaying OneSided.Continuation
+replaying OneSided.CoreDecay
+replaying OneSided.CoreTrap
 replaying OneSided.Detection
+replaying OneSided.Direct
 replaying OneSided.Distortion
 replaying OneSided.Dyadic
 replaying OneSided.Energy
 replaying OneSided.EnvelopeNorm
+replaying OneSided.Equation11
 replaying OneSided.Exclusion
+replaying OneSided.FiberProducts
 replaying OneSided.Fibers
 replaying OneSided.FromSplitting
 replaying OneSided.Gelfand
@@ -169,21 +218,26 @@ replaying OneSided.GeometricCore
 replaying OneSided.Geometry
 replaying OneSided.GlobalHolder
 replaying OneSided.Growth
+replaying OneSided.LateVisits
+replaying OneSided.LeafCore
 replaying OneSided.LeastPeriod
 replaying OneSided.Lifting
 replaying OneSided.LocalScale
 replaying OneSided.Main
 replaying OneSided.MetricChange
+replaying OneSided.MinimalSaturated
 replaying OneSided.PaperLib
 replaying OneSided.Patch
 replaying OneSided.Periodic
 replaying OneSided.Plaques
+replaying OneSided.Pointwise
 replaying OneSided.Profiles
 replaying OneSided.Radial
 replaying OneSided.RateSplit
 replaying OneSided.RegularReturns
 replaying OneSided.Rescale
 replaying OneSided.ShadowCone
+replaying OneSided.Source
 replaying OneSided.Spectral
 replaying OneSided.Splitting
 replaying OneSided.Subexponential
