@@ -1,0 +1,141 @@
+One-sided transitivity and mixing | Lean 4.36.0
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+SmoothDynamics a7f62edfdee7e7bb3ad503aa006a14873ed0be57
+Local verification used Lake path overrides for the pinned source checkouts.
+The checked-in Lake manifest uses Git URLs and commit revisions.
+The theorems are conditional. See README.md for the remaining inputs.
+
+Build and audit
+Build completed successfully (6735 jobs).
+OneSided.transitive_of_detection {M E : Type} [MetricSpace M] [CompactSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [Nontrivial E] [ConnectedSpace M] {f : M ≃ₜ M} (C : Cocycle (⇑f) E) (h : DetectsPositiveGaps (⇑f) C.logDist)
+  (geometry : GeometricInputs C) (periodic : C.leastPeriodModuli) : Transitive ⇑f
+OneSided.transitive_of_periodic_approximation {M E : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E] {f : M ≃ₜ M} (C : Cocycle (⇑f) E)
+  (approx : C.PeriodicApproximation) (geometry : GeometricInputs C) (periodic : C.leastPeriodModuli) : Transitive ⇑f
+'OneSided.transitive_of_detection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.mixing_of_detection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_periodic_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.transitive_of_coneBlocks {M : Type} [MetricSpace M] {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [CompactSpace M] [Nontrivial E] {f : M ≃ₜ M} (C : Cocycle (⇑f) E) {γ ε τ : ℝ} [ConnectedSpace M]
+  (H : ContractingCores f γ ε τ) (h : CyclicShadowing ⇑f) (hb : C.ConeBlocks τ) (geometry : GeometricInputs C)
+  (periodic : C.leastPeriodModuli) : Transitive ⇑f
+'OneSided.transitive_of_coneBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.no_repeller {M : Type} [MetricSpace M] {d : ℕ} {D : ℕ → ℝ} {g : M ≃ₜ M} [CompactSpace M] [PreconnectedSpace M]
+  (geometry : LeafGeometry g d D) (hs : Subexp D) : IsEmpty (Repeller g)
+'OneSided.transitive_of_periodic_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.mixing_of_periodic_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.Bracket  36 declarations
+OneSided.Radial  19 declarations
+OneSided.Lifting  31 declarations
+OneSided.Patch  41 declarations
+OneSided.Geometry  36 declarations
+OneSided.ChangeOfVariables  8 declarations
+OneSided.PaperLib  7 declarations
+OneSided.Detection  5 declarations
+OneSided.Cone  10 declarations
+OneSided.Closing  25 declarations
+OneSided.RegularReturns  8 declarations
+OneSided.Growth  9 declarations
+OneSided.Periodic  45 declarations
+OneSided.Cocycle  66 declarations
+OneSided.Gelfand  48 declarations
+OneSided.LeastPeriod  11 declarations
+OneSided.Basin  43 declarations
+OneSided.Plaques  49 declarations
+OneSided.Spectral  44 declarations
+OneSided.Volume  107 declarations
+OneSided.Energy  104 declarations
+OneSided.Dyadic  4 declarations
+OneSided.LocalScale  4 declarations
+OneSided.Boundary  65 declarations
+OneSided.Rescale  29 declarations
+OneSided.Tracks  3 declarations
+OneSided.Continuation  54 declarations
+OneSided.Exclusion  4 declarations
+OneSided.Transitivity  34 declarations
+OneSided.Main  23 declarations
+SmoothDynamics.JacobianDistortion  8 declarations
+Axiom audit passed for 980 declarations (518 theorems, including generated ones).
+The main proof uses 44 checked local steps and all 3 required dependencies.
+The cone argument uses exponential closing, recurrence, the cone chain and return growth.
+
+Vendored file checksums
+PaperLib/Analysis/LectureErgodicTransformations/MeanDecorrelation.lean: OK
+PaperLib/Analysis/LectureErgodicTransformations/PointwiseErgodic.lean: OK
+PaperLib/LICENSE: OK
+PaperLib/Probability/Ergodic/ErgodicDecomposition.lean: OK
+PaperLib/Probability/Ergodic/KingmanSubadditive.lean: OK
+PaperLib/Probability/Ergodic/SubadditiveCocycle.lean: OK
+TauCeti/Algebra/Order/Ring/Abs.lean: OK
+TauCeti/Data/ENNReal/Inv.lean: OK
+TauCeti/LICENSE: OK
+TauCeti/MeasureTheory/Function/Lp/CompMeasurePreservingEquiv.lean: OK
+TauCeti/MeasureTheory/Function/LpSeminorm/CompareExp.lean: OK
+TauCeti/MeasureTheory/Measure/GiryMonad.lean: OK
+TauCeti/MeasureTheory/Measure/ProbabilityMeasure/Coding.lean: OK
+TauCeti/MeasureTheory/Measure/ProbabilityMeasure/Ext.lean: OK
+TauCeti/MeasureTheory/Measure/ZeroOne.lean: OK
+TauCeti/MeasureTheory/OuterMeasure/SymmDiff.lean: OK
+TauCeti/Order/SymmDiff.lean: OK
+TauCeti/Probability/Ergodic/BirkhoffLp.lean: OK
+TauCeti/Probability/Ergodic/CondExpProjection.lean: OK
+TauCeti/Probability/Ergodic/FixedSpace.lean: OK
+TauCeti/Probability/Ergodic/InvariantSigma.lean: OK
+TauCeti/Probability/Ergodic/MeanErgodic.lean: OK
+TauCeti/Probability/Kernel/Invariant.lean: OK
+
+Kernel replay (replay.sh --vendor)
+replaying OneSided.Basin
+replaying OneSided.Boundary
+replaying OneSided.Bracket
+replaying OneSided.ChangeOfVariables
+replaying OneSided.Closing
+replaying OneSided.Cocycle
+replaying OneSided.Cone
+replaying OneSided.Continuation
+replaying OneSided.Detection
+replaying OneSided.Dyadic
+replaying OneSided.Energy
+replaying OneSided.Exclusion
+replaying OneSided.Gelfand
+replaying OneSided.Geometry
+replaying OneSided.Growth
+replaying OneSided.LeastPeriod
+replaying OneSided.Lifting
+replaying OneSided.LocalScale
+replaying OneSided.Main
+replaying OneSided.PaperLib
+replaying OneSided.Patch
+replaying OneSided.Periodic
+replaying OneSided.Plaques
+replaying OneSided.Radial
+replaying OneSided.RegularReturns
+replaying OneSided.Rescale
+replaying OneSided.Spectral
+replaying OneSided.Tracks
+replaying OneSided.Transitivity
+replaying OneSided.Volume
+replaying SmoothDynamics.JacobianDistortion
+replaying PaperLib.Analysis.LectureErgodicTransformations.MeanDecorrelation
+replaying PaperLib.Analysis.LectureErgodicTransformations.PointwiseErgodic
+replaying PaperLib.Probability.Ergodic.ErgodicDecomposition
+replaying PaperLib.Probability.Ergodic.KingmanSubadditive
+replaying PaperLib.Probability.Ergodic.SubadditiveCocycle
+replaying TauCeti.Algebra.Order.Ring.Abs
+replaying TauCeti.Data.ENNReal.Inv
+replaying TauCeti.MeasureTheory.Function.Lp.CompMeasurePreservingEquiv
+replaying TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
+replaying TauCeti.MeasureTheory.Measure.GiryMonad
+replaying TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Coding
+replaying TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Ext
+replaying TauCeti.MeasureTheory.Measure.ZeroOne
+replaying TauCeti.MeasureTheory.OuterMeasure.SymmDiff
+replaying TauCeti.Order.SymmDiff
+replaying TauCeti.Probability.Ergodic.BirkhoffLp
+replaying TauCeti.Probability.Ergodic.CondExpProjection
+replaying TauCeti.Probability.Ergodic.FixedSpace
+replaying TauCeti.Probability.Ergodic.InvariantSigma
+replaying TauCeti.Probability.Ergodic.MeanErgodic
+replaying TauCeti.Probability.Kernel.Invariant
+Kernel replay finished with exit status 0.
