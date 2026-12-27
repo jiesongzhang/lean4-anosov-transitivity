@@ -1,0 +1,28 @@
+name: Lean
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify dependency sources
+        run: cd Vendor && sha256sum -c SHA256SUMS
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          build: "true"
+      - name: Check proof dependencies and replay local modules
+        run: |
+          lake env lean -DwarningAsError=true Audit.lean
+          lake env bash replay.sh
