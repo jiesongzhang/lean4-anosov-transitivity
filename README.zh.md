@@ -1,6 +1,6 @@
 # 单侧次指数畸变、Anosov 混合性与分类
 
-[English](README.md) · [传递性测试](CheckTransitivity.lean) · [直接混合性测试](CheckDirectMixing.lean) · [外部定理与源码清单](SOURCES.md) · [公理审计](Audit.lean) · [构建记录](verification.txt)
+[English](README.md) · [分块坐标测试](CheckBlockCharts.lean) · [传递性测试](CheckTransitivity.lean) · [直接混合性测试](CheckDirectMixing.lean) · [外部定理与源码清单](SOURCES.md) · [公理审计](Audit.lean) · [构建记录](verification.txt)
 
 本项目是 [JZM:2612.0003v1](https://jiesongzhang.github.io/jzm/2612.0003v1/) 的 **Lean 4 部分形式化**。从正文的单侧次指数畸变条件 (1.1) 和某个正次迭代的叶几何输入出发，Lean 证明了拓扑混合性，无需循环分解或周期逼近。另在明确的几何和分析假设下证明了多项式整体乘积估计和模型李代数的交换性。**尚未从光滑 Anosov 定义出发完整证明定理 A。**
 
@@ -14,6 +14,17 @@ K_s(n)=\sup_{x\in M}\bigl(\lVert A_n(x)\rVert\,\lVert A_n(x)^{-1}\rVert\bigr),
 $$
 
 两项范数取自同一条长度恰为 $n$ 的轨道段。另一方向不加指数条件。
+
+### 从局部导数得到局部乘积
+
+[CheckBlockCharts.lean](CheckBlockCharts.lean) 单独检验这条路线。设 $g$ 是紧度量空间上的同胚。[BlockCharts](OneSided/BlockCharts.lean) 给出以各点为中心的有限维实坐标 $S\times U$、坐标与提升的局部界 $A,B$，以及相邻坐标系中的单步可微表达。在每个 $(x,gx,0)$ 附近，导数与分块映射 $P\oplus Q$ 之差的范数趋于零。假设 $\lVert P\rVert,\lVert Q^{-1}\rVert\le a$，取容差 $b>0$ 使 $q=a+b<1$。
+
+* 给定当前稳定坐标和下一时刻的非稳定坐标，[解出另外两个坐标](OneSided/CrossPerturbation.lean)，得到统一坐标盒上的压缩映射。[序列方程](OneSided/CrossSequence.lean) 在半条轨道上给出局部图，在双向无穷轨道上给出[双侧跟踪](OneSided/CrossShadowing.lean)与[扩张性](OneSided/CrossExpansive.lean)。
+* [定量闭引理](OneSided/CrossClosing.lean) 给出 $K,\delta>0$。若 $n>0$ 且 $d(g^n x,x)<\delta$，则存在点 $p$ 满足 $g^np=p$，使每个 $0\le i\le n$ 都满足 $d(g^ix,g^ip)\le K d(g^nx,x) q^{\min(i,n-i)}$。这里最小周期可以是 $n$ 的真因子。
+* 再假设 $g$ 和 $g^{-1}$ 局部 Lipschitz。由 $q<1$，对充分大的 $N$ 自动有 $Aq^N B<1$，从而能为 $g^N$ [构造正反两套叶内距离](OneSided/BlockPowers.lean)。`BlockCharts.original_product` 证明对应的稳定集恰是原映射 $g$ 的完整稳定集，并在任意小的叶内尺度上得到局部乘积。这一步不需要式 (1.1) 或测度。
+* [坐标迭代的水平导数](OneSided/BlockDerivative.lean) 等于沿轨道的稳定块有序乘积。[局部等距标架中单步矩阵的连续性](OneSided/LocalFrames.lean) 推出每个固定时间的畸变函数连续。若空间非平凡、连通，取 Borel 可测结构且 $S$ 非零，再给出该导数的式 (1.1) 和选定迭代上的测度滑移数据，即得原映射的[拓扑传递性](OneSided/BlockPowers.lean)与[混合性](OneSided/BlockMixing.lean)。式 (1.1) 只施加在稳定方向上。
+
+[保守情形](OneSided/ConservativeMixing.lean) 有独立证明。在连通空间上，双侧跟踪加上满支撑有限不变测度就推出混合性。再有扩张性，还能得到周期点稠密。这里的分块坐标已经给出了跟踪与扩张性，整条证明无需测度滑移或畸变假设。
 
 ### 不用谱分解的混合性证明
 
@@ -124,8 +135,8 @@ $$
 
 | 输入 | 待验证的数学内容 |
 |---|---|
-| 稳定导数 | 在实际稳定丛上构造导数作用，并验证每个固定长度的畸变函数连续。 |
-| 叶几何 | 从光滑分裂得到适应度量的收缩估计、局部图或短弧及固定尺度交会。构造局部滑移族，验证短步延拓与轨道控制。 |
+| 分块坐标 | 从光滑 Anosov 分裂构造 `BlockCharts`，验证正反向局部 Lipschitz 界。在适应范数下把水平块与稳定切丛上的导数对应起来，并验证局部等距标架中单步矩阵的连续性。 |
+| 测度与滑移 | 在构造出的叶上给出测度和局部滑移，证明相应的 Jacobian 估计，验证短步延拓、位移连续性与轨道控制。 |
 | 几何分析 | 叶体积与 Jacobian 的坐标实现、截断函数的分支及导数控制、局部度量与密度比较、弱 Poincaré 不等式。 |
 
 ## 复现
@@ -134,6 +145,8 @@ $$
 
 ```sh
 lake exe cache get
+lake build OneSided.BlockPowers OneSided.CrossExpansive
+lake env lean -DwarningAsError=true CheckBlockCharts.lean
 lake build OneSided.Direct
 lake env lean -DwarningAsError=true CheckTransitivity.lean
 lake build OneSided.DirectMixing
@@ -153,6 +166,6 @@ lake env lean -DwarningAsError=true Audit.lean
 lake env bash replay.sh --vendor
 ```
 
-[Audit.lean](Audit.lean) 检查全部本地模块及所用的三个 SmoothDynamics 模块的声明与公理依赖，并分别遍历直接混合性、多项式乘积、代数模型和周期点路线的证明项。`leanchecker` 逐模块复核，选项 `--vendor` 也会检查随仓库提供的外部模块。公理审计不会自动验证光滑实现的假设。
+[Audit.lean](Audit.lean) 检查全部本地模块及所用的三个 SmoothDynamics 模块的声明与公理依赖，并分别遍历局部乘积、保守情形的混合性、直接混合性、多项式乘积、代数模型和周期点路线的证明项。`leanchecker` 逐模块复核，选项 `--vendor` 也会检查随仓库提供的外部模块。公理审计不会自动验证光滑实现的假设。
 
 许可为 [Apache-2.0](LICENSE)。[Vendor](Vendor/README.md) 记录了所用外部源文件的许可、版本和校验值。

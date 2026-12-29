@@ -19,3 +19,7 @@ public import OneSided.ModelSpectrum
 public import OneSided.AbelianModel
 public import OneSided.ModelRigidity
 public import OneSided.PathIndependence
+public import OneSided.BlockPeriodic
+public import OneSided.InvariantSubspaces
+public import OneSided.ConservativeMixing
+public import OneSided.LinearClosing

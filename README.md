@@ -1,6 +1,6 @@
 # On Anosov diffeomorphisms with subexponential distortion
 
-[中文说明](README.zh.md) · [Transitivity test](CheckTransitivity.lean) · [Direct mixing test](CheckDirectMixing.lean) · [Sources](SOURCES.md) · [Audit](Audit.lean) · [GitHub Actions](https://github.com/jiesongzhang/lean4-anosov-transitivity/actions/workflows/lean.yml)
+[中文说明](README.zh.md) · [Block chart test](CheckBlockCharts.lean) · [Transitivity test](CheckTransitivity.lean) · [Direct mixing test](CheckDirectMixing.lean) · [Sources](SOURCES.md) · [Audit](Audit.lean) · [GitHub Actions](https://github.com/jiesongzhang/lean4-anosov-transitivity/actions/workflows/lean.yml)
 
 This is a **partial Lean 4 formalization** of [JZM:2612.0003v1](https://jiesongzhang.github.io/jzm/2612.0003v1/). The main input is the uniform subexponential distortion limit (1.1). With explicit leaf geometry for a positive iterate, Lean proves topological mixing without any cyclic decomposition or periodic approximation. Separate results establish the polynomial product estimate and the abelian Lie algebra conclusion under geometric and analytic hypotheses. **The full classification in Theorem A remains open in Lean.**
 
@@ -14,6 +14,17 @@ K_s(n)=\sup_{x\in M}\bigl(\lVert A_n(x)\rVert\,\lVert A_n(x)^{-1}\rVert\bigr),
 $$
 
 Both norms use the same segment. The supremum is taken at exactly time $n$. No rate assumption is imposed on the other bundle.
+
+### From local derivatives to a local product
+
+[CheckBlockCharts.lean](CheckBlockCharts.lean) tests this route separately. Let $g$ be a homeomorphism of a compact metric space. [BlockCharts](OneSided/BlockCharts.lean) gives centered coordinates in finite-dimensional real spaces $S\times U$, local chart and lifting bounds $A,B$, and differentiable expressions for one step between nearby charts. Near each $(x,gx,0)$ the derivative error relative to $P\oplus Q$ tends to zero, with $\lVert P\rVert,\lVert Q^{-1}\rVert\le a$ and a tolerance $b>0$ such that $q=a+b<1$.
+
+* [Solving for the outgoing stable and incoming unstable coordinates](OneSided/CrossPerturbation.lean) gives a contraction on a uniform box. On a half-line the [sequence equations](OneSided/CrossSequence.lean) yield local graphs. On the integers they give [two-sided shadowing](OneSided/CrossShadowing.lean) and [expansivity](OneSided/CrossExpansive.lean).
+* [Quantitative closing](OneSided/CrossClosing.lean) gives constants $K,\delta>0$. For $n>0$ and $d(g^nx,x)<\delta$ there is a point $p$ with $g^np=p$ and $d(g^ix,g^ip)\le K d(g^nx,x) q^{\min(i,n-i)}$ for $0\le i\le n$. The least period may divide $n$.
+* If $g$ and $g^{-1}$ are locally Lipschitz, $Aq^N B<1$ for large $N$ suffices for [both intrinsic path metrics](OneSided/BlockPowers.lean). The bound holds eventually since $q<1$. `BlockCharts.original_product` identifies the carriers with the full stable sets of $g$ and proves the local product at arbitrarily small intrinsic scales. This construction is independent of (1.1) and of any measure.
+* [The horizontal derivative of the coordinate iterate](OneSided/BlockDerivative.lean) is the ordered product of the stable blocks. [One-step continuity in local isometric frames](OneSided/LocalFrames.lean) gives continuity of every finite-time distortion function. For a nontrivial connected space with its Borel structure and nonzero $S$, (1.1) for this derivative and measured slides for the selected power give [transitivity](OneSided/BlockPowers.lean) and [mixing](OneSided/BlockMixing.lean) of $g$. Only the stable derivative enters (1.1).
+
+There is an [independent conservative case](OneSided/ConservativeMixing.lean). Two-sided shadowing and a finite invariant measure positive on every nonempty open set imply mixing on a connected space. With expansivity, periodic points are dense. The block charts supply both dynamical properties. This proof needs neither measured slides nor distortion estimates.
 
 ### Direct mixing
 
@@ -112,8 +123,8 @@ The proof identifies the [norm of conjugation](OneSided/Adjoint.lean) with disto
 
 ## Remaining smooth inputs for the direct theorem
 
-* Construct the stable derivative on its actual fibers and establish continuity of each scalar distortion function.
-* Obtain the adapted orbit estimates, local short arcs or graph boxes, and fixed-scale intersection directly from the smooth splitting. Supply the measured disks and local holonomy estimates. [ChangeOfVariables](OneSided/ChangeOfVariables.lean) supplies a separate constructor for the branch estimate under smooth coordinate and density hypotheses.
+* Starting from a smooth Anosov splitting, construct `BlockCharts`, prove local Lipschitz bounds in both time directions and identify the horizontal blocks with the stable tangent derivative in adapted norms. Verify one-step continuity in local isometric frames. [InvariantSubspaces](OneSided/InvariantSubspaces.lean) also treats restrictions in a fixed ambient Hilbert space with continuous orthogonal projections.
+* Construct the measured disks and local holonomy estimates on the resulting leaves. [ChangeOfVariables](OneSided/ChangeOfVariables.lean) supplies a separate constructor for the branch estimate under smooth coordinate and density hypotheses.
 * Realize the local Jacobian samples, cutoff transport and weak Poincaré inequality. Construct admissible prefixes and prove the extension, displacement continuity, track and local disk hypotheses in [Transport](OneSided/Continuation.lean). The segment estimate is a theorem derived from these data.
 
 ## Build and verify
@@ -122,6 +133,8 @@ To check the direct arguments starting from **(1.1)**, use the checked-in Lean 4
 
 ```sh
 lake exe cache get
+lake build OneSided.BlockPowers OneSided.CrossExpansive
+lake env lean -DwarningAsError=true CheckBlockCharts.lean
 lake build OneSided.Direct
 lake env lean -DwarningAsError=true CheckTransitivity.lean
 lake build OneSided.DirectMixing
@@ -141,7 +154,7 @@ lake env lean -DwarningAsError=true Audit.lean
 lake env bash replay.sh --vendor
 ```
 
-[Audit.lean](Audit.lean) typechecks the open-set conclusion and checks every declaration from the project modules and the three shared SmoothDynamics modules for unsafe declarations and unexpected axioms. It also traces the actual proof terms of the direct mixing, polynomial product, model rigidity and optional periodic arguments. The replay script runs Lean's kernel checker separately on each project module and the three shared SmoothDynamics modules. The optional `--vendor` flag adds the imported PaperLib and TauCeti sources. See [verification.txt](verification.txt) for the local run.
+[Audit.lean](Audit.lean) typechecks the open-set conclusion and checks every declaration from the project modules and the three shared SmoothDynamics modules for unsafe declarations and unexpected axioms. It also traces the actual proof terms of the block product, conservative mixing, direct mixing, polynomial product, model rigidity and optional periodic arguments. The replay script runs Lean's kernel checker separately on each project module and the three shared SmoothDynamics modules. The optional `--vendor` flag adds the imported PaperLib and TauCeti sources. See [verification.txt](verification.txt) for the local run.
 
 ## Dependencies and license
 

@@ -61,6 +61,16 @@ example {M E : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M]
 #print axioms OneSided.transitive_of_periodic_moduli
 #print axioms OneSided.mixing_of_periodic_moduli
 
+#check OneSided.BlockCharts.original_product
+#check OneSided.BlockCharts.mixing_of_adapted
+#check OneSided.BlockCharts.linear_closing
+#print axioms OneSided.BlockCharts.original_product
+#print axioms OneSided.BlockCharts.mixing_of_adapted
+#print axioms OneSided.BlockCharts.linear_closing
+#print axioms OneSided.BlockCharts.zeroRate_of_periodic
+#print axioms OneSided.BlockCharts.mixing_of_invariant_measure
+#print axioms OneSided.FiberCocycle.restricted_equation11_iff
+
 open Lean Elab Command
 
 private def localName (env : Environment) (n : Name) : Bool :=
@@ -99,7 +109,13 @@ run_cmd do
       unless [`propext, `Classical.choice, `Quot.sound].contains ax do
         throwError "Unexpected axiom {ax} in {n}"
     count := count + 1
-  for mod in [`AbelianModel, `DirectMixing, `MeasuredMixing, `ModelSpectrum, `ModelRigidity,
+  for mod in [
+      `BlockAtlas, `BlockCharts, `BlockDerivative, `BlockMixing, `BlockPeriodic,
+      `BlockPowers, `BlockTransitivity, `ConeRates, `ConservativeMixing, `CrossCharts,
+      `CrossClosing, `CrossDisks, `CrossExpansive, `CrossPerturbation, `CrossSequence,
+      `CrossShadowing, `CyclicTracing, `InvariantSubspaces, `LinearClosing, `LocalFrames,
+      `PowerDisks, `PowerRates, `TangentCone, `UniformBlocks,
+      `AbelianModel, `DirectMixing, `MeasuredMixing, `ModelSpectrum, `ModelRigidity,
       `PathIndependence, `PolynomialProduct, `Adapted, `Adjoint, `AtlasTransitivity, `AtlasVolume, `Basin, `BlockSelection,
       `Boundary, `Bracket, `Canonical, `ChangeOfVariables, `Closing, `Cocycle,
       `Comparison, `Cone, `ConeAssembly, `Conjugation, `Continuation, `CoreArcs,
@@ -254,3 +270,43 @@ run_cmd do
   for n in splitSteps do
     unless viaSplit.contains (`OneSided ++ n) do throwError "Missing from splitting proof: {n}"
   logInfo m!"The optional splitting proof uses all {splitSteps.length} checked steps."
+
+/- Trace computational dependencies separately from the optional periodic
+argument. The analytic slide input must never come from a scope converse. -/
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let product := ((traverseLocal env `OneSided.BlockCharts.original_product).run {}).2
+  let metricSteps := [`BlockCharts.boxes, `uniform_derivative_blocks, `uniform_blocks,
+    `cross_step_of_derivative, `cross_perturbation, `cross_half, `cross_compare_pow, `cross_full,
+    `cross_bound, `CrossCharts.trace, `CrossCharts.forward_graph, `CrossCharts.reverse,
+    `CrossCharts.segment_bound, `CrossCharts.power_hyperbolic, `CrossCharts.eventually_power_rates,
+    `CrossCharts.power_atlas, `CrossCharts.power_near, `CrossCharts.traced_arc,
+    `BlockCharts.power_pairs, `asymptotic_power_iff, `PathAtlas.plaques, `Plaques.product]
+  for n in metricSteps do
+    unless product.contains (`OneSided ++ n) do throwError "Missing intrinsic product step {n}"
+  for n in [`Repeller.edge, `MeasuredSlides.inputs, `BlockCharts.cocycle, `no_repeller,
+      `BlockCharts.Gap, `LocalGraphBoxes, `OrbitRates.ofGraphs] do
+    if product.contains (`OneSided ++ n) then throwError "Unexpected geometric dependency {n}"
+  let mix := ((traverseLocal env `OneSided.BlockCharts.mixing_of_adapted).run {}).2
+  for n in [`BlockCharts.adapted, `BlockCharts.power_pairs, `BlockCharts.equation11_iff,
+      `BlockCharts.stableDerivative_eq, `BlockCharts.horizontal_eq, `BlockCharts.travel_derivative,
+      `BlockCharts.derivative_at_center, `FiberCocycle.ContinuousInFrames.regular,
+      `MeasuredSlides.inputs, `AtlasVolumeData.toBackwardVolume, `BackwardVolume.forbidden,
+      `Transport.complete, `EnergyData.dist_le, `mixing_of_zero_rate, `OrbitBrackets.trace_endpoints] do
+    unless mix.contains (`OneSided ++ n) do throwError "Missing block mixing step {n}"
+  for n in [`measuredSlides_iff_transitive_power, `leafGeometry_of_transitive, `no_repeller_of_transitive,
+      `BlockCharts.Gap, `BlockCharts.zeroRate_of_periodic, `Spectral.alternative,
+      `mixing_of_shadowing_of_invariant_measure] do
+    if mix.contains (`OneSided ++ n) then throwError "Unexpected block mixing dependency {n}"
+  let cons := ((traverseLocal env `OneSided.BlockCharts.mixing_of_invariant_measure).run {}).2
+  for n in [`openReturns_of_invariant_measure, `Itinerary.pseudoOrbit, `CrossCharts.shadowing] do
+    unless cons.contains (`OneSided ++ n) do throwError "Missing conservative step {n}"
+  for n in [`MeasuredSlides.inputs, `no_repeller, `BlockCharts.Gap, `BlockCharts.cocycle] do
+    if cons.contains (`OneSided ++ n) then throwError "Unexpected conservative dependency {n}"
+  let periodic := ((traverseLocal env `OneSided.BlockCharts.zeroRate_of_periodic).run {}).2
+  for n in [`Cocycle.detection_of_splitting, `BlockCharts.exponential_closing,
+      `CrossCharts.linear_closing, `CrossCharts.permutation_trace, `CrossCharts.expansive,
+      `CrossCharts.trace, `CrossCharts.segment_bound] do
+    unless periodic.contains (`OneSided ++ n) do throwError "Missing block periodic step {n}"
+  logInfo m!"Verified {metricSteps.length} product steps, block mixing, conservative mixing and closing."
