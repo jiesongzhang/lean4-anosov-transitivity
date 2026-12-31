@@ -99,8 +99,9 @@ variable [CompactSpace M] [FiniteDimensional ℝ S] [FiniteDimensional ℝ U]
 
 /-- A uniform cross map on a closed box, obtained without a cutoff
 extension. Shrinking the allowed jump controls the constant term. -/
-theorem boxes : ∃ R > (0 : ℝ), ∃ C : CrossCharts g (closedBall (0 : S) R)
-    (closedBall (0 : U) R), C.A = B.A ∧ C.B = B.B ∧ C.q = B.a + B.b := by
+theorem boxes_spec : ∃ (R : ℝ) (hR : 0 < R), ∃ C : CrossCharts g (closedBall (0 : S) R)
+    (closedBall (0 : U) R), C.o = boxOrigin S U hR ∧
+      (∀ x z, C.φ x z = B.φ x (z.1.val,z.2.val)) ∧ C.A = B.A ∧ C.B = B.B ∧ C.q = B.a + B.b := by
   let T (x y : M) := (B.P x y).toContinuousLinearMap.prodMap (B.Q x y).toContinuousLinearMap
   let H (x y : M) (z w : S × U) :=
     ‖(B.P x y).toContinuousLinearMap‖ ≤ B.a ∧ ‖(B.Q x y).symm.toContinuousLinearMap‖ ≤ B.a ∧
@@ -157,7 +158,13 @@ theorem boxes : ∃ R > (0 : ℝ), ∃ C : CrossCharts g (closedBall (0 : S) R)
         g (B.φ x (ι z)) = B.φ y (ι w)) hR (L := B.Q x y) hh.1 hh.2.1 B.lt
         ((congrArg norm e).trans_le hw' : ‖B.ψ x y 0‖ ≤ (1 - (q : ℝ)) * R)
         hd hb (fun z w => (hP _ (mem z) _ (mem w)).2.2.2) }
-  exact ⟨R,hR,C,rfl,rfl,rfl⟩
+  exact ⟨R,hR,C,rfl,fun _ _ => rfl,rfl,rfl,rfl⟩
+
+/-- The estimates alone suffice for the metric applications. -/
+theorem boxes : ∃ R > (0 : ℝ), ∃ C : CrossCharts g (closedBall (0 : S) R)
+    (closedBall (0 : U) R), C.A = B.A ∧ C.B = B.B ∧ C.q = B.a + B.b := by
+  obtain ⟨R,hR,C,_,_,hb⟩ := B.boxes_spec
+  exact ⟨R,hR,C,hb⟩
 
 end BlockCharts
 end OneSided

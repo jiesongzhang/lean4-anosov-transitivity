@@ -1,0 +1,1732 @@
+{
+  "revision": "8db79f13cf211b570e3116301d91379fbc01cf3e",
+  "files": {
+    "Gromov/AbelianFg.lean": {
+      "original": "99f94b321efd96a4b366eeadb7d03e8a7c83aae66f5aa3fd944bb14e0470856d",
+      "result": "99f94b321efd96a4b366eeadb7d03e8a7c83aae66f5aa3fd944bb14e0470856d",
+      "edits": []
+    },
+    "Gromov/BoundedDoubling.lean": {
+      "original": "415ebfb4169a30da9dcd8f8b272b6df214b9eba43d6855bb82a10626dad348c2",
+      "result": "415ebfb4169a30da9dcd8f8b272b6df214b9eba43d6855bb82a10626dad348c2",
+      "edits": []
+    },
+    "Gromov/Complexification.lean": {
+      "original": "6f8d217e1e2d68afd24f69753e1782103ae8860015990f490b1d10f23153b450",
+      "result": "6f8d217e1e2d68afd24f69753e1782103ae8860015990f490b1d10f23153b450",
+      "edits": []
+    },
+    "Gromov/Convolution.lean": {
+      "original": "02a7b570553afd952032d84ce16f708928243f5a5df68ee5814ae0170d4ea2c9",
+      "result": "7353e70ad09141db2b8024f8c343d66ac4302c933121dd4c546d2e3d623293b2",
+      "edits": [
+        [
+          6,
+          7,
+          ""
+        ],
+        [
+          98,
+          99,
+          ""
+        ],
+        [
+          106,
+          107,
+          "          rw [MeasureTheory.eLpNorm_norm _ (.of_discrete)]\n"
+        ],
+        [
+          111,
+          112,
+          "          rw [MeasureTheory.eLpNorm_norm _ (.of_discrete)]\n"
+        ],
+        [
+          285,
+          286,
+          ""
+        ],
+        [
+          300,
+          301,
+          "      exact (MeasureTheory.Lp.memLp f).eLpNorm_lt_top\n"
+        ],
+        [
+          302,
+          303,
+          "    simp [eLpNorm, eLpNorm', AEStronglyMeasurable.of_discrete]\n"
+        ]
+      ]
+    },
+    "Gromov/CutoffInequality.lean": {
+      "original": "50dfb3fe016dfe7391f0b983aebb4345b517cfe9cebdff5583666799ade90e11",
+      "result": "781ae568b68dd385eecc99d843977e937a5661e0a101ce8d597e04a8eb8cb295",
+      "edits": [
+        [
+          189,
+          190,
+          "            apply summable_of_hasFiniteSupport\n"
+        ],
+        [
+          203,
+          204,
+          "            apply summable_of_hasFiniteSupport\n"
+        ],
+        [
+          223,
+          224,
+          "              apply summable_of_hasFiniteSupport\n"
+        ],
+        [
+          237,
+          238,
+          "                apply summable_of_hasFiniteSupport\n"
+        ],
+        [
+          271,
+          272,
+          "          apply summable_of_hasFiniteSupport\n"
+        ],
+        [
+          287,
+          288,
+          "      apply summable_of_hasFiniteSupport\n"
+        ]
+      ]
+    },
+    "Gromov/Defs.lean": {
+      "original": "fcef1c6fba462c18fffb25d92ecc7c597ae65e9967f02140ca0c890c54aeecec",
+      "result": "c849d375f9ffa9eefee3034d6206d4f5be11e502cf112c9065b5bc44c53ed80e",
+      "edits": [
+        [
+          19,
+          20,
+          "\n"
+        ],
+        [
+          278,
+          279,
+          "      apply summable_of_hasFiniteSupport\n"
+        ],
+        [
+          303,
+          304,
+          "      apply summable_of_hasFiniteSupport\n"
+        ],
+        [
+          330,
+          331,
+          "    apply summable_of_hasFiniteSupport\n"
+        ],
+        [
+          345,
+          346,
+          "      apply summable_of_hasFiniteSupport\n"
+        ],
+        [
+          368,
+          369,
+          "      apply summable_of_hasFiniteSupport\n"
+        ],
+        [
+          384,
+          385,
+          "      apply summable_of_hasFiniteSupport\n"
+        ],
+        [
+          427,
+          438,
+          "  obtain ⟨s, hs, hfin⟩ := (Subgroup.fg_iff H).mp h_fg\n  exact (Subgroup.fg_iff _).mpr ⟨f '' s, by rw [← MonoidHom.map_closure, hs], hfin.image f⟩\n"
+        ]
+      ]
+    },
+    "Gromov/Defs/Convolution.lean": {
+      "original": "4ebb7652b515f3f9f52510c4ad1a92bb1ee26add9724a93d7cd6a5ab36dee8ed",
+      "result": "fdaab61e15fc566d84cfd8394c5a8f870832189a46c44e7207258f08d58cd685",
+      "edits": [
+        [
+          16,
+          17,
+          "\n"
+        ],
+        [
+          64,
+          65,
+          "  rw [MeasureTheory.integral_countable]\n"
+        ],
+        [
+          259,
+          260,
+          "          apply summable_of_hasFiniteSupport\n"
+        ],
+        [
+          296,
+          297,
+          "          apply summable_of_hasFiniteSupport\n"
+        ],
+        [
+          313,
+          316,
+          ""
+        ],
+        [
+          318,
+          319,
+          "  have other := MeasureTheory.memLp_finsetSum (μ := MeasureTheory.volume (α := G)) (s := S) (p := 2) (f := fun s a => ((1 : ℝ) / (#(S) : ℝ)) * f (s * a)) (by\n"
+        ],
+        [
+          333,
+          338,
+          "  exact other\n"
+        ]
+      ]
+    },
+    "Gromov/Defs/LipschitzH.lean": {
+      "original": "fe7e9614b6df3cd17b3a5f0219fabed9a7e6ecf840ffd436ad8889ec1a290963",
+      "result": "7040409e823891322ddd1f32e2585b4e82c876559c57b9d67a24e388c8f25a48",
+      "edits": [
+        [
+          16,
+          17,
+          "\n"
+        ]
+      ]
+    },
+    "Gromov/Defs/Measure.lean": {
+      "original": "ea8297dc03ee20d7d09904ae077108ac76d3016ff42ff0af44f385352b9abf1c",
+      "result": "87d5317ec7421278a2d8eb72d77c07660b65252f8e224a284ca834a9297f6e73",
+      "edits": [
+        [
+          16,
+          17,
+          "\n"
+        ]
+      ]
+    },
+    "Gromov/Defs/WordMetric.lean": {
+      "original": "4d020133d09d16f0640617eb9f6469f03db1f663e0fe382a56699d8b3eef60f3",
+      "result": "0f137d4e3121d9708caca337f9f3bd0c8099dd4412faacc4850ade93c5c47c40",
+      "edits": [
+        [
+          17,
+          18,
+          "\n"
+        ],
+        [
+          78,
+          87,
+          "instance G_FG: Group.FG G :=\n  Group.fg_iff.mpr ⟨↑S, by simpa using hGS.generates, S.finite_toSet⟩\n"
+        ]
+      ]
+    },
+    "Gromov/FormalConjecturesCheck.lean": {
+      "original": "91132cbafc2824ee2afb8757d4fac9aba7aacbc67ccc52759ebfcbfad2d2b3b6",
+      "result": "91132cbafc2824ee2afb8757d4fac9aba7aacbc67ccc52759ebfcbfad2d2b3b6",
+      "edits": []
+    },
+    "Gromov/Gromov.lean": {
+      "original": "0170a5a55720e069df8d5103067ac29d2b90d6da666bc2060afebea0cab493a8",
+      "result": "e3b2a556e962eb8eaf4c21145068e4f98c287b5267c0ebd662280c2190653279",
+      "edits": [
+        [
+          4,
+          4,
+          "public import Gromov.Theorem31Input\n"
+        ],
+        [
+          16,
+          17,
+          "\n"
+        ],
+        [
+          52,
+          53,
+          "  have G'_fg_out : ∃ T : Finset ↥data.G', Subgroup.closure (T : Set ↥data.G') = ⊤ := Group.isMulFG_iff.mp G'_fg\n"
+        ],
+        [
+          568,
+          568,
+          "    have N'_fg := Subgroup.isMulFG_iff.mp N'_fg\n"
+        ]
+      ]
+    },
+    "Gromov/GrowthZero.lean": {
+      "original": "5735a7ed60c7601a6533f87ebe187df1ba98c95aedaede964e829eb6fe13471b",
+      "result": "a600617e43ecda5e361cee6fe35cfa624afd2617d245d0098c49b8ff7ac90f29",
+      "edits": [
+        [
+          4,
+          4,
+          "public import Gromov.Unitary.Basic\n"
+        ],
+        [
+          15,
+          16,
+          "\n"
+        ],
+        [
+          23,
+          23,
+          "\nstructure Theorem3_1_Input (G: Type*) [Group G] where\n  -- A finite index subgroup G' of G\n  G': Subgroup G\n  finite_index: G'.FiniteIndex\n  -- G' can be mapped homomorphically onto ℤ\n  φ: (Additive G') →+ ℤ\n  hφ: Function.Surjective φ\n\n\n"
+        ],
+        [
+          106,
+          110,
+          ""
+        ]
+      ]
+    },
+    "Gromov/Harmonic.lean": {
+      "original": "115d69d635701fc5a55dadeca7015be1783f28e59f6e1a8bddca09255a0c2e3d",
+      "result": "3fa0d6604f39a44d41bc26295363731238535b31d78ff04a7389918f47d8878f",
+      "edits": [
+        [
+          42,
+          47,
+          "    rw [MeasureTheory.eLpNorm_exponent_top (.of_discrete)]\n"
+        ],
+        [
+          70,
+          74,
+          "    simp [MeasureTheory.eLpNormEssSup, h_norm_one, MeasureTheory.volume]\n"
+        ],
+        [
+          99,
+          100,
+          "    simp [MeasureTheory.AEStronglyMeasurable.of_discrete, eLpNorm, eLpNorm']\n"
+        ],
+        [
+          140,
+          141,
+          "      . exact Set.toFinite _\n"
+        ],
+        [
+          153,
+          154,
+          "      . exact Set.toFinite _\n"
+        ],
+        [
+          173,
+          174,
+          "        . exact Set.toFinite _\n"
+        ],
+        [
+          192,
+          193,
+          "        . exact Set.toFinite _\n"
+        ],
+        [
+          264,
+          265,
+          "    refine le_trans (mul_le_mul' (mul_le_mul' (show ‖ContinuousLinearMap.mul ℝ ℝ‖ₑ ≤ 1 by simp [eNorm]) (le_of_eq (H_n_norm n))) (le_of_eq norm_one)) ?_\n"
+        ],
+        [
+          286,
+          287,
+          "      have h1 : ‖ContinuousLinearMap.mul ℝ ℝ‖ₑ ≤ 1 := by simp [eNorm]\n"
+        ],
+        [
+          306,
+          307,
+          "    simp [MeasureTheory.AEStronglyMeasurable.of_discrete, eLpNorm, eLpNormEssSup] at norm_bound\n"
+        ]
+      ]
+    },
+    "Gromov/Harmonic/CaseOne.lean": {
+      "original": "914e7b74a0339384c13bbd9ca9e12dce32720c0435f7c908dd34fa53747c5ebf",
+      "result": "7b733af093206147f0e742601d9f1409d199a074cf22e505e0f5e4918c18b3dd",
+      "edits": [
+        [
+          42,
+          43,
+          "  let seq := Nat.nth (fun n : ℕ ↦ ‖(G_n (n + 1) (by simp) f_n_limit) - (conv_finsupp_lp2 (G_n (n + 1) (by simp) f_n_limit) (delta s) (by simp))‖ ^ 2 > 1)\n"
+        ],
+        [
+          61,
+          62,
+          ""
+        ],
+        [
+          127,
+          129,
+          "              simp [MeasureTheory.AEStronglyMeasurable.of_discrete, eLpNorm, eLpNorm']\n              simp [-AddSubgroupClass.coe_sub, -AddSubgroup.coe_sub, MeasureTheory.AEStronglyMeasurable.of_discrete, MeasureTheory.Lp.norm_def, eLpNorm, eLpNorm', conv_finsupp_lp2] at g_inner_laplace\n"
+        ],
+        [
+          134,
+          135,
+          "                  simpa [MeasureTheory.AEStronglyMeasurable.of_discrete, MeasureTheory.Lp.eNorm_def, eLpNorm, eLpNorm', one_div, volume,\n"
+        ],
+        [
+          174,
+          175,
+          "                        simp [MeasureTheory.AEStronglyMeasurable.of_discrete, eLpNorm, eLpNorm', Lp.compMeasurePreserving] at g_norm\n"
+        ],
+        [
+          220,
+          221,
+          "          unfold MemLp\n"
+        ],
+        [
+          549,
+          550,
+          "      have sum_lim := tendsto_finsetSum (s := S) (fun s hs => tendsto_arzela_lim (s * x))\n"
+        ],
+        [
+          637,
+          638,
+          "            simp [eNorm]\n"
+        ]
+      ]
+    },
+    "Gromov/Harmonic/Convolution.lean": {
+      "original": "90f021522a822dbcb02bee2e879c77e2c3efe70733b80a284157f1b53ba563d7",
+      "result": "03604cc66a15f25ea9b8839fc275385817eac0bafc9a5c8d25a51b5580ed62bc",
+      "edits": [
+        [
+          6,
+          7,
+          ""
+        ],
+        [
+          195,
+          196,
+          "    apply MeasureTheory.integrable_finsetSum\n"
+        ],
+        [
+          229,
+          230,
+          "    apply MeasureTheory.integrable_finsetSum\n"
+        ],
+        [
+          259,
+          260,
+          "  . exact Set.toFinite _\n"
+        ],
+        [
+          268,
+          269,
+          "noncomputable def NTupleSum (n: ℕ) (f: G → ℝ): ℝ := ∑ s : (Fin n → S), f ((List.ofFn s).unattach.prod)\n"
+        ]
+      ]
+    },
+    "Gromov/Harmonic/LaplaceLinear.lean": {
+      "original": "20aa55e0962a09b0821ce82a9752024e5044382ab8a10ca5dc8620a2483acdd7",
+      "result": "7dd6c765872db7b3a64d6a0498a6c9bb2f516e1a15930b6be0fe926f392c6a59",
+      "edits": [
+        [
+          57,
+          58,
+          "      have lim_f_sum := tendsto_finsetSum (ι := S) (M := ℝ) (s := Finset.univ) (a := fun s => F (s.val * g)) (f := (fun (s: S) n ↦ Conv (H_n (seq n)) (f_n (seq n)) (s.val *g))) (x := Filter.atTop (α := ℕ)) ?_\n"
+        ],
+        [
+          113,
+          126,
+          "            refine (conv_laplce_norm (seq n) H_n).trans ?_\n            rw [H_n_norm, one_mul]\n            exact f_n_sub_conv (seq n)\n"
+        ],
+        [
+          140,
+          141,
+          "            simp [MeasureTheory.AEStronglyMeasurable.of_discrete, eLpNorm, eLpNorm']\n"
+        ],
+        [
+          153,
+          154,
+          "              simp [MeasureTheory.AEStronglyMeasurable.of_discrete] at bound_by_norm_one\n"
+        ],
+        [
+          155,
+          156,
+          "              simp [MeasureTheory.AEStronglyMeasurable.of_discrete, eLpNorm, eLpNorm'] at h_norm\n"
+        ],
+        [
+          247,
+          250,
+          ""
+        ],
+        [
+          251,
+          253,
+          ""
+        ],
+        [
+          275,
+          276,
+          "  exact (MeasureTheory.eLpNorm_exponent_top (.of_discrete)).symm\n"
+        ],
+        [
+          418,
+          419,
+          "    rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simp) (by simp) (.of_discrete)] at foo\n"
+        ],
+        [
+          501,
+          503,
+          ""
+        ],
+        [
+          521,
+          523,
+          ""
+        ],
+        [
+          524,
+          526,
+          ""
+        ],
+        [
+          544,
+          545,
+          "      apply tendsto_finsetSum\n"
+        ],
+        [
+          549,
+          550,
+          "        rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simp) (by simp) (.of_discrete)]\n"
+        ],
+        [
+          598,
+          600,
+          ""
+        ],
+        [
+          601,
+          602,
+          "          rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simp) (by simp) (.of_discrete)] at norm_sub_lt\n"
+        ],
+        [
+          616,
+          617,
+          "          rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simp) (by simp) (.of_discrete)]\n"
+        ]
+      ]
+    },
+    "Gromov/Harmonic/MuConv.lean": {
+      "original": "84103275fd3e668c7b3c5dce186db7fe9400457dc96c7635b187f5558acbdd0e",
+      "result": "b7f6c6460db491c294f8f2106659562ea0c330ca4c9507667279bd5a94dc759f",
+      "edits": [
+        [
+          335,
+          336,
+          "  simp [MeasureTheory.AEStronglyMeasurable.of_discrete, MeasureTheory.eLpNorm, MeasureTheory.eLpNorm']\n"
+        ],
+        [
+          419,
+          420,
+          "  simp [MeasureTheory.AEStronglyMeasurable.of_discrete, MeasureTheory.eLpNorm, MeasureTheory.eLpNorm']\n"
+        ],
+        [
+          448,
+          449,
+          "    simp [MeasureTheory.AEStronglyMeasurable.of_discrete, MeasureTheory.eLpNorm, MeasureTheory.eLpNorm'] at mu_norm\n"
+        ],
+        [
+          569,
+          570,
+          "        have sub_le := MeasureTheory.eLpNorm_sub_le (p := 1) (f := mu ) (g := muConv  (n + 1)) (μ := MeasureTheory.volume) (by simp)\n"
+        ],
+        [
+          572,
+          574,
+          ""
+        ]
+      ]
+    },
+    "Gromov/Harmonic/Proposition318.lean": {
+      "original": "e5347dc8b63e650ff7cee7b7542cd234d65adabed00dcc3760be7d6e08d511c2",
+      "result": "97a13bd409b2bddd72bd169c64d955b4262112d5c17b8670423170ebc014e38e",
+      "edits": [
+        [
+          162,
+          164,
+          ""
+        ],
+        [
+          257,
+          258,
+          "      simp [pow_two, mul_apply_eq_comp, Δ, LinearMap.mkContinuous, Laplace_linear] at x_inner\n"
+        ],
+        [
+          320,
+          322,
+          "  have f_norm := (MeasureTheory.Lp.memLp f).eLpNorm_lt_top\n  simp [MeasureTheory.AEStronglyMeasurable.of_discrete, eLpNorm, eLpNorm'] at f_norm\n"
+        ],
+        [
+          355,
+          356,
+          "  have lp_mul := (MeasureTheory.MemLp.mul (φ := f) (f := fun x => f (i * x)) (p := 2) (q := 2) (r := 1) (μ := volume) (Lp.memLp f) ((Lp.memLp f).comp_measurePreserving (measurePreserving_mul_left volume i))).eLpNorm_lt_top\n"
+        ],
+        [
+          357,
+          358,
+          "    simp [MeasureTheory.AEStronglyMeasurable.of_discrete, MemLp, eLpNorm, eLpNorm'] at lp_mul\n"
+        ],
+        [
+          374,
+          380,
+          ""
+        ],
+        [
+          433,
+          434,
+          "  have f_norm := MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal (p := 2) (by simp) (by simp) (.of_discrete) (f := f.val.cast) (μ := volume (α := G))\n"
+        ]
+      ]
+    },
+    "Gromov/Harmonic/SelfAdjoint.lean": {
+      "original": "f2c8ac0eea2361bf846235ec9cad101632eaf537de8fd74b86051ec4fc7e827e",
+      "result": "761b633d9fbef43c11df6824c13c2cfa0ccf4cae88aec433aa18ae1c78775041",
+      "edits": [
+        [
+          103,
+          106,
+          "      apply (MeasureTheory.Lp.memLp f).eLpNorm_lt_top\n"
+        ],
+        [
+          151,
+          152,
+          "  simp [MeasureTheory.AEStronglyMeasurable.of_discrete, eLpNorm, eLpNorm', lintegral_g_eq_add]\n"
+        ],
+        [
+          157,
+          158,
+          "  simp [MeasureTheory.AEStronglyMeasurable.of_discrete, eLpNorm, eLpNorm', lintegral_g_eq_add] at norm_one\n"
+        ],
+        [
+          363,
+          366,
+          ""
+        ],
+        [
+          450,
+          451,
+          "  rw [MeasureTheory.integral_finsetSum]\n"
+        ],
+        [
+          458,
+          459,
+          "  rw [← MeasureTheory.integral_finsetSum]\n"
+        ],
+        [
+          504,
+          505,
+          "    have prod_lp1 := MeasureTheory.MemLp.smul (φ := f) (f := h) (p := 2) (q := 2) (r := 1) (μ := volume) (MeasureTheory.Lp.memLp f) (MeasureTheory.Lp.memLp h)\n"
+        ],
+        [
+          508,
+          509,
+          "    apply MeasureTheory.integrable_finsetSum\n"
+        ],
+        [
+          516,
+          517,
+          "    have prod_lp1 := MeasureTheory.MemLp.smul (f := h) (p := 2) (q := 2) (r := 1) (μ := volume) mem_lp_f_comp (MeasureTheory.Lp.memLp h)\n"
+        ],
+        [
+          526,
+          527,
+          "    have prod_lp1 := MeasureTheory.MemLp.smul (f := h) (p := 2) (q := 2) (r := 1) (μ := volume) mem_lp_f_comp (MeasureTheory.Lp.memLp h)\n"
+        ],
+        [
+          538,
+          539,
+          "    have prod_lp1 := MeasureTheory.MemLp.smul (p := 2) (q := 2) (r := 1) (μ := volume) (MeasureTheory.Lp.memLp f) mem_lp_h_comp\n"
+        ],
+        [
+          542,
+          543,
+          "    have prod_lp1 := MeasureTheory.MemLp.smul (φ := f) (f := h) (p := 2) (q := 2) (r := 1) (μ := volume) (MeasureTheory.Lp.memLp f) (MeasureTheory.Lp.memLp h)\n"
+        ],
+        [
+          546,
+          547,
+          "    apply MeasureTheory.integrable_finsetSum\n"
+        ],
+        [
+          555,
+          556,
+          "    have prod_lp1 := MeasureTheory.MemLp.smul (p := 2) (q := 2) (r := 1) (μ := volume) (MeasureTheory.Lp.memLp f) mem_lp_h_comp\n"
+        ],
+        [
+          573,
+          574,
+          "  rw [MeasureTheory.integral_finsetSum]\n"
+        ],
+        [
+          680,
+          681,
+          "    have prod_lp1 := MeasureTheory.MemLp.smul (p := 2) (q := 2) (r := 1) (μ := volume) mem_lp_h_comp (MeasureTheory.Lp.memLp f)\n"
+        ],
+        [
+          741,
+          742,
+          "        simp [eNorm] at bound\n"
+        ],
+        [
+          886,
+          887,
+          "    simp [eNorm] at inv_norm_ge\n"
+        ]
+      ]
+    },
+    "Gromov/HarmonicR2.lean": {
+      "original": "aea6c858693c05ced05a96834a494640921b224758c7d452c636a4340af755d3",
+      "result": "aea6c858693c05ced05a96834a494640921b224758c7d452c636a4340af755d3",
+      "edits": []
+    },
+    "Gromov/Laplace.lean": {
+      "original": "e099c0f6ff3916c2fc0579c0026773d01ddd0d5fb4fa9e3311fb410fb1aff2fc",
+      "result": "2f0a5d806c5772dca8a2481664c20d399dc69f924360f9134b8ff2f7aa47412c",
+      "edits": [
+        [
+          7,
+          8,
+          "public import Gromov.Theorem323\n"
+        ],
+        [
+          25,
+          26,
+          "\n"
+        ]
+      ]
+    },
+    "Gromov/Lemma326.lean": {
+      "original": "33325c0d1840cecffd9874b05dd657d2c31daf83319e33d0def83e73d309222d",
+      "result": "33325c0d1840cecffd9874b05dd657d2c31daf83319e33d0def83e73d309222d",
+      "edits": []
+    },
+    "Gromov/LipschitzNorm.lean": {
+      "original": "dcdec5ac478c533287813074adfb213b0ebecc21dcab0666f7c090ccbb868d2b",
+      "result": "cc654d6ad78054b97f1850b1b9631e55def648853d9057110c6120b1d47017fa",
+      "edits": [
+        [
+          251,
+          253,
+          "  induction hg: WordNorm g using Nat.strongRecOn generalizing g with\n  | ind n ih =>\n"
+        ]
+      ]
+    },
+    "Gromov/MatrixSubsum.lean": {
+      "original": "338dbd0fc7111ccea58c104032b0c46c8684142c606a55d56a14b507e9e469aa",
+      "result": "b4dd143145edfc1c6ddf560b7a5b055b5cbc19886a7ca870ce2d77fc08fb63dc",
+      "edits": [
+        [
+          166,
+          167,
+          "  have det_zero := (eigen_zero.out 1 4).mp\n"
+        ],
+        [
+          272,
+          308,
+          "  have char_nonzero : A_C.charpoly ≠ 0 := char_nonzero A_C\n  have eigen_nonzero : ∀ (k : Module.End.Eigenvalues A_C.toLin'), k.val ≠ 0 :=\n    eigen_nonzero A\n"
+        ]
+      ]
+    },
+    "Gromov/MatrixSubsum/Subsums.lean": {
+      "original": "9cde634172ac4110713cc1a5768a65e1ad110e5ff58eab25c96919daebf4dcc1",
+      "result": "4d57567851a318138187819a180396974dc41841e39344deb7d3f38d85c85fa4",
+      "edits": [
+        [
+          214,
+          215,
+          "      apply Finset.prod_lt_prod₀\n"
+        ]
+      ]
+    },
+    "Gromov/NilpotentFinite.lean": {
+      "original": "39d58de722df6f736c2b12cbb4d0400dd352ca2d561148bcc5cf02bf0cf5924b",
+      "result": "319e02899bf62dea12b17b7fda5ba0daafa4fdad5d66fcd30fceb548d0860542",
+      "edits": [
+        [
+          14,
+          15,
+          "public import Mathlib.GroupTheory.Nilpotent\npublic import Mathlib.GroupTheory.Torsion\nimport Mathlib.GroupTheory.FiniteAbelian.Basic\nimport Mathlib.GroupTheory.Schreier\n"
+        ],
+        [
+          16,
+          16,
+          "/-! The Lean 4.36 proof uses induction through the quotient by the center. -/\n"
+        ],
+        [
+          18,
+          18,
+          "open Subgroup\n"
+        ],
+        [
+          20,
+          65,
+          "lemma finite_of_nilpotent_fg_order {G : Type*} [Group G] [Group.FG G]\n    [Group.IsNilpotent G] (hG : IsMulTorsion G) : Finite G := by\n  have aux : Group.FG G → IsMulTorsion G → Finite G := by\n    refine Group.nilpotent_center_quotient_ind\n      (P := fun G _ _ => Group.FG G → IsMulTorsion G → Finite G) G ?_ ?_\n    · exact fun _ _ _ _ _ => inferInstance\n    · intro A _ _ ih hfg ht\n      have : Finite (A ⧸ center A) := ih inferInstance (by\n        intro x\n        obtain ⟨a,rfl⟩ := QuotientGroup.mk'_surjective (center A) x\n        obtain ⟨n,hn,he⟩ := (ht a).exists_pow_eq_one\n        exact isOfFinOrder_iff_pow_eq_one.mpr ⟨n,hn,by rw [← map_pow,he,map_one]⟩)\n      have : (center A).FiniteIndex := finiteIndex_iff_finite_quotient.mpr inferInstance\n      have : Group.FG (center A) := fg_of_index_ne_zero (center A)\n      have : Finite (center A) := CommGroup.finite_of_fg_isMulTorsion _ (by\n        intro x\n        obtain ⟨n,hn,he⟩ := (ht x.val).exists_pow_eq_one\n        exact isOfFinOrder_iff_pow_eq_one.mpr ⟨n,hn,Subtype.ext (by rw [Subgroup.coe_pow, Subgroup.coe_one]; exact he)⟩)\n      exact Finite.of_subgroup_quotient (H := center A)\n  exact aux inferInstance hG\n"
+        ]
+      ]
+    },
+    "Gromov/Packing.lean": {
+      "original": "f57cb9ac160bf99ce2cbd01d5d0034b137504b6c67a8476ec2a09e5e65074d1d",
+      "result": "200a60ece8355076e6eb91299b713015a43675271ca482435c6b7ce3ef170de7",
+      "edits": [
+        [
+          59,
+          60,
+          "@[expose] noncomputable def X_j (data: GoodScalesData b) := Metric.maximalSeparatedSet (R_1 data) ((Metric.closedBall (1: G) (R_2 data)))\n"
+        ],
+        [
+          61,
+          63,
+          "@[expose] noncomputable def B (data: GoodScalesData b) := (fun a => Metric.closedBall a (R_1 data)) '' (X_j data)\n@[expose] noncomputable def B_half (data: GoodScalesData b) := (fun a => Metric.closedBall a (R_1 data / 2)) '' (X_j data)\n"
+        ],
+        [
+          64,
+          65,
+          "noncomputable def B_3 (data: GoodScalesData b) := (fun a => Metric.closedBall a (3 * (R_1 data + 1))) '' (X_j data)\n"
+        ]
+      ]
+    },
+    "Gromov/Poincare.lean": {
+      "original": "752b4a8c82e61d7924d204a7d5ed85abb4daee765b8cf60db006c7f067c30d9b",
+      "result": "cf308f55b794956a573894538a91d89b8bab744095c65068aa983d89fef0ae4a",
+      "edits": [
+        [
+          262,
+          263,
+          "        exact ⟨R_nonpos, finite_closed_ball 1 _⟩\n"
+        ],
+        [
+          520,
+          521,
+          "      exact ⟨R_nonpos, finite_closed_ball 1 _⟩\n"
+        ],
+        [
+          523,
+          524,
+          "      exact ⟨Nat.pos_of_ne_zero R_nonpos, finite_closed_ball 1 _⟩\n"
+        ]
+      ]
+    },
+    "Gromov/QuadraticForm.lean": {
+      "original": "4aead690fe8f64bc873d270c2c1de0c89b8eca3d32066de18412f62bd626d40b",
+      "result": "a58c1e82bb66a229e627f057c8b2caf1c6df3723457f5e0340a359e4ac6030da",
+      "edits": [
+        [
+          384,
+          385,
+          "  grw [Finset.prod_le_prod₀ (g := fun _ => m)]\n"
+        ]
+      ]
+    },
+    "Gromov/Representation.lean": {
+      "original": "9663f8859761c4d2f425fbff60491585b72b8adb89e8c8b321a92bf2feafb74a",
+      "result": "52d2f44b6c48bab5a370006a1a639c2ec7e7c354ebe0cd9d50679b933e89f5e9",
+      "edits": [
+        [
+          7,
+          8,
+          "public import Gromov.Unitary.HnEps\n"
+        ],
+        [
+          29,
+          30,
+          "\n"
+        ]
+      ]
+    },
+    "Gromov/RhoAbelian.lean": {
+      "original": "b47a9d998690865e820569770a21cc57effb22f6f1c4b295b69c46043eee183b",
+      "result": "aeba83cf8fd24ed2c7a9afcebdedb80469ce9f0891d414bfbf8ee05daf16ab02",
+      "edits": [
+        [
+          4,
+          4,
+          "public import Gromov.GrowthZero\n"
+        ],
+        [
+          15,
+          16,
+          "\n"
+        ],
+        [
+          425,
+          426,
+          "    have hc : Continuous fun x : (W →L[ℝ] W)ˣ ↦\n        (fresh_equiv.arrowCongr fresh_equiv) x.val := by fun_prop\n"
+        ],
+        [
+          427,
+          430,
+          "    exact ⟨hc, hc.comp continuous_inv⟩\n"
+        ],
+        [
+          545,
+          546,
+          "        exact Group.fg_of_surjective (MonoidHom.rangeRestrict_surjective _)\n"
+        ],
+        [
+          621,
+          630,
+          ""
+        ]
+      ]
+    },
+    "Gromov/TendstoNhdsMul.lean": {
+      "original": "895f2e579b36544ab5b906a5592ffc39c30ad9fc7eb15ab3b7fc4c5f338e28bd",
+      "result": "895f2e579b36544ab5b906a5592ffc39c30ad9fc7eb15ab3b7fc4c5f338e28bd",
+      "edits": []
+    },
+    "Gromov/TendstoTactic.lean": {
+      "original": "1c17505900ecc1c99dc3a0d6063778878c800cfc145fa9c79f377355ded0907b",
+      "result": "1c17505900ecc1c99dc3a0d6063778878c800cfc145fa9c79f377355ded0907b",
+      "edits": []
+    },
+    "Gromov/Theorem31Input.lean": {
+      "original": "9e50a166d0e3b5696e25950b1cfb4ddb60c8af5ca4cf979dd385fba118830647",
+      "result": "67e69b052f4d5cd50e6d7e8666eb1478d859823f9fb4e49ae81bf3fe4ca51125",
+      "edits": [
+        [
+          15,
+          16,
+          "\n"
+        ],
+        [
+          185,
+          186,
+          "      infer_instance\n"
+        ]
+      ]
+    },
+    "Gromov/Theorem323.lean": {
+      "original": "6ad751519bacc6fc6afec88c552a7f9501829d4c36e1cc776bc0ce47b0401530",
+      "result": "6ad751519bacc6fc6afec88c552a7f9501829d4c36e1cc776bc0ce47b0401530",
+      "edits": []
+    },
+    "Gromov/Theorem38.lean": {
+      "original": "98339c46968cec05d2b00ce63079ae43157cbf97eb1c9ccd9658c056b0a5034f",
+      "result": "dc545d13d603a60f6e585d106f551fa73cec306d1f02e95e9c12ab9aad12fb36",
+      "edits": [
+        [
+          4,
+          4,
+          "public import Gromov.UnitaryGromov\n"
+        ],
+        [
+          16,
+          17,
+          "\n"
+        ],
+        [
+          203,
+          204,
+          "  exact Group.fg_of_surjective (MonoidHom.rangeRestrict_surjective _)\n"
+        ]
+      ]
+    },
+    "Gromov/ThreeTwoGenerates.lean": {
+      "original": "303c0e1e1877744aae79ed055e72dd1db6261b0c045715350e60c7ebe4214ebb",
+      "result": "84eb9f132cb94dbe7b048902c60c8677c050fb3a48ef3920432dad666f5b4a35",
+      "edits": [
+        [
+          16,
+          17,
+          "\n"
+        ],
+        [
+          48,
+          77,
+          "  let t : Set G := {1, γ, γ⁻¹} ∪ ((e_i_with_gamma φ γ) '' Set.univ)\n  change Subgroup.closure t = Subgroup.closure (S : Set G)\n"
+        ],
+        [
+          78,
+          83,
+          "  · rw [hGS.generates]\n    exact fun _ _ => trivial\n  · apply (Subgroup.closure_le (Subgroup.closure t)).mpr\n"
+        ],
+        [
+          84,
+          254,
+          "    have hg : γ ∈ Subgroup.closure t := Subgroup.subset_closure (Or.inl (by simp))\n    let b : S := ⟨s,hs⟩\n    let k : ℤ := (-1 : ℤ) • (φ (ofMul s))\n    have he : s * γ ^ k ∈ Subgroup.closure t := by\n      apply Subgroup.subset_closure\n      exact Or.inr ⟨b, Set.mem_univ _, rfl⟩\n    exact (Subgroup.mul_mem_cancel_right _ ((Subgroup.closure t).zpow_mem hg k)).mp he\n"
+        ]
+      ]
+    },
+    "Gromov/ThreeTwoGrowth.lean": {
+      "original": "7ab37c4b4e9461f32234779cc656805be4ec32c8d87906d37e9876ae8aa2648b",
+      "result": "23b2cea85d4bc6fede4017370e16ad4330e243d4d014186f483821eb7e6f2061",
+      "edits": [
+        [
+          3,
+          4,
+          "public import Gromov.Defs\npublic import Gromov.ToMathlib.GroupTheory.Closure\npublic import Gromov.ToMathlib.Data.List.Finite\npublic import Gromov.ToMathlib.Algebra.Group.Pointwise.Finset\n"
+        ],
+        [
+          15,
+          16,
+          "\n"
+        ]
+      ]
+    },
+    "Gromov/ToMathlib/Algebra/Group/Pointwise/Finset.lean": {
+      "original": "0527200aa21eafbed3484b33202d63183e5dc2ca1a7641c53d17ff4440b8b30f",
+      "result": "0527200aa21eafbed3484b33202d63183e5dc2ca1a7641c53d17ff4440b8b30f",
+      "edits": []
+    },
+    "Gromov/ToMathlib/Analysis/Matrix/Norm.lean": {
+      "original": "0e822a7f2398cf57735c6ff38c46f99bd1e429ce4f6de64fb25f92d1e1be3590",
+      "result": "0e822a7f2398cf57735c6ff38c46f99bd1e429ce4f6de64fb25f92d1e1be3590",
+      "edits": []
+    },
+    "Gromov/ToMathlib/Analysis/Matrix/StarNormalEigen.lean": {
+      "original": "8d49ebd5c8a30df6aac9c1c4e2023161f8462ec36f4ac42e29bc98042bec3bad",
+      "result": "8d49ebd5c8a30df6aac9c1c4e2023161f8462ec36f4ac42e29bc98042bec3bad",
+      "edits": []
+    },
+    "Gromov/ToMathlib/Analysis/Matrix/Unitary.lean": {
+      "original": "954f75de424bd79566007a47dede25e7643b73bbe7831add85391e50825c13c0",
+      "result": "49c6f1abd5c384be76b4e934391e5c0dfe966f016134e351b9d1ce8bf85b47a0",
+      "edits": [
+        [
+          6,
+          7,
+          "# Centralizers in the unitary group\n"
+        ],
+        [
+          8,
+          10,
+          "For a nonscalar unitary matrix, split off the eigenspace of one\neigenvalue. Its orthogonal complement is also invariant under the\ncentralizer. Arbitrary pairs of restrictions can be glued back to\na commuting unitary operator by the orthogonal direct sum.\n"
+        ],
+        [
+          13,
+          13,
+          "noncomputable section\nopen scoped InnerProductSpace\nnamespace UnitaryBlocks\n"
+        ],
+        [
+          14,
+          24,
+          "private abbrev Vec (n : ℕ) := EuclideanSpace ℂ (Fin n)\nprivate abbrev U (n : ℕ) := Matrix.unitaryGroup (Fin n) ℂ\nprivate abbrev C {n : ℕ} (g : U n) := Subgroup.centralizer {g}\n"
+        ],
+        [
+          25,
+          25,
+          "variable {n : ℕ}\n"
+        ],
+        [
+          26,
+          31,
+          "private theorem unitaryMatrix {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]\n    [FiniteDimensional ℂ V] {k : ℕ} (b : OrthonormalBasis (Fin k) ℂ V)\n    (f : V →ₗ[ℂ] V) (h : ∀ x, ‖f x‖ = ‖x‖) :\n    LinearMap.toMatrix b.toBasis b.toBasis f ∈ Matrix.unitaryGroup (Fin k) ℂ := by\n  let T : V →ₗᵢ[ℂ] V := ⟨f, h⟩\n  have hi : Function.Injective f := T.injective\n  let B : V ≃ₗᵢ[ℂ] V := {\n    toLinearEquiv := LinearEquiv.ofBijective f ⟨hi,LinearMap.injective_iff_surjective.mp hi⟩\n    norm_map' := h\n  }\n  exact B.toMatrix_mem_unitaryGroup b b\n"
+        ],
+        [
+          32,
+          41,
+          "private def act : U n →* Module.End ℂ (Vec n) where\n  toFun x := Matrix.toEuclideanLin x.val\n  map_one' := by\n    rw [Matrix.toEuclideanLin_eq_toLin_orthonormal]\n    exact Matrix.toLin_one _\n  map_mul' x y := by\n    rw [Matrix.toEuclideanLin_eq_toLin_orthonormal]\n    exact Matrix.toLin_mul _ _ _ _ _\n"
+        ],
+        [
+          42,
+          49,
+          "private theorem act_injective : Function.Injective (act (n := n)) :=\n  fun _ _ h => Subtype.ext (Matrix.toEuclideanLin.injective h)\n"
+        ],
+        [
+          50,
+          52,
+          "private theorem act_surj (F : Module.End ℂ (Vec n)) (h : ∀ x, ‖F x‖ = ‖x‖) :\n    ∃ a : U n, act a = F := by\n  refine ⟨⟨Matrix.toEuclideanLin.symm F,?_⟩, Matrix.toEuclideanLin.apply_symm_apply _⟩\n  rw [Matrix.toEuclideanLin_eq_toLin_orthonormal]\n  exact unitaryMatrix _ F h\n"
+        ],
+        [
+          53,
+          56,
+          "private theorem act_comm {g : U n} (x : C g) :\n    act g * act x.val = act x.val * act g :=\n  by rw [← map_mul,← map_mul,(Subgroup.mem_centralizer_iff.mp x.property) g (by simp)]\n"
+        ],
+        [
+          57,
+          57,
+          "private theorem act_norm (x : U n) (v : Vec n) : ‖act x v‖ = ‖v‖ :=\n  unitary_preserves_norm n x v\n"
+        ],
+        [
+          58,
+          71,
+          "private abbrev Preserves (g : U n) (P : Submodule ℂ (Vec n)) :=\n  ∀ x : C g, ∀ v ∈ P, act x.val v ∈ P\n"
+        ],
+        [
+          72,
+          82,
+          "private theorem preserves_perp {g : U n} {P : Submodule ℂ (Vec n)}\n    (h : Preserves g P) : Preserves g Pᗮ := by\n  intro x v hv\n  rw [Submodule.mem_orthogonal]\n  intro u hu\n  let T : Vec n →ₗᵢ[ℂ] Vec n := ⟨act x.val, act_norm _⟩\n  have hEq : T (act (x⁻¹).val u) = u := by\n    change (act x.val * act (x⁻¹).val) u = u\n    rw [← map_mul,Subgroup.coe_inv,mul_inv_cancel,map_one]\n    rfl\n  change ⟪u,T v⟫_ℂ = 0\n  rw [←hEq,T.inner_map_map]\n  exact (P.mem_orthogonal v).mp hv _ (h _ _ hu)\n"
+        ],
+        [
+          83,
+          84,
+          "private def block {g : U n} {P : Submodule ℂ (Vec n)} (h : Preserves g P) :\n    C g →* U (Module.finrank ℂ P) where\n  toFun x := ⟨_,unitaryMatrix (stdOrthonormalBasis ℂ P)\n    ((act x.val).restrict (p := P) (q := P) (fun {v} hv => h x v hv))\n    (fun v => act_norm _ v.val)⟩\n  map_one' := by\n    apply Subtype.ext\n    change LinearMap.toMatrix _ _ _ = 1\n    rw [← LinearMap.toMatrix_one (stdOrthonormalBasis ℂ P).toBasis]\n    congr 1\n    apply LinearMap.ext\n    intro v\n    apply Subtype.ext\n    change act 1 v.val = v.val\n    rw [map_one]\n    rfl\n  map_mul' x y := by\n    apply Subtype.ext\n    change LinearMap.toMatrix _ _ _ = LinearMap.toMatrix _ _ _ * LinearMap.toMatrix _ _ _\n    rw [←LinearMap.toMatrix_mul]\n    congr 1\n    apply LinearMap.ext\n    intro v\n    apply Subtype.ext\n    change act (x.val * y.val) v.val = act x.val (act y.val v.val)\n    rw [map_mul]\n    rfl\n"
+        ],
+        [
+          85,
+          85,
+          "private theorem block_eq {g : U n} {P : Submodule ℂ (Vec n)} (h : Preserves g P)\n    (x y : C g) :\n    (block h).rangeRestrict x = (block h).rangeRestrict y ↔\n      ∀ v : P, act x.val v.val = act y.val v.val := by\n  rw [Subtype.ext_iff,Subtype.ext_iff]\n  change LinearMap.toMatrix _ _ _ = LinearMap.toMatrix _ _ _ ↔ _\n  rw [EmbeddingLike.apply_eq_iff_eq,LinearMap.ext_iff]\n  exact forall_congr' fun _ => Subtype.ext_iff\n"
+        ],
+        [
+          86,
+          89,
+          "/-- Realize independent block restrictions by a single centralizing matrix. -/\nprivate theorem glue {g : U n} {P : Submodule ℂ (Vec n)}\n    (h : Preserves g P) (x y : C g) :\n    ∃ z : C g, (block h).rangeRestrict z = (block h).rangeRestrict x ∧\n      (block (preserves_perp h)).rangeRestrict z = (block (preserves_perp h)).rangeRestrict y := by\n  let X := (act x.val).comp P.subtype\n  let Y := (act y.val).comp (Pᗮ).subtype\n  let F := LinearMap.ofIsCompl P.isCompl_orthogonal X Y\n  have hF (v : Vec n) : ‖F v‖ = ‖v‖ := by\n    obtain ⟨a,b,rfl,_⟩ := Submodule.existsUnique_add_of_isCompl P.isCompl_orthogonal v\n    have e : F (a.val + b.val) = act x.val a.val + act y.val b.val := by\n      rw [map_add,show F a.val = X a from LinearMap.ofIsCompl_apply_left _ a,\n        show F b.val = Y b from LinearMap.ofIsCompl_apply_right _ b]\n      rfl\n    rw [e]\n    have ha := P.inner_right_of_mem_orthogonal (h x a a.property)\n      (preserves_perp h y b b.property)\n    have hb := P.inner_right_of_mem_orthogonal a.property b.property\n    apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp\n    rw [sq,sq,norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ ha,\n      norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ hb,act_norm,act_norm]\n  obtain ⟨u,hu⟩ := act_surj F hF\n  let cg : C g := ⟨g,Subgroup.mem_centralizer_iff.mpr (by simp)⟩\n  have hc : u ∈ C g := by\n    apply Subgroup.mem_centralizer_iff.mpr\n    intro b hb\n    rw [show b = g from hb]\n    apply act_injective\n    rw [map_mul,map_mul,hu]\n    exact (ofIsCompl_commute P.isCompl_orthogonal X Y (act g)\n      (fun z => h cg z z.property)\n      (fun z => preserves_perp h cg z z.property)\n      (fun z => LinearMap.congr_fun (act_comm x).symm z)\n      (fun z => LinearMap.congr_fun (act_comm y).symm z)).symm\n  refine ⟨⟨u,hc⟩,(block_eq h _ _).mpr (fun a => ?_),\n    (block_eq _ _ _).mpr (fun b => ?_)⟩\n  · change act u a.val = X a\n    rw [hu]\n    exact LinearMap.ofIsCompl_apply_left _ _\n  · change act u b.val = Y b\n    rw [hu]\n    exact LinearMap.ofIsCompl_apply_right _ _\n"
+        ],
+        [
+          90,
+          90,
+          "private theorem split {g : U n} {P : Submodule ℂ (Vec n)} (h : Preserves g P) :\n    Function.Bijective ((block h).rangeRestrict.prod (block (preserves_perp h)).rangeRestrict) := by\n  constructor\n  · intro x y he\n    have hl := (block_eq h x y).mp (congrArg Prod.fst he)\n    have hr := (block_eq (preserves_perp h) x y).mp (congrArg Prod.snd he)\n    apply Subtype.ext\n    apply act_injective\n    apply LinearMap.ext\n    intro v\n    obtain ⟨a,b,rfl,_⟩ := Submodule.existsUnique_add_of_isCompl P.isCompl_orthogonal v\n    rw [map_add,map_add,hl,hr]\n  · rintro ⟨a,b⟩\n    obtain ⟨x,rfl⟩ := (block h).rangeRestrict_surjective a\n    obtain ⟨y,rfl⟩ := (block (preserves_perp h)).rangeRestrict_surjective b\n    obtain ⟨z,hl,hr⟩ := glue h x y\n    exact ⟨z,Prod.ext hl hr⟩\n"
+        ],
+        [
+          91,
+          95,
+          "private theorem nonScalar [NeZero n] {g : U n} (h : ∀ z : ℂ, g.val ≠ z • 1) (k : ℂ) :\n    Module.End.eigenspace (act g) k ≠ ⊤ := by\n  intro he\n  have hdiag := diag_of_eigenspace_span (act g) k he\n  apply h k\n  apply Matrix.toEuclideanLin.injective\n  rw [map_smul]\n  exact hdiag.trans (congrArg (k • ·) ((act (n := n)).map_one).symm)\n"
+        ],
+        [
+          96,
+          96,
+          "private theorem preserves_eigenspace (g : U n) (k : ℂ) :\n    Preserves g (Module.End.eigenspace (act g) k) := by\n  intro x v hv\n  rw [Module.End.mem_eigenspace_iff] at hv ⊢\n  rw [show act g (act x.val v) = _ from LinearMap.congr_fun (act_comm x) v]\n  change act x.val (act g v) = _\n  rw [hv,map_smul]\n"
+        ],
+        [
+          97,
+          98,
+          "end UnitaryBlocks\n"
+        ],
+        [
+          99,
+          682,
+          "open UnitaryBlocks in\nlemma centralizer_iso {n : ℕ} [NeZero n] (G : Subgroup (Matrix.unitaryGroup (Fin n) ℂ))\n    (g : G) (g_not : ∀ z : ℂ, g.val.val ≠ z • 1) : Nonempty (IsoData g) := by\n  obtain ⟨k,hk⟩ := Module.End.exists_eigenvalue (act g.val)\n  let P := Module.End.eigenspace (act g.val) k\n  have h : Preserves g.val P := preserves_eigenspace _ _\n  have hp : P ≠ ⊥ := Module.End.hasEigenvalue_iff.mp hk\n  have hq : Pᗮ ≠ ⊥ := mt Submodule.orthogonal_eq_bot_iff.mp (nonScalar g_not k)\n  exact ⟨{\n    a := Module.finrank ℂ P\n    b := Module.finrank ℂ Pᗮ\n    ha := fun h0 => hp (Submodule.finrank_eq_zero.mp h0)\n    hb := fun h0 => hq (Submodule.finrank_eq_zero.mp h0)\n    hab := by simpa [Vec] using Submodule.finrank_add_eq_of_isCompl P.isCompl_orthogonal\n    A := (block h).range\n    B := (block (preserves_perp h)).range\n    iso := MulEquiv.ofBijective _ (UnitaryBlocks.split h)\n  }⟩\n"
+        ],
+        [
+          684,
+          684,
+          "\n"
+        ]
+      ]
+    },
+    "Gromov/ToMathlib/Analysis/Matrix/UnitaryAux.lean": {
+      "original": "31cf04970e862ae544b5384aadd1676aa2d7c8c3d616e06ad2748934525761c6",
+      "result": "31cf04970e862ae544b5384aadd1676aa2d7c8c3d616e06ad2748934525761c6",
+      "edits": []
+    },
+    "Gromov/ToMathlib/Data/ENNReal/Basic.lean": {
+      "original": "d8c14813bf69a74216847e98264e3742296dfe6f28a67c0ad7929ea2c12a2b35",
+      "result": "d8c14813bf69a74216847e98264e3742296dfe6f28a67c0ad7929ea2c12a2b35",
+      "edits": []
+    },
+    "Gromov/ToMathlib/Data/List/Finite.lean": {
+      "original": "ddeb714010c5311a9568d6ad73c82ebe93fd820f4e4a7fd0e8239e4040ecc368",
+      "result": "ddeb714010c5311a9568d6ad73c82ebe93fd820f4e4a7fd0e8239e4040ecc368",
+      "edits": []
+    },
+    "Gromov/ToMathlib/Data/List/Infix.lean": {
+      "original": "97fb219e3068f0649d3bf20221112574e9a71e1ed16a14f77aaa1fb8621e1ae8",
+      "result": "97fb219e3068f0649d3bf20221112574e9a71e1ed16a14f77aaa1fb8621e1ae8",
+      "edits": []
+    },
+    "Gromov/ToMathlib/GroupTheory/Closure.lean": {
+      "original": "6a76a3a3d8494a39c9155ecb6980277216e8de10de2ecbfb9b3adf361d6dd858",
+      "result": "6a76a3a3d8494a39c9155ecb6980277216e8de10de2ecbfb9b3adf361d6dd858",
+      "edits": []
+    },
+    "Gromov/ToMathlib/GroupTheory/CosetCover.lean": {
+      "original": "a1e9aca65c109742a349381a2589265f30c075af8809b188855cdea7ce32c552",
+      "result": "a1e9aca65c109742a349381a2589265f30c075af8809b188855cdea7ce32c552",
+      "edits": []
+    },
+    "Gromov/ToMathlib/GroupTheory/Nilpotent.lean": {
+      "original": "a4a041c0a27dd7eb745cbee1a56ac0b8687cb8001205e886923c5204751eb611",
+      "result": "a4a041c0a27dd7eb745cbee1a56ac0b8687cb8001205e886923c5204751eb611",
+      "edits": []
+    },
+    "Gromov/ToMathlib/LinearAlgebra/Matrix/Det.lean": {
+      "original": "fa9bceb177338d5a97ae82784c00821fbf5fa6801cc7502f92eb21abf053c10b",
+      "result": "fa9bceb177338d5a97ae82784c00821fbf5fa6801cc7502f92eb21abf053c10b",
+      "edits": []
+    },
+    "Gromov/ToMathlib/LinearAlgebra/Matrix/PosDef.lean": {
+      "original": "eb583361f72d19fb05e29734cafb22f6782e362754b04be36056d301e28e648f",
+      "result": "48cd5f8038fa319c21894ece60c55d4efcf79636c7c036fb0f9a610ce470472d",
+      "edits": [
+        [
+          31,
+          32,
+          "    apply Finset.one_le_prod₀\n"
+        ]
+      ]
+    },
+    "Gromov/ToMathlib/LinearAlgebra/Matrix/ToMatrix.lean": {
+      "original": "58889c585c04bffa07cc512e5ec78d9195281b09caf817179a5113e59db21195",
+      "result": "58889c585c04bffa07cc512e5ec78d9195281b09caf817179a5113e59db21195",
+      "edits": []
+    },
+    "Gromov/ToMathlib/Order/Prod/Lex.lean": {
+      "original": "409424005b96088fa96c7bdc61d06576d14850853687ece6ffd8861277098227",
+      "result": "409424005b96088fa96c7bdc61d06576d14850853687ece6ffd8861277098227",
+      "edits": []
+    },
+    "Gromov/Unipotent/Commutator.lean": {
+      "original": "285ba1dec9b7be63add3320dc06fe90f91a1546dd26e974efa555ffae21d5aa1",
+      "result": "91a7a5cd8502570a4c25cc3a1dc2550e92e9e688f0526cb326209a0acaaad6fd",
+      "edits": [
+        [
+          20,
+          21,
+          "\n"
+        ],
+        [
+          131,
+          132,
+          "  simp\n"
+        ],
+        [
+          251,
+          252,
+          "        rw [Subgroup.mem_lowerCentralSeries_succ_iff] at ha\n"
+        ],
+        [
+          268,
+          269,
+          "          rw [Subgroup.mem_lowerCentralSeries_succ_iff]\n"
+        ],
+        [
+          291,
+          293,
+          "              exact x_comm_mem\n"
+        ],
+        [
+          313,
+          314,
+          "          | zero =>\n"
+        ],
+        [
+          317,
+          318,
+          "          | succ k hk =>\n"
+        ],
+        [
+          486,
+          487,
+          "      rw [Subgroup.mem_lowerCentralSeries_succ_iff]\n"
+        ],
+        [
+          512,
+          513,
+          "          rw [Subgroup.mem_lowerCentralSeries_succ_iff] at x_mem_lower_succ\n"
+        ]
+      ]
+    },
+    "Gromov/Unipotent/FG.lean": {
+      "original": "afb9ce7c8185b42d438bc1910b10399ebfbaf89fcc0b6aa85bb88edc59fad3e1",
+      "result": "165d6a0c98cc287a73afd708552d96c31203cdd44abf115e722ba7198b166554",
+      "edits": [
+        [
+          15,
+          16,
+          "\n"
+        ],
+        [
+          40,
+          41,
+          "    simp [Subgroup.lowerCentralSeries]\n"
+        ],
+        [
+          52,
+          53,
+          ""
+        ],
+        [
+          243,
+          245,
+          "  obtain ⟨S_Q, hS_Q⟩ := Group.isMulFG_iff.mp hQ\n  obtain ⟨S_N, hS_N⟩ := Subgroup.isMulFG_iff.mp hN\n"
+        ],
+        [
+          306,
+          308,
+          "  induction hn: Group.nilpotencyClass A using Nat.strongRecOn generalizing A with\n  | ind n ih =>\n"
+        ],
+        [
+          328,
+          329,
+          "      obtain ⟨S, hS⟩ := Group.isMulFG_iff.mp A_fg\n"
+        ],
+        [
+          332,
+          334,
+          "      exact Subgroup.isMulFG_iff.mpr ⟨_, rfl⟩\n"
+        ]
+      ]
+    },
+    "Gromov/Unipotent/GammaN.lean": {
+      "original": "089478a35c9647fb4cf8b74cc6a8643cead548270a515e3a15568db5e7c289bd",
+      "result": "339d2932b88d0ed92232c83565720af8f386fb03e4a1514193288cd324d4494c",
+      "edits": [
+        [
+          14,
+          15,
+          "\n"
+        ],
+        [
+          130,
+          147,
+          "  have torsion_fg : Group.FG torsion :=\n    (Group.fg_iff_subgroup_fg torsion).mpr (fg_of_subgroup_fg_comm _)\n"
+        ],
+        [
+          165,
+          206,
+          ""
+        ],
+        [
+          227,
+          228,
+          "      simp [new_gamma_torsion]\n"
+        ],
+        [
+          490,
+          490,
+          "    -- Transport (I - A^q)^n = 0 to the additive group of the free quotient.\n    let q := p * orderOf new_gamma_torsion * a\n    change (gamma_matrix ^ q - 1) ^ n = 0 at hm\n    have hm' : (1 - gamma_matrix ^ q) ^ n = 0 := by\n      rw [← neg_sub, neg_pow, hm, mul_zero]\n    have hL := congrArg (Matrix.toLin B B) hm'\n    rw [Matrix.toLin_pow, map_sub, Matrix.toLin_one, Matrix.toLin_pow, map_zero] at hL\n    unfold gamma_matrix at hL\n    rw [Matrix.toLin_toMatrix] at hL\n    let D := LinearMap.id - gamma_add ^ q\n    let step (x : ↥(Subgroup.center ↥N') ⧸ torsion) := x * gamma_lift^[q] x⁻¹\n    have action (x : ↥(Subgroup.center ↥N') ⧸ torsion) :\n        D (Additive.ofMul x) = Additive.ofMul (step x) := by\n      have eq : (gamma_add ^ q) (Additive.ofMul x) = Additive.ofMul (gamma_lift^[q] x) :=\n        toIntLinearMap_pow_apply gamma_lift.toAdditive.toAddMonoidHom (Additive.ofMul x) q\n      unfold D step\n      rw [LinearMap.sub_apply, LinearMap.id_apply, eq, mul_aut_iterate, map_inv, ← div_eq_mul_inv]\n      rfl\n"
+        ],
+        [
+          492,
+          517,
+          "    have iter (k : ℕ) : (D ^ k) (Additive.ofMul g) = Additive.ofMul (step^[k] g) := by\n      induction k with\n"
+        ],
+        [
+          518,
+          555,
+          "      | succ k ih =>\n        rw [pow_succ', Module.End.mul_apply, ih, Function.iterate_succ_apply', action]\n    have he : D ^ n = 0 := hL\n    have hz := iter n\n    rw [he, LinearMap.zero_apply] at hz\n    rw [show a * orderOf new_gamma_torsion * p = q by unfold q; ring]\n    exact congrArg Additive.toMul hz.symm\n"
+        ],
+        [
+          658,
+          659,
+          "    simp [order]\n"
+        ],
+        [
+          663,
+          665,
+          "  induction hn: Group.nilpotencyClass N' using Nat.strongRecOn generalizing H N' with\n  | ind n ih =>\n"
+        ],
+        [
+          704,
+          705,
+          "      simp [Group.nilpotencyClass_quotient_center]\n"
+        ],
+        [
+          709,
+          710,
+          "      rw [Group.nilpotencyClass_zero_iff_subsingleton] at this\n"
+        ],
+        [
+          798,
+          842,
+          ""
+        ]
+      ]
+    },
+    "Gromov/UnipotentGromov.lean": {
+      "original": "991b285729a342646edc2eba43825a421882254db2a807fa7de3607308149d10",
+      "result": "a8788135f79d1881a7de6a7a8a8f35f3ecec0abcc57e5c6253098094645eed33",
+      "edits": [
+        [
+          16,
+          17,
+          "\n"
+        ],
+        [
+          174,
+          175,
+          "      simp only [List.countP_cons, List.foldr_cons, head_in_N', decide_true, ite_true,\n"
+        ],
+        [
+          238,
+          254,
+          "    have hb : Subgroup.closure (↑(Finset.image H.subtype S) : Set G) = ⊥ := by\n      apply bot_unique\n      rw [Subgroup.closure_le]\n      intro x hx\n      obtain ⟨y,hy,rfl⟩ := Finset.mem_image.mp hx\n      have hy' : y ∈ N' := hS ▸ Subgroup.subset_closure hy\n      rw [N'_bot, Subgroup.mem_bot] at hy'\n      simp [hy']\n    rw [Subgroup.closure_union, hb, bot_sup_eq, ← Subgroup.zpowers_eq_closure]\n    infer_instance\n"
+        ],
+        [
+          270,
+          271,
+          "  rw [Subgroup.nilpotent_iff_lowerCentralSeries]\n"
+        ]
+      ]
+    },
+    "Gromov/Unitary/Basic.lean": {
+      "original": "79947e473a701e771f6802101fa3eb73e6f044035a221f4e6e90bea304dcc2f7",
+      "result": "80d0b701cf6ff832ac9e60b266dfb290a7f1cfa1b76e31af871691c7a364bb67",
+      "edits": [
+        [
+          19,
+          20,
+          "\n"
+        ],
+        [
+          227,
+          228,
+          "noncomputable def G' (n : ℕ) (ε : ℝ) (G : Subgroup (Matrix.unitaryGroup (Fin n) ℂ)) : Subgroup G :=\n"
+        ]
+      ]
+    },
+    "Gromov/Unitary/CentralTrivial.lean": {
+      "original": "c16b867a7123ad3a9e045e79be42d123a34e6f527bcd2c51183a51968fa3f250",
+      "result": "8f964657ef7e8b37fc613dcabe1095304f788325a5832c7d0236049538cad4e6",
+      "edits": [
+        [
+          16,
+          17,
+          "\n"
+        ],
+        [
+          123,
+          134,
+          "              refine lt_trans ?_ (Nat.sub_one_lt_floor _)\n              rw [lt_sub_iff_add_lt, ← div_eq_mul_inv]\n              exact (lt_div_iff₀' (H_n_eps_pos _)).mpr\n                ((lt_div_iff₀ (by positivity)).mp eps_div_lt)\n"
+        ]
+      ]
+    },
+    "Gromov/Unitary/HnEps.lean": {
+      "original": "6b4e37340024f61f4a9d7327c227ecfaaaf83e0bc58a04ef26c439f22b425d04",
+      "result": "1cb695a3decca481f0d431cd3ab0e5a64c960567e48d71faa2b1674c79c6811a",
+      "edits": [
+        [
+          17,
+          18,
+          "\n"
+        ]
+      ]
+    },
+    "Gromov/Unitary/HnLowerBound.lean": {
+      "original": "d1e06970f745016a9b1080bd4e5af563768e863ce758e7c08fd9d86772ab9d3c",
+      "result": "de2f492913d70d8599be37890b62e8afe0dce1f3b320d09a55f4ea025b854ec0",
+      "edits": [
+        [
+          16,
+          17,
+          "\n"
+        ],
+        [
+          311,
+          312,
+          "      rw [Matrix.toEuclideanLin, Matrix.toLpLin_apply]\n"
+        ]
+      ]
+    },
+    "Gromov/Unitary/Packing.lean": {
+      "original": "dee3ce9515888b2d25ed34813c6610f896f2f08aba80f600439939ce2ed6565c",
+      "result": "641d4c1e642afab488e1b97c68751c131d61ae559f41e71297bc96bafac1c34d",
+      "edits": [
+        [
+          17,
+          18,
+          "\n"
+        ]
+      ]
+    },
+    "Gromov/Unitary/WeylTrick.lean": {
+      "original": "896b1c1ab00d566cc798e4242333c29bf99d9e0aca2067eae9ed53c52d2a9239",
+      "result": "a91e3e6cb04c8018b35da144373d72c03c2aa64a4e1067f2282d2cecb28fc540",
+      "edits": [
+        [
+          16,
+          17,
+          "\n"
+        ],
+        [
+          222,
+          244,
+          "        rintro _ _ ⟨⟨X,hX⟩,rfl⟩ ⟨⟨Y,hY⟩,rfl⟩\n        have hXY : X * Y ∈ H_matrix := by\n          obtain ⟨a,ha,rfl⟩ := hX\n          obtain ⟨b,hb,rfl⟩ := hY\n          refine ⟨a*b,?_,LinearMap.toMatrix_mul V_basis.toBasis a b⟩\n          obtain ⟨p,⟨x,hx,rfl⟩,rfl⟩ := ha\n          obtain ⟨q,⟨y,hy,rfl⟩,rfl⟩ := hb\n          exact ⟨(x*y).val,⟨x*y,H.mul_mem hx hy,rfl⟩,rfl⟩\n        exact ⟨⟨X*Y,hXY⟩,Subtype.ext rfl⟩\n"
+        ]
+      ]
+    },
+    "Gromov/Unitary/Words.lean": {
+      "original": "5abae6c98761b8e69d7b48d064a5182cd6c9885d335ab06a561ccdd89c92adb3",
+      "result": "6bfcdd14974cdfe1542a36d7f219f5040cb246758e728c17d8ce375732a3f636",
+      "edits": [
+        [
+          17,
+          18,
+          "\n"
+        ],
+        [
+          559,
+          560,
+          ""
+        ]
+      ]
+    },
+    "Gromov/UnitaryGromov.lean": {
+      "original": "e19aea81952084b2ccb08f718d1ee93bb05c8adb0900696d5cbda05e5b7438c1",
+      "result": "336b238bd36b4d354719e33ac77c15b6cfd2aa60215dbf476f2ea3eaa6ba307a",
+      "edits": [
+        [
+          18,
+          19,
+          "\n"
+        ],
+        [
+          189,
+          190,
+          "        exact Group.fg_of_surjective (f := new_A_map.rangeRestrict) new_A_map.rangeRestrict_surjective\n"
+        ],
+        [
+          194,
+          195,
+          "        exact Group.fg_of_surjective (f := new_B_map.rangeRestrict) new_B_map.rangeRestrict_surjective\n"
+        ],
+        [
+          290,
+          291,
+          "      obtain ⟨_,pre_S,_,h_pre_S⟩ := Group.fg_iff'.mp G'_fg\n"
+        ]
+      ]
+    },
+    "Gromov/VWrapper.lean": {
+      "original": "5577e3af65d747a86893a9afca6da4a4f6d1ab27ebf78e3f5f04887d47d12177",
+      "result": "5577e3af65d747a86893a9afca6da4a4f6d1ab27ebf78e3f5f04887d47d12177",
+      "edits": []
+    },
+    "Gromov/Vendor/Carleson.lean": {
+      "original": "e0c0f545c244041d8a0584a7cd667ee0a726b15e9bbe1c982dae3e282ad79e67",
+      "result": "a9d21a9e816f1a5e11d415a1e389f51268ee3f9555c2b3058084e710877f08f9",
+      "edits": [
+        [
+          6,
+          8,
+          ""
+        ],
+        [
+          9,
+          10,
+          ""
+        ]
+      ]
+    },
+    "Gromov/Vendor/Carleson/ToMathlib/MeasureTheory/Integral/MeanInequalities.lean": {
+      "original": "4a3ec1252cdfaa393c2a82f9be2b203310e36342f4238daf6b9607ef89d80c89",
+      "result": "5cfd402788b38fb8021b9be478976f7ca2bf14c94621b721235ccb93f4712867",
+      "edits": [
+        [
+          6,
+          11,
+          "public import Mathlib\n"
+        ],
+        [
+          12,
+          13,
+          ""
+        ],
+        [
+          14,
+          16,
+          "/- Adapted from fpvandoorn/carleson at 1e6035263958c4f205ad23aec2de548c7fa01f64\n   (Analysis/Convolution, LpSeminorm/CompareExp, Integral/MeanInequalities). -/\npublic section\n"
+        ],
+        [
+          17,
+          20,
+          "open scoped Convolution\n"
+        ],
+        [
+          21,
+          25,
+          "namespace MeasureTheory\n"
+        ],
+        [
+          26,
+          27,
+          "variable {𝕜 G E E' F : Type*} [NontriviallyNormedField 𝕜] [MeasurableSpace G] {μ : Measure G}\n  [NormedAddCommGroup E] [NormedAddCommGroup E'] [NormedAddCommGroup F]\n  [NormedSpace 𝕜 E] [NormedSpace 𝕜 E'] [NormedSpace 𝕜 F] [NormedSpace ℝ F]\n  (L : E →L[𝕜] E' →L[𝕜] F) [AddGroup G] {f f' : G → E} {g g' : G → E'}\n"
+        ],
+        [
+          28,
+          29,
+          "theorem convolution_congr_left (h : f =ᵐ[μ] f') : f ⋆[L, μ] g = f' ⋆[L, μ] g := by\n  ext x\n  refine integral_congr_ae ?_\n  filter_upwards [h] with t ht\n  rw [ht]\n\ntheorem convolution_congr_right [MeasurableAdd₂ G] [MeasurableNeg G] [SFinite μ]\n    [μ.IsAddLeftInvariant] (h : g =ᵐ[μ] g') : f ⋆[L, μ] g = f ⋆[L, μ] g' := by\n  ext x\n  refine integral_congr_ae ?_\n  filter_upwards [(quasiMeasurePreserving_sub_left μ x).ae h] with t ht\n  rw [ht]\n\nend MeasureTheory\n\nnamespace MeasureTheory\nopen ENNReal\nsection Prod\n\nvariable {ι α : Type*} {_ : MeasurableSpace α} {μ : Measure α} {f : ι → α → ℝ≥0∞}\n  {p : ι → ℝ≥0∞} {s : Finset ι}\n\nopen Finset in\ntheorem eLpNorm_prod_le_ennreal {r : ℝ≥0∞} (hpr : ∑ i ∈ s, (p i)⁻¹ = r⁻¹) (hr : 0 < r) :\n    eLpNorm (∏ i ∈ s, f i) r μ ≤ ∏ i ∈ s, eLpNorm (f i) (p i) μ := by\n  induction s using cons_induction generalizing r with\n  | empty =>\n    simp [ENNReal.inv_eq_zero.mp hpr.symm, aestronglyMeasurable_one, eLpNormEssSup_le_of_ae_eNorm_bound]\n  | cons i s hi ih =>\n    simp only [sum_cons, prod_cons] at hpr ⊢\n    have : HolderTriple (p i) (∑ j ∈ s, (p j)⁻¹)⁻¹ r := ⟨by simp [hpr]⟩\n    grw [← ih (inv_inv _).symm (hr.trans_le (HolderTriple.le _ (p i) r))]\n    exact eLpNorm_le_eLpNorm_mul_eLpNorm_ennreal_of_pos hr\n\nend Prod\n\nend MeasureTheory\n\nattribute [basify_op ←] ENNReal.ofNNReal_toNNReal\nattribute [basify_op] Real.coe_toNNReal'\n\n-- Upstreaming status: results seems useful; proofs may need polish\n-- Needs dependencies to be upstreamed first.\n"
+        ],
+        [
+          56,
+          58,
+          "    {s : Finset ι} {f : ι → α → ℝ≥0∞} {p : ι → ℝ≥0∞} (hp : ∑ i ∈ s, (p i)⁻¹ = 1) :\n"
+        ],
+        [
+          59,
+          94,
+          "  calc ∫⁻ a, ∏ i ∈ s, f i a ∂μ\n    _ ≤ eLpNorm (∏ i ∈ s, f i) 1 μ := by\n      simpa [Finset.prod_apply] using lintegral_eNorm_le_eLpNorm_one (f := ∏ i ∈ s, f i) (μ := μ)\n    _ ≤ _ := eLpNorm_prod_le_ennreal (by rw [hp, inv_one]) one_pos\n"
+        ],
+        [
+          99,
+          132,
+          "  by_cases! pq_top : p = ∞ ∨ q = ∞\n  · wlog hp : p = ∞\n    · have hq := pq_top.resolve_left hp\n      simpa only [mul_comm] using this hpq.symm hg hf (Or.inl hq) hq\n    apply le_of_le_of_eq <| lintegral_mono_ae ((ae_le_essSup f).mono (fun a ha ↦ mul_left_mono ha))\n    simp [eLpNorm, eLpNorm', eLpNormEssSup, hp, hpq.conj_eq, lintegral_const_mul'' _ hg,\n      hf.aestronglyMeasurable, hg.aestronglyMeasurable]\n  have hp : p ≠ 0 := HolderConjugate.ne_zero p q\n  have hq : q ≠ 0 := HolderConjugate.ne_zero q p\n  convert ENNReal.lintegral_mul_le_Lp_mul_Lq μ (hpq.toReal_of_ne_top pq_top.1 pq_top.2) hf hg\n  all_goals simp [eLpNorm, eLpNorm', pq_top, hp, hq, hf.aestronglyMeasurable,\n    hg.aestronglyMeasurable]\n"
+        ],
+        [
+          137,
+          148,
+          "  convert! pow_le_pow_left₀ zero_le\n    (lintegral_mul_le_Lp_mul_Lq μ Real.HolderConjugate.two_two hf hg) 2\n  rw [mul_pow, ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul, ← ENNReal.rpow_natCast,\n    ← ENNReal.rpow_mul, show (1 : ℝ) / 2 * (2 : ℕ) = 1 by norm_num, ENNReal.rpow_one,\n    ENNReal.rpow_one]\n  simp_rw [show (2 : ℝ) = (2 : ℕ) by rfl, ← ENNReal.rpow_natCast]\n"
+        ],
+        [
+          160,
+          162,
+          "  exact add_le_add_right ((inv_le_one₀ (lt_of_lt_of_le one_pos hq)).mpr hq) r⁻¹\n"
+        ],
+        [
+          173,
+          209,
+          "private lemma eLpNorm_enorm_rpow_le (h : G → E) {r e : ℝ} (e0 : 0 < e) (re0 : 0 ≤ r - e) :\n    eLpNorm (‖h ·‖ₑ ^ ((r - e) / r)) (.ofReal (e⁻¹ - r⁻¹))⁻¹ μ ≤\n    eLpNorm h (.ofReal e) μ ^ ((r - e) / r) := by\n  rcases (sub_nonneg.mp re0).eq_or_lt with rfl | er\n  · simp [eLpNorm_exponent_top aestronglyMeasurable_const, eLpNormEssSup_le_of_ae_eNorm_bound]\n  have r0 : 0 < r := e0.trans er\n  have hexp : 0 < (r - e) / r := by positivity\n  by_cases hh : AEStronglyMeasurable h μ; swap\n  · simp [eLpNorm_of_not_aestronglyMeasurable hh, top_rpow_of_pos hexp]\n  have : (r - e) / r / (e⁻¹ - r⁻¹) = e := by field_simp\n  rw [eLpNorm_eNorm_rpow h hh hexp, ← ENNReal.div_eq_inv_mul,\n    ← ofReal_div_of_pos (sub_pos.mpr (inv_strictAnti₀ e0 er)), this]\n"
+        ],
+        [
+          222,
+          223,
+          "  unfold MeasureTheory.convolution\n"
+        ],
+        [
+          225,
+          249,
+          ""
+        ],
+        [
+          253,
+          262,
+          "private theorem eLpNorm_convolution_le_aux {p q r : ℝ≥0∞} (hp : p ≠ 0)\n    (hq : q ≠ 0) {f : G → E} {g : G → E'} (c : ℝ)\n    (hL : ∀ (x y : G), ‖L (f x) (g y)‖ ≤ c * ‖f x‖ * ‖g y‖)\n    (h : 0 < c → AEStronglyMeasurable f μ → AEStronglyMeasurable g μ →\n      eLpNorm (f ⋆[L, μ] g) r μ ≤ ENNReal.ofReal c * eLpNorm f p μ * eLpNorm g q μ) :\n    eLpNorm (f ⋆[L, μ] g) r μ ≤ ENNReal.ofReal c * eLpNorm f p μ * eLpNorm g q μ := by\n  by_cases! hc : c ≤ 0\n  · simp [convolution_zero_of_c_nonpos hL hc]\n  by_cases hf0 : eLpNorm f p μ = 0\n  · simp [convolution_congr_left L ((eLpNorm_eq_zero_iff hp).mp hf0)]\n  by_cases hg0 : eLpNorm g q μ = 0\n  · simp [convolution_congr_right L ((eLpNorm_eq_zero_iff hq).mp hg0)]\n  by_cases hf : AEStronglyMeasurable f μ; swap\n  · simp [eLpNorm_of_not_aestronglyMeasurable hf, hc, hg0]\n  by_cases hg : AEStronglyMeasurable g μ; swap\n  · simp [eLpNorm_of_not_aestronglyMeasurable hg, hc, hf0]\n  exact h hc hf hg\n"
+        ],
+        [
+          264,
+          268,
+          "theorem eLpNorm_top_convolution_le_core [μ.IsNegInvariant] {p q : ℝ≥0∞} (hpq : p.HolderConjugate q) {f : G → E} {g : G → E'}\n    (c : ℝ) (hL : ∀ (x y : G), ‖L (f x) (g y)‖ ≤ c * ‖f x‖ * ‖g y‖) :\n"
+        ],
+        [
+          269,
+          272,
+          "  apply eLpNorm_convolution_le_aux hpq.ne_zero hpq.symm.ne_zero c hL\n  intro hc hf hg\n  have hgx (x : G) : AEStronglyMeasurable (g <| x - ·) μ :=\n    hg.comp_quasiMeasurePreserving (quasiMeasurePreserving_sub_left μ x)\n  have hfg : AEStronglyMeasurable (f ⋆[L, μ] g) μ := (L.aestronglyMeasurable_comp₂ hf.comp_snd\n    (hg.comp_quasiMeasurePreserving (quasiMeasurePreserving_sub μ μ))).integral_prod_right'\n  rw [eLpNorm_exponent_top hfg, eLpNormEssSup]\n  refine essSup_le_of_ae_le _ (Filter.Eventually.of_forall fun x ↦ ?_)\n  apply le_trans <| eNorm_integral_le_lintegral_eNorm _\n  calc ∫⁻ y, ‖(L (f y)) (g (x - y))‖ₑ ∂μ\n    _ ≤ ∫⁻ y, ENNReal.ofReal c * ‖f y‖ₑ * ‖g (x - y)‖ₑ ∂μ := by\n      refine lintegral_mono fun y ↦ ?_\n      basify <;> grw [hL y (x - y), ← le_max_left c 0]\n    _ ≤ _ := by\n      simp_rw [mul_assoc, lintegral_const_mul' _ _ ofReal_ne_top]\n      have hg' : eLpNorm (g <| x - ·) q μ = eLpNorm g q μ :=\n        eLpNorm_comp_measurePreserving hg (μ.measurePreserving_sub_left x)\n      simpa [eLpNorm_eNorm _ hf, eLpNorm_eNorm _ (hgx x), hg'] using\n        mul_right_mono (ENNReal.lintegral_mul_le_eLpNorm_mul_eLqNorm hpq hf.eNorm (hgx x).eNorm)\n"
+        ],
+        [
+          273,
+          275,
+          ""
+        ],
+        [
+          276,
+          277,
+          "/-- This inequality is used in the proof of Young's convolution inequality\n`eLpNorm_convolution_le_ofReal`. -/\ntheorem enorm_convolution_le_eLpNorm_mul_eLpNorm_mul_eLpNorm\n"
+        ],
+        [
+          279,
+          280,
+          ""
+        ],
+        [
+          285,
+          301,
+          "  have p0 : 0 < p := one_pos.trans_le hp\n  have q0 : 0 < q := one_pos.trans_le hq\n  have r0 : 0 < r := one_pos.trans_le hr\n"
+        ],
+        [
+          302,
+          306,
+          "  have rq0 : 0 ≤ r - q := r_sub_p_nonneg q0 hp r0 (add_comm p⁻¹ q⁻¹ ▸ hpqr)\n  let F : Fin 3 → G → ℝ≥0∞ := ![fun y ↦ (‖f y‖ₑ ^ p * ‖g (x - y)‖ₑ ^ q) ^ (1 / r),\n    fun y ↦ ‖f y‖ₑ ^ ((r - p) / r), fun y ↦ ‖g (x - y)‖ₑ ^ ((r - q) / r)]\n  let P : Fin 3 → ℝ≥0∞ := ![.ofReal r, (.ofReal (p⁻¹ - r⁻¹))⁻¹, (.ofReal (q⁻¹ - r⁻¹))⁻¹]\n  have hP : ∑ i, (P i)⁻¹ = 1 := by\n    have hq' := inv_le_one_of_one_le₀ hq\n    have hp' := inv_le_one_of_one_le₀ hp\n    simp only [P, Fin.sum_univ_three, Matrix.cons_val, inv_inv]\n    rw [← ofReal_inv_of_pos r0, ← ofReal_add (inv_pos.mpr r0).le (by linarith),\n      ← ofReal_add (by linarith [inv_pos.mpr p0]) (by linarith), ← ofReal_one]\n    congr 1\n    linarith\n  have hgx : eLpNorm (g <| x - ·) (.ofReal q) μ = eLpNorm g (.ofReal q) μ := by\n    have := (measurableEmbedding_subLeft x).eLpNorm_map_measure (g := g) (p := .ofReal q) (μ := μ)\n    rw [(μ.measurePreserving_sub_left x).map_eq] at this\n    exact this.symm\n  calc ‖(f ⋆[L, μ] g) x‖ₑ\n    _ ≤ ∫⁻ y, ‖L (f y) (g (x - y))‖ₑ ∂μ := eNorm_integral_le_lintegral_eNorm _\n"
+        ],
+        [
+          307,
+          363,
+          "      refine lintegral_mono fun y ↦ ?_\n      basify <;> grw [hL y (x - y), ← le_max_left c 0]\n    _ = ∫⁻ y, .ofReal c * ∏ i, F i y ∂μ := by\n      refine lintegral_congr fun y ↦ ?_\n      simp (disch := positivity) only [F, Fin.prod_univ_three, Matrix.cons_val, mul_rpow_of_nonneg,\n        ← rpow_mul, mul_assoc (_ * _), mul_mul_mul_comm, ← rpow_add_of_nonneg]\n      field_simp\n      simp [r0.ne', mul_assoc]\n    _ ≤ .ofReal c * ∏ i, eLpNorm (F i) (P i) μ := by\n      rw [lintegral_const_mul' _ _ ofReal_ne_top]\n      gcongr\n      exact lintegral_prod_norm_pow_le' hP\n    _ ≤ _ := by\n      simp only [F, P, Fin.prod_univ_three, Matrix.cons_val, ← mul_assoc]\n      gcongr\n      · exact eLpNorm_enorm_rpow_le f p0 rp0\n      · rw [← hgx]\n        exact eLpNorm_enorm_rpow_le _ q0 rq0\n"
+        ],
+        [
+          364,
+          371,
+          "theorem eLpNorm_convolution_le_ofReal\n    [μ.IsAddRightInvariant] {p q r : ℝ}\n"
+        ],
+        [
+          372,
+          403,
+          "    {f : G → E} {g : G → E'} (c : ℝ) (hL : ∀ (x y : G), ‖L (f x) (g y)‖ ≤ c * ‖f x‖ * ‖g y‖) :\n"
+        ],
+        [
+          408,
+          409,
+          "  apply eLpNorm_convolution_le_aux (by simpa using p0) (by simpa using q0) c hL\n  intro _ hf hg\n  have hconv : AEStronglyMeasurable (f ⋆[L, μ] g) μ := AEStronglyMeasurable.convolution L hf hg\n  have hgx (x : G) : AEStronglyMeasurable (g <| x - ·) μ :=\n    hg.comp_quasiMeasurePreserving (quasiMeasurePreserving_sub_left μ x)\n  have hF (x : G) : AEStronglyMeasurable (fun y ↦ (‖f y‖ₑ ^ p * ‖g (x - y)‖ₑ ^ q) ^ r⁻¹) μ :=\n    ((hf.eNorm.pow_const p).mul ((hgx x).eNorm.pow_const q)).pow_const _ |>.aestronglyMeasurable\n  have hg' : AEMeasurable (fun (x : G × G) ↦ ‖(g ∘ fun p ↦ p.1 - p.2) x‖ₑ ^ q) (μ.prod μ) :=\n    hg.comp_quasiMeasurePreserving (quasiMeasurePreserving_sub μ μ) |>.eNorm.pow_const q\n  have hf' := hf.eNorm.pow_const p\n"
+        ],
+        [
+          414,
+          415,
+          "    _ = ∫⁻ (x : G), ‖(f ⋆[L, μ] g) x‖ₑ ^ r ∂μ := by\n      simp [eLpNorm, eLpNorm', hconv, r0, r0.le, r0.ne.symm]\n"
+        ],
+        [
+          417,
+          418,
+          "        enorm_convolution_le_eLpNorm_mul_eLpNorm_mul_eLpNorm hp hq hr hpqr c hL x\n"
+        ],
+        [
+          426,
+          427,
+          "        simpa [eLpNorm, eLpNorm', hF, r0.not_ge, r0.ne.symm, r0.le] using hfg.lintegral_prod_right'\n"
+        ],
+        [
+          439,
+          440,
+          "          simp [eLpNorm, eLpNorm', hF, r0.not_ge, ENNReal.toReal_ofReal r0.le]\n"
+        ],
+        [
+          445,
+          446,
+          "          have {y : G} : ‖f y‖ₑ ^ p ≠ ∞ := ENNReal.rpow_ne_top_of_nonneg p0.le eNorm_ne_top\n"
+        ],
+        [
+          449,
+          506,
+          "          simp [eLpNorm, eLpNorm', hf, hg, ← ENNReal.rpow_mul, p0.not_ge, q0.not_ge, p0.le, q0.le,\n            p0.ne.symm, q0.ne.symm]\n"
+        ],
+        [
+          513,
+          515,
+          "theorem eLpNorm_convolution_le_of_norm_le_mul\n"
+        ],
+        [
+          517,
+          519,
+          "    {f : G → E} {g : G → E'} (c : ℝ) (hL : ∀ (x y : G), ‖L (f x) (g y)‖ ≤ c * ‖f x‖ * ‖g y‖) :\n"
+        ],
+        [
+          520,
+          539,
+          "  -- First use `eLpNorm_top_convolution_le_core` to handle the cases where any exponent is `∞`\n  by_cases r_top : r = ∞\n  · rw [r_top, ENNReal.inv_top, zero_add] at hpqr\n    have hpq : p.HolderConjugate q := holderConjugate_iff.mpr hpqr\n    rw [r_top]\n    refine eLpNorm_top_convolution_le_core hpq c hL\n  have hpq : 1 < p⁻¹ + q⁻¹ := by\n    rw [hpqr]\n    nth_rewrite 1 [← zero_add 1]\n    apply ENNReal.add_lt_add_right ENNReal.one_ne_top\n    exact zero_le.lt_or_eq.resolve_right (ENNReal.inv_ne_zero.mpr r_top).symm\n  have p_ne_top : p ≠ ∞ := by contrapose! hq; simpa [hq] using hpq\n  have q_ne_top : q ≠ ∞ := by contrapose! hp; simpa [hp] using hpq\n  -- When all exponents are finite, apply `eLpNorm_convolution_le_ofReal`\n  rw [← ENNReal.ofReal_toReal_eq_iff.mpr p_ne_top, ← ENNReal.ofReal_toReal_eq_iff.mpr q_ne_top,\n    ← ENNReal.ofReal_toReal_eq_iff.mpr r_top]\n  refine eLpNorm_convolution_le_ofReal ?_ ?_ ?_ ?_ c hL; rotate_right\n  · simp_rw [← ENNReal.toReal_one, ← ENNReal.toReal_inv]\n    rw [← ENNReal.toReal_add _ ENNReal.one_ne_top, ← ENNReal.toReal_add, hpqr]\n    all_goals exact ENNReal.inv_ne_top.mpr (fun h ↦ (h ▸ one_pos).not_ge (by assumption))\n  all_goals rwa [← ENNReal.toReal_one, ENNReal.toReal_le_toReal ENNReal.one_ne_top (by assumption)]\n"
+        ],
+        [
+          543,
+          543,
+          "theorem eLpNorm_convolution_le_enorm_mul_core [μ.IsAddRightInvariant] {p q r : ℝ≥0∞}\n    (hp : 1 ≤ p) (hq : 1 ≤ q) (hr : 1 ≤ r) (hpqr : p⁻¹ + q⁻¹ = r⁻¹ + 1)\n    {f : G → E} {g : G → E'} :\n    eLpNorm (f ⋆[L, μ] g) r μ ≤ ‖L‖ₑ * eLpNorm f p μ * eLpNorm g q μ := by\n  rw [← eNorm_norm, Real.eNorm_of_nonneg (norm_nonneg L)]\n  exact eLpNorm_convolution_le_of_norm_le_mul L hp hq hr hpqr ‖L‖ <| fun x y ↦\n    ((L (f x)).le_opNorm (g y)).trans <| mul_le_mul_of_nonneg_right (L.le_opNorm _) (norm_nonneg _)\n\n\nvariable {L} in\ntheorem eLpNorm_top_convolution_le [MeasurableSpace E] [OpensMeasurableSpace E]\n    [MeasurableSpace E'] [OpensMeasurableSpace E'] [μ.IsNegInvariant] {p q : ℝ≥0∞}\n    (hpq : p.HolderConjugate q) {f : G → E} {g : G → E'} (_hf : AEMeasurable f μ)\n    (_hg : AEMeasurable g μ) (c : ℝ) (hL : ∀ (x y : G), ‖L (f x) (g y)‖ ≤ c * ‖f x‖ * ‖g y‖) :\n    eLpNorm (f ⋆[L, μ] g) ∞ μ ≤ ENNReal.ofReal c * eLpNorm f p μ * eLpNorm g q μ :=\n  eLpNorm_top_convolution_le_core hpq c hL\n\n"
+        ],
+        [
+          547,
+          548,
+          "    {f : G → E} {g : G → E'} (_hf : AEMeasurable f μ) (_hg : AEMeasurable g μ) :\n"
+        ],
+        [
+          549,
+          552,
+          "  exact eLpNorm_convolution_le_enorm_mul_core L hp hq hr hpqr\n"
+        ],
+        [
+          553,
+          556,
+          ""
+        ],
+        [
+          558,
+          559,
+          "    {f : G → E} {g : G → E'} (_hf : AEStronglyMeasurable f μ) (_hg : AEStronglyMeasurable g μ) :\n"
+        ],
+        [
+          560,
+          563,
+          "  exact eLpNorm_convolution_le_enorm_mul_core L hp hq hr hpqr\n"
+        ],
+        [
+          565,
+          565,
+          "end Convolution\n"
+        ],
+        [
+          566,
+          567,
+          "namespace ENNReal\nvariable {𝕜 G E E' F : Type*}\n\nvariable [NormedAddCommGroup E] [NormedAddCommGroup E'] [NormedAddCommGroup F]\n  {f : G → E} {g : G → E'}\n\nvariable [NontriviallyNormedField 𝕜]\n\nvariable [NormedSpace 𝕜 E] [NormedSpace 𝕜 E'] [NormedSpace 𝕜 F]\nvariable {L : E →L[𝕜] E' →L[𝕜] F}\n\nvariable [MeasurableSpace G]\n\ntheorem ConvolutionExists.of_memLp_memLp [AddGroup G] [MeasurableAdd₂ G]\n    [MeasurableNeg G] (μ : Measure G) [SFinite μ] [μ.IsNegInvariant] [μ.IsAddLeftInvariant]\n    [μ.IsAddRightInvariant] {p q : ENNReal} (hpq : p.HolderConjugate q)\n    (_hL : ∀ (x y : G), ‖L (f x) (g y)‖ ≤ ‖f x‖ * ‖g y‖) (_hf : AEStronglyMeasurable f μ)\n    (_hg : AEStronglyMeasurable g μ) (hfp : MemLp f p μ) (hgq : MemLp g q μ) :\n    ConvolutionExists f g L μ := by\n  exact MeasureTheory.ConvolutionExists.of_memLp_memLp L hfp hgq\nend ENNReal\n"
+        ]
+      ]
+    },
+    "Gromov/Vendor/Carleson/ToMathlib/MeasureTheory/Measure/Haar/Unique.lean": {
+      "original": "55e350960cb1cc9fa55e18413a5ca768f1a8e8b09735392a48bdbc21fdacedf7",
+      "result": "9b52a4e610711b8df22e867caea1fed753ae5a9cb7244f4af45ab661af9a00e7",
+      "edits": [
+        [
+          43,
+          43,
+          "    exact continuous_inv.measurable.aemeasurable\n"
+        ]
+      ]
+    },
+    "Gromov/Vendor/Carleson/ToMathlib/MeasureTheory/Measure/Prod.lean": {
+      "original": "f0598841c2b082689c3dcc7f35193157430d8e8609a7b54d033a36b7f88b9366",
+      "result": "f0598841c2b082689c3dcc7f35193157430d8e8609a7b54d033a36b7f88b9366",
+      "edits": []
+    },
+    "lakefile.toml": {
+      "original": "c06af2fe879d8ea3d74af26d2d472e5454ab934c4a06b1e4b874574f7592884e",
+      "result": "c06af2fe879d8ea3d74af26d2d472e5454ab934c4a06b1e4b874574f7592884e",
+      "edits": []
+    }
+  }
+}

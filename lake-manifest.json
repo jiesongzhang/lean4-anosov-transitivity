@@ -27,6 +27,18 @@
       "configFile": "lakefile.lean"
     },
     {
+      "url": "https://github.com/Aaron1011/gromov.git",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "8db79f13cf211b570e3116301d91379fbc01cf3e",
+      "name": "gromov",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "8db79f13cf211b570e3116301d91379fbc01cf3e",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
       "url": "https://github.com/leanprover-community/plausible",
       "type": "git",
       "subDir": null,

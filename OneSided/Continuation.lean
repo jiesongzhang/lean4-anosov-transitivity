@@ -63,9 +63,10 @@ structure Transport (P : Repeller g) (W : Plaques g) (G : Charts d D) (y p : M) 
   center : ∀ r T h, valid r T h → ∀ t ∈ Icc 0 T, h t (W.o y) = W.o (β t)
   continuous : ∀ r T h, valid r T h → ∀ z ∈ closedBall (W.o y) r,
     ContinuousOn (fun t => W.incl (β t) (h t z)) (Icc 0 T)
-  displacement : ∀ r T h, valid r T h →
-    ContinuousOn (fun q : ℝ × W.S y => dist (h q.1 q.2) (W.o (β q.1)))
-      (Icc 0 T ×ˢ closedBall (W.o y) r)
+  /-- Only a separate bound for each already constructed prefix is required.
+  The uniform estimate independent of the prefix is proved below. -/
+  bounded : ∀ r T h, valid r T h → ∃ L : ℝ, ∀ t ∈ Icc 0 T, ∀ z ∈ closedBall (W.o y) r,
+    dist (h t z) (W.o (β t)) ≤ L
   /-- One-box existence. No assertion is made for a full path of arbitrary length. -/
   extend : ∀ r ∈ Ioo 0 R, ∀ T ∈ Icc 0 L, ∀ h, valid r T h → ∀ m : ℕ,
     (∀ z ∈ closedBall (W.o y) r, θ ^ m * dist (h T z) (W.o (β T)) ≤ ξ) →
@@ -107,11 +108,21 @@ theorem dist_nonempty (hr : r ∈ Ioo 0 R) (hT : T ∈ Icc 0 F.L) (hh : F.valid 
   have h0 : (0 : ℝ) ∈ Icc 0 T := ⟨le_rfl, hT.1⟩
   exact ⟨0, h0, W.o y, mem_closedBall_self hr.1.le, by rw [F.center r T h hh 0 h0, dist_self]⟩
 
+/-- The previous joint continuity hypothesis suffices for the weaker
+single-prefix bound. It remains useful for other slide constructions. -/
+theorem bounded_of_continuous {β : ℝ → M} {k : ∀ t : ℝ, W.S y → W.S (β t)}
+    (hc : ContinuousOn (fun q : ℝ × W.S y => dist (k q.1 q.2) (W.o (β q.1)))
+      (Icc 0 T ×ˢ closedBall (W.o y) r)) :
+    ∃ L : ℝ, ∀ t ∈ Icc 0 T, ∀ z ∈ closedBall (W.o y) r,
+      dist (k t z) (W.o (β t)) ≤ L := by
+  obtain ⟨L,hL⟩ := (isCompact_Icc.prod (isCompact_closedBall _ _)).bddAbove_image hc
+  exact ⟨L, fun t ht z hz => hL ⟨(t,z), ⟨ht,hz⟩, rfl⟩⟩
+
 theorem dist_bound (hh : F.valid r T h) : BddAbove (F.distances r T h) := by
-  apply ((isCompact_Icc.prod (isCompact_closedBall _ _)).bddAbove_image
-    (F.displacement r T h hh)).mono
+  obtain ⟨L,hL⟩ := F.bounded r T h hh
+  refine ⟨L,?_⟩
   rintro x ⟨t, ht, z, hz, rfl⟩
-  exact ⟨(t,z), ⟨ht,hz⟩, rfl⟩
+  exact hL t ht z hz
 
 theorem size_ge (hr : r ∈ Ioo 0 R) (hT : T ∈ Icc 0 F.L) (hh : F.valid r T h) :
     1 ≤ F.size r T h :=

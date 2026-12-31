@@ -1,0 +1,32 @@
+Duplicate OneSided.Asymptotic.eq_1 in OneSided.Canonical and OneSided.OrbitDistance. Same proof: true
+Duplicate OneSided.Asymptotic.eq_1 in OneSided.OrbitDistance and OneSided.Volume. Same proof: true
+Duplicate OneSided.Cocycle.block.eq_1 in OneSided.LeafDifferential and OneSided.JacobianFrames. Same proof: true
+Duplicate OneSided.Cocycle.Equation11.eq_1 in OneSided.FiberProducts and OneSided.MetricChange. Same proof: true
+Duplicate OneSided.Cocycle.Ks.eq_1 in OneSided.FiberProducts and OneSided.MetricChange. Same proof: true
+Duplicate OneSided.Cocycle.envelope.eq_1 in OneSided.FiberProducts and OneSided.MetricChange. Same proof: true
+Duplicate OneSided.Cocycle.values.eq_1 in OneSided.FiberProducts and OneSided.MetricChange. Same proof: true
+Duplicate OneSided.stableSpace.Ks.congr_simp in OneSided.StableCoordinates and OneSided.StablePowers. Same proof: true
+Duplicate OneSided.stableSpace.restriction.congr_simp in OneSided.RiemannianRate and OneSided.StableLimit. Same proof: true
+Duplicate OneSided.stableSpace.Ks.eq_1 in OneSided.RiemannianRate and OneSided.StableLimit. Same proof: true
+Duplicate OneSided.stableSpace.Equation11.eq_1 in OneSided.StableCoordinates and OneSided.StableStretch. Same proof: true
+Duplicate OneSided.Cocycle.logDist.eq_1 in OneSided.Gelfand and OneSided.PointwiseTangent. Same proof: true
+Duplicate OneSided.distortion.eq_1 in OneSided.GlobalHolder and OneSided.PointwiseTangent. Same proof: true
+Duplicate OneSided.rotatePair.eq_1 in OneSided.SpectrumExhaustion and OneSided.SpectrumBridgeAutomatic. Same proof: true
+Kernel checked the base overlap MulAut.conjNormal.congr_simp from OneSided.VectorModelCocycle as BoundaryAudit.recheck.0.
+Duplicate OneSided.BundleHolder.proj.congr_simp in OneSided.BundleHolderExtend and OneSided.BundleHolderCompare. Same proof: true
+Kernel checked the base overlap tangentCoordChange.congr_simp from OneSided.LocalAdditionLog as BoundaryAudit.recheck.1.
+Duplicate OneSided.BundleHolder.read.congr_simp in OneSided.BundleHolderBounds and OneSided.BundleMetricLocal. Same proof: true
+Duplicate OneSided.BundleHolder.write.congr_simp in OneSided.BundleHolderBounds and OneSided.BundleMetricLocal. Same proof: true
+Duplicate HasPolynomialGrowthD.congr_simp in Gromov.GrowthZero and Gromov.Theorem323. Same proof: true
+Duplicate OneSided.BundleHolder.write.eq_1 in OneSided.BundleHolderMetric and OneSided.BundleHolderAlphaDerivative. Same proof: true
+Duplicate OneSided.BundleHolder.read.congr_simp in OneSided.BundleMetricLocal and OneSided.BundleHolderAlphaComparison. Same proof: true
+Duplicate OneSided.BundleHolder.write.congr_simp in OneSided.BundleMetricLocal and OneSided.BundleHolderAlphaComparison. Same proof: true
+Duplicate OneSided.distortion.eq_1 in OneSided.PointwiseTangent and OneSided.JordanPlane. Same proof: true
+Duplicate OneSided.Cocycle.mk.congr_simp in OneSided.BlockDerivative and OneSided.JordanBlocks. Same proof: true
+Duplicate OneSided.stableSpace.restriction.congr_simp in OneSided.StableLimit and OneSided.BundleMetricJordanRestriction. Same proof: true
+Duplicate OneSided.stableSpace.Ks.eq_1 in OneSided.StableLimit and OneSided.BundleMetricJordanRestriction. Same proof: true
+Duplicate OneSided.stableSpace.Equation11.eq_1 in OneSided.StableStretch and OneSided.JordanDerivative. Same proof: true
+Repeated names inside the graph: 26. Base overlaps checked under fresh names: 2.
+Checked 12827 safe declarations including private helpers, 9284 theorem entries (2092 from Gromov).
+Skipped 12 recursion implementations. No safe declaration references them.
+Collected axioms of 11115 distinct base dependencies. All axioms: [Quot.sound, Classical.choice, propext]

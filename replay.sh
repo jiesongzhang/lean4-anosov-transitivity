@@ -1,24 +1,32 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-export LEAN_NUM_THREADS=1
-lean -DwarningAsError=true CheckTransitivity.lean
-lean -DwarningAsError=true CheckDirectMixing.lean
-lean -DwarningAsError=true CheckAtlas.lean
-lean -DwarningAsError=true CheckBlockCharts.lean
-lean -DwarningAsError=true CheckEq11.lean
-lean -DwarningAsError=true Shear.lean
-modules=()
-for file in OneSided/*.lean; do
-  mod=${file%.lean}
-  modules+=("${mod//\//.}")
-done
-modules+=(SmoothDynamics.JacobianDistortion SmoothDynamics.StableGraph SmoothDynamics.BallVolume)
-if [[ ${1:-} == --vendor ]]; then
-  while read -r _ file; do
-    [[ $file == *.lean ]] || continue
-    mod=${file%.lean}
-    modules+=("${mod//\//.}")
-  done < Vendor/SHA256SUMS
+export LEAN_NUM_THREADS="${REPLAY_THREADS:-1}"
+case "${1:-}" in
+  ""|--vendor) mode=all ;;
+  --main) mode=main ;;
+  --tests) mode=tests ;;
+  --kernel) mode=kernel ;;
+  *) echo 'Usage: lake env bash replay.sh [--main|--tests|--kernel|--vendor]' >&2; exit 2 ;;
+esac
+(cd Vendor && sha256sum -c SHA256SUMS)
+python3 compat/prepare_gromov.py --check
+if [[ "$mode" == main ]]; then
+  for file in CheckManifold.lean CheckClassical.lean CheckTheoremA.lean CheckGromov.lean CheckJordanIntegration.lean BoundaryAudit.lean; do
+    printf '\nChecking %s\n' "$file"
+    lean -DwarningAsError=true "$file"
+  done
+  lean -DwarningAsError=true --run ProofFootprint.lean
+  exit 0
 fi
-printf '%s\n' "${modules[@]}" | xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+if [[ "$mode" != kernel ]]; then
+  lean -DwarningAsError=true --run RawAudit.lean
+  for file in Check*.lean Shear.lean Audit.lean BoundaryAudit.lean; do
+    printf '\nChecking %s\n' "$file"
+    lean -DwarningAsError=true "$file"
+  done
+fi
+if [[ "$mode" != tests ]]; then
+  lean -DwarningAsError=true --run ProofFootprint.lean
+  lean -DwarningAsError=true --run ReplayClosure.lean OneSided
+fi

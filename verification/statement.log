@@ -1,0 +1,162 @@
+OneSided.AnosovSplitting.theoremA {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : ContMDiff I I 2 ⇑f)
+  (hi : ContMDiff I I 2 ⇑f.symm) (dimS : ∀ (x : M), 2 ≤ Module.finrank ℝ ↥(S x)) (rate : stableSpace.Equation11 ⋯ ⋯) :
+  Mixing ⇑f ∧ ∃ Δ x r, 0 < r ∧ r < 1 ∧ Nonempty (TorusClassification (⇑f) (Module.finrank ℝ W) Δ r)
+OneSided.AnosovSplitting.theoremA_explicit {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [FiniteDimensional ℝ W] [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M]
+  [ChartedSpace H M] [IsManifold I ∞ M] [RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : ContMDiff I I 2 ⇑f)
+  (hi : ContMDiff I I 2 ⇑f.symm) (dimS : ∀ (x : M), 2 ≤ Module.finrank ℝ ↥(S x))
+  (rate :
+    Tendsto
+      (fun n =>
+        Real.log
+            (⨆ x,
+              have L := A.stableRestriction ⋯ ⋯ n x;
+              ‖↑L‖ * ‖↑L.symm‖) /
+          ↑n)
+      atTop (𝓝 0)) :
+  (∀ (O P : Set M), IsOpen O → O.Nonempty → IsOpen P → P.Nonempty → ∀ᶠ (n : ℕ) in atTop, ∃ x ∈ O, (⇑f)^[n] x ∈ P) ∧
+    have n := Module.finrank ℝ W;
+    ∃ Δ x ρ B r T g h q,
+      Finite Δ ∧
+        (∀ (a : Δ) (t : StandardTorus n), (ρ a) t = t → a = 1) ∧
+          (∀ (a : Δ), ∃ L, ∀ (v : RealCoords n), (ρ a) (modOne v) = modOne (L v)) ∧
+            0 < r ∧
+              r < 1 ∧
+                (∀ (z : ℂ), (Polynomial.map (Int.castRingHom ℂ) (↑B).charpoly).IsRoot z → ‖z‖ = r ∨ 1 < ‖z‖) ∧
+                  (∀ (v : RealCoords n), T (modOne v) = modOne ((↑B).map ⇑(Int.castRingHom ℝ) *ᵥ v)) ∧
+                    (∀ (t : StandardTorus n), g (Orbit.mk ρ t) = Orbit.mk ρ (T t)) ∧
+                      (∀ (x_1 : M), h (f x_1) = g (h x_1)) ∧
+                        IsCoveringMap q ∧
+                          Surjective q ∧
+                            (∀ (x : M), Nat.card { t // q t = x } = Nat.card Δ) ∧
+                              (∀ (t : StandardTorus n), h (q t) = Orbit.mk ρ t) ∧
+                                ∀ (t : StandardTorus n), q (T t) = f (q t)
+OneSided.AnosovSplitting.theoremA_unstable {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [FiniteDimensional ℝ W] [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M]
+  [ChartedSpace H M] [IsManifold I ∞ M] [RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : ContMDiff I I 2 ⇑f)
+  (hi : ContMDiff I I 2 ⇑f.symm) (dimU : ∀ (x : M), 2 ≤ Module.finrank ℝ ↥(U x)) (hu : A.unstableEquation11 ⋯ ⋯) :
+  Mixing ⇑f ∧
+    ∃ Δ x r C,
+      0 < r ∧
+        r < 1 ∧
+          1 < r⁻¹ ∧
+            (∀ (v : RealCoords (Module.finrank ℝ W)), IntegerPoint (C.lift.symm v) ↔ IntegerPoint v) ∧
+              LiftHyperbolic ↑↑C.lift.symm ∧
+                (∀ (z : ℂ), RealEigenvalue (↑↑C.lift.symm) z → 1 < ‖z‖ → ‖z‖ = r⁻¹) ∧
+                  (∀ (v : RealCoords (Module.finrank ℝ W)), C.toral.symm (modOne v) = modOne (C.lift.symm v)) ∧
+                    (∀ (t : StandardTorus (Module.finrank ℝ W)),
+                        C.model.symm (Orbit.mk C.action t) = Orbit.mk C.action (C.toral.symm t)) ∧
+                      ∀ (x_1 : M), C.conj (f x_1) = C.model.symm (C.conj x_1)
+OneSided.AnosovSplitting.theoremA_of_liminf {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [FiniteDimensional ℝ W] [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M]
+  [ChartedSpace H M] [IsManifold I ∞ M] [RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : ContMDiff I I 2 ⇑f)
+  (hi : ContMDiff I I 2 ⇑f.symm) (dimS : ∀ (x : M), 2 ≤ Module.finrank ℝ ↥(S x))
+  (hl : ∀ (x : M), liminf (fun n => Real.log (FiberCocycle.condition (A.stableRestriction ⋯ ⋯ n x)) / ↑n) atTop = 0) :
+  Mixing ⇑f ∧ ∃ Δ x r, 0 < r ∧ r < 1 ∧ Nonempty (TorusClassification (⇑f) (Module.finrank ℝ W) Δ r)
+OneSided.AnosovSplitting.fundamental_lattice {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [FiniteDimensional ℝ W] [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M]
+  [ChartedSpace H M] [IsManifold I ∞ M] [RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : ContMDiff I I 2 ⇑f)
+  (hi : ContMDiff I I 2 ⇑f.symm) (dimS : ∀ (x : M), 2 ≤ Module.finrank ℝ ↥(S x)) (rate : stableSpace.Equation11 ⋯ ⋯)
+  (x : M) :
+  ∃ B, B.Normal ∧ B.FiniteIndex ∧ IsMulCommutative ↥B ∧ Nonempty (↥B ≃* Multiplicative (Fin (Module.finrank ℝ W) → ℤ))
+structure OneSided.AnosovSplitting {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [TopologicalSpace H]
+  [MetricSpace M] [ChartedSpace H M] (I : ModelWithCorners ℝ W H) [RiemannianBundle fun x => TangentSpace I x]
+  (f : M ≃ₜ M) (S U : (x : M) → Submodule ℝ (TangentSpace I x)) : Prop
+number of parameters: 13
+fields:
+  OneSided.AnosovSplitting.split : ∀ (x : M), IsCompl (S x) (U x)
+  OneSided.AnosovSplitting.stable : ∀ (x : M), ∀ v ∈ S x, (mfderiv% ⇑f x) v ∈ S (f x)
+  OneSided.AnosovSplitting.unstable : ∀ (x : M), ∀ v ∈ U x, (mfderiv% ⇑f x) v ∈ U (f x)
+  OneSided.AnosovSplitting.bounds : ∃ C q,
+      0 < C ∧
+        0 < q ∧
+          q < 1 ∧
+            ∀ (n : ℕ) (x : M),
+              (∀ v ∈ S x, ‖(mfderiv% (⇑f)^[n] x) v‖ ≤ C * q ^ n * ‖v‖) ∧
+                ∀ v ∈ U x, ‖v‖ ≤ C * q ^ n * ‖(mfderiv% (⇑f)^[n] x) v‖
+constructor:
+  OneSided.AnosovSplitting.mk {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [TopologicalSpace H]
+    [MetricSpace M] [ChartedSpace H M] {I : ModelWithCorners ℝ W H} [RiemannianBundle fun x => TangentSpace I x]
+    {f : M ≃ₜ M} {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (split : ∀ (x : M), IsCompl (S x) (U x))
+    (stable : ∀ (x : M), ∀ v ∈ S x, (mfderiv% ⇑f x) v ∈ S (f x))
+    (unstable : ∀ (x : M), ∀ v ∈ U x, (mfderiv% ⇑f x) v ∈ U (f x))
+    (bounds :
+      ∃ C q,
+        0 < C ∧
+          0 < q ∧
+            q < 1 ∧
+              ∀ (n : ℕ) (x : M),
+                (∀ v ∈ S x, ‖(mfderiv% (⇑f)^[n] x) v‖ ≤ C * q ^ n * ‖v‖) ∧
+                  ∀ v ∈ U x, ‖v‖ ≤ C * q ^ n * ‖(mfderiv% (⇑f)^[n] x) v‖) :
+    AnosovSplitting I f S U
+def OneSided.stableSpace.Equation11 : {W H M : Type} →
+  [inst : NormedAddCommGroup W] →
+    [inst_1 : NormedSpace ℝ W] →
+      [inst_2 : TopologicalSpace H] →
+        {I : ModelWithCorners ℝ W H} →
+          [inst_3 : MetricSpace M] →
+            [inst_4 : ChartedSpace H M] →
+              [RiemannianBundle fun x => TangentSpace I x] → {f : M ≃ₜ M} → MDiff ⇑f → MDiff ⇑f.symm → Prop :=
+fun {W H M} [NormedAddCommGroup W] [NormedSpace ℝ W] [TopologicalSpace H] {I} [MetricSpace M] [ChartedSpace H M]
+    [RiemannianBundle fun x => TangentSpace I x] {f} hf hi =>
+  Tendsto (fun n => Real.log (stableSpace.Ks hf hi n) / ↑n) atTop (𝓝 0)
+structure OneSided.TorusClassification.{u_1, u_3} {X : Type u_1} [TopologicalSpace X] (f : X → X) (n : ℕ) (H : Type u_3)
+  [Group H] (r : ℝ) : Type (max u_1 u_3)
+number of parameters: 7
+fields:
+  OneSided.TorusClassification.finite : Finite H
+  OneSided.TorusClassification.action : H →* StandardTorus n ≃ₜ StandardTorus n
+  OneSided.TorusClassification.free : ∀ (g : H) (t : StandardTorus n), (self.action g) t = t → g = 1
+  OneSided.TorusClassification.affine : ∀ (g : H), ∃ a, ∀ (x : RealCoords n), (self.action g) (modOne x) = modOne (a x)
+  OneSided.TorusClassification.covering : IsCoveringMap (Orbit.mk self.action)
+  OneSided.TorusClassification.lift : RealCoords n ≃L[ℝ] RealCoords n
+  OneSided.TorusClassification.integral : ∀ (x : RealCoords n), IntegerPoint (self.lift x) ↔ IntegerPoint x
+  OneSided.TorusClassification.hyperbolic : LiftHyperbolic ↑↑self.lift
+  OneSided.TorusClassification.stable : ∀ (z : ℂ), RealEigenvalue (↑↑self.lift) z → ‖z‖ < 1 → ‖z‖ = r
+  OneSided.TorusClassification.toral : StandardTorus n ≃ₜ StandardTorus n
+  OneSided.TorusClassification.linear_lift : ∀ (x : RealCoords n), self.toral (modOne x) = modOne (self.lift x)
+  OneSided.TorusClassification.model : Orbit.Space self.action ≃ₜ Orbit.Space self.action
+  OneSided.TorusClassification.descends : ∀ (t : StandardTorus n),
+      self.model (Orbit.mk self.action t) = Orbit.mk self.action (self.toral t)
+  OneSided.TorusClassification.conj : X ≃ₜ Orbit.Space self.action
+  OneSided.TorusClassification.conjugacy : ∀ (x : X), self.conj (f x) = self.model (self.conj x)
+constructor:
+  OneSided.TorusClassification.mk.{u_1, u_3} {X : Type u_1} [TopologicalSpace X] {f : X → X} {n : ℕ} {H : Type u_3}
+    [Group H] {r : ℝ} (finite : Finite H) (action : H →* StandardTorus n ≃ₜ StandardTorus n)
+    (free : ∀ (g : H) (t : StandardTorus n), (action g) t = t → g = 1)
+    (affine : ∀ (g : H), ∃ a, ∀ (x : RealCoords n), (action g) (modOne x) = modOne (a x))
+    (covering : IsCoveringMap (Orbit.mk action)) (lift : RealCoords n ≃L[ℝ] RealCoords n)
+    (integral : ∀ (x : RealCoords n), IntegerPoint (lift x) ↔ IntegerPoint x) (hyperbolic : LiftHyperbolic ↑↑lift)
+    (stable : ∀ (z : ℂ), RealEigenvalue (↑↑lift) z → ‖z‖ < 1 → ‖z‖ = r) (toral : StandardTorus n ≃ₜ StandardTorus n)
+    (linear_lift : ∀ (x : RealCoords n), toral (modOne x) = modOne (lift x))
+    (model : Orbit.Space action ≃ₜ Orbit.Space action)
+    (descends : ∀ (t : StandardTorus n), model (Orbit.mk action t) = Orbit.mk action (toral t))
+    (conj : X ≃ₜ Orbit.Space action) (conjugacy : ∀ (x : X), conj (f x) = model (conj x)) : TorusClassification f n H r
+'_private.CheckTheoremA.0.manuscriptStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.theoremA_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.theoremA_unstable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.theoremA_of_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.fundamental_virtually_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.fundamental_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.classification_stable_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.equation11_iff_pointwise_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.equation11_iff_local_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.stable_dynamics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusClassification.integer_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BundleMetric.equation11_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.growthTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.discreteRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.malcevCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]

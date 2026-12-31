@@ -1,0 +1,880 @@
+OneSided.mixing_of_zero_rate {M : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M} {N : ℕ}
+  {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (C : Cocycle (⇑f) E) (hN : 0 < N)
+  (leaves : LeafGeometry (power f N) (Module.finrank ℝ E) fun j => C.envelope (N * j)) (h : C.Equation11) : Mixing ⇑f
+OneSided.mixing_of_measured_graphs {M E : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M] [Nontrivial M]
+  [MeasurableSpace M] [BorelSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E] [FiniteDimensional ℝ E]
+  {f : M ≃ₜ M} {N : ℕ} (C : Cocycle (⇑f) E) (hN : 0 < N) (R : OrbitRates (power f N)) (V : OrbitRates (power f N).symm)
+  (S : LocalGraphBoxes (power f N) R.γ) (T : LocalGraphBoxes (power f N).symm V.γ) (hB : FixedScale R V)
+  (I : MeasuredSlides C (R.ofGraphs S) (V.ofGraphs T) hB) (h : C.Equation11) : Mixing ⇑f
+OneSided.LiftedProduct.polynomial_of_eq11.{u_1} {X : Type u_1} [MetricSpace X] (P : LiftedProduct X) {M E : Type}
+  [MetricSpace M] [CompactSpace M] [Nonempty M] [NormedAddCommGroup E] [NormedSpace ℝ E] {g : M → M} (C : Cocycle g E)
+  {N d : ℕ} {G : LiftedProduct.CoverCharts d fun j => C.envelope (N * j)} (h : P.SlideProfiles G) (hD : C.Equation11) :
+  ∃ K q, 0 < K ∧ 0 < q ∧ ∀ (x y : X), P.du x (P.b x y) + P.ds y (P.b x y) ≤ K * (1 + dist x y) ^ q
+OneSided.abelian_model_of_eq11.{u_1, u_2, u_3, u_4, u_5} {X E : Type} [MetricSpace X] [CompactSpace X] [Nonempty X]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E] {f : X → X} {S : Type u_1} [Group S] [MetricSpace S]
+  [IsIsometricSMul S S] [MeasurableSpace S] [OpensMeasurableSpace S] {𝕜 : Type u_2} {M : Type u_3} [NormedField 𝕜]
+  [IsAlgClosed 𝕜] [LieRing M] [LieAlgebra ℝ M] [LieAlgebra 𝕜 M] [FiniteDimensional 𝕜 M] {L : Type u_4} {G : Type u_5}
+  [LieRing L] [LieAlgebra ℝ L] [Group G] [TopologicalSpace G] [LieModule.IsNilpotent L L] [TopologicalSpace L]
+  [IsTopologicalAddGroup L] [ContinuousSMul ℝ L] [T2Space L] [FiniteDimensional ℝ L] (C : Cocycle f E)
+  (h : C.Equation11) (ι : L →ₗ⁅ℝ⁆ M) (A : Module.End 𝕜 M) (hA : ∀ (x y : M), A ⁅x, y⁆ = ⁅A x, A y⁆) {d : ℕ}
+  (σ : Fin d → 𝕜) (hσ : ∀ (i : Fin d), 0 < ‖σ i‖) (hspec : ∀ (α : 𝕜), A.HasEigenvalue α → (∃ i, σ i = α) ∨ 1 < ‖α‖)
+  {a : ℝ} (cmp : ModelComparison S C.Ks (fun i => Real.log ‖σ i‖⁻¹) a) (Λ : Subgroup G) (hd : IsDiscrete ↑Λ)
+  (T : G ≃* G) (hT : ∀ x ∈ Λ, T x ∈ Λ) (logG : G → L) (hsurj : Function.Surjective logG) (hcont : Continuous logG)
+  (hmul : ∀ (x y : G), logG (x * y) - logG x - logG y ∈ LieModule.lowerCentralSeries ℝ L L 1)
+  (hcomm : ∀ (x y : G), Commute x y → ⁅logG x, logG y⁆ = 0)
+  (hcompact : ∃ K, IsCompact K ∧ ∀ (x : G), ∃ u ∈ K, ∃ b ∈ Λ, u * b = x)
+  (hunstable :
+    ∀ (g : G),
+      ι (logG g) ∈ ⨆ α, ⨆ (_ : 1 < ‖α‖), A.maxGenEigenspace α →
+        Filter.Tendsto (fun n => (⇑T)^[n] g) Filter.atTop (nhds 1)) :
+  (∀ (i : Fin d), ‖σ i‖ = Real.exp (-a)) ∧ IsLieAbelian L
+'OneSided.mixing_of_zero_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.mixing_of_intrinsic_zero_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.mixing_of_measured_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transport_eq_of_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LiftedProduct.polynomial_of_eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.model_average_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.translation_bound_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.model_modulus_of_eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.abelian_model_of_eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.transitive_of_measured_graphs {M E : Type} [MetricSpace M] [CompactSpace M] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [Nontrivial E] {f : M ≃ₜ M} {N : ℕ} [MeasurableSpace M] [BorelSpace M] [FiniteDimensional ℝ E]
+  [ConnectedSpace M] [Nontrivial M] (C : Cocycle (⇑f) E) (R : OrbitRates (power f N)) (V : OrbitRates (power f N).symm)
+  (S : LocalGraphBoxes (power f N) R.γ) (T : LocalGraphBoxes (power f N).symm V.γ) (hB : FixedScale R V)
+  (I : MeasuredSlides C (R.ofGraphs S) (V.ofGraphs T) hB) (h : C.Equation11) : Transitive ⇑f
+'OneSided.measuredSlides_iff_transitive_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.PathAtlas.full_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_measured_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_measured_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_or_repeller_of_topologicalAnosov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.OrbitLeaf.variation_eq_ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.EnergyData.dist_le_of_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.hit_of_zero_rate {M : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M} {N : ℕ} {E : Type}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] (C : Cocycle (⇑f) E)
+  (leaves : LeafGeometry (power f N) (Module.finrank ℝ E) fun j => C.envelope (N * j)) (h : C.Equation11) (U V : Set M)
+  (hu : IsOpen U) (u : U.Nonempty) (hv : IsOpen V) (v : V.Nonempty) : ∃ n, ∃ x ∈ U, (⇑f)^[n] x ∈ V
+'OneSided.transitive_of_zero_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_pointwise_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_intrinsic_zero_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.open_sets_of_eq11 {M E : Type} [MetricSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompactSpace M]
+  [ConnectedSpace M] {f : M ≃ₜ M} (C : Cocycle (⇑f) E) (geometry : GeometricInputs C) (h : C.Equation11) (U V : Set M)
+  (hu : IsOpen U) (u : U.Nonempty) (hv : IsOpen V) (v : V.Nonempty) : ∃ N, ∀ n ≥ N, ∃ x ∈ U, (⇑f)^[n] x ∈ V
+OneSided.mixing_of_intrinsic_eq11 {M : Type} {V : M → Type} [(x : M) → NormedAddCommGroup (V x)]
+  [(x : M) → NormedSpace ℝ (V x)] [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  (C : FiberCocycle (⇑f) V) {d N : ℕ} (hN : 0 < N) (s : Spectral (power f N))
+  (leaves : LeafGeometry (power f N) d fun j => C.envelope (N * j)) (h : C.Equation11) : Mixing ⇑f
+'OneSided.mixing_of_intrinsic_eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.mixing_of_fiber_eq11 {M : Type} {V : M → Type} [(x : M) → NormedAddCommGroup (V x)]
+  [(x : M) → NormedSpace ℝ (V x)] [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M} {E : Type}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] (C : FiberCocycle (⇑f) V) (J : (x : M) → V x ≃ₗᵢ[ℝ] E)
+  (geometry : GeometricInputs (C.framed J)) (h : C.Equation11) : Mixing ⇑f
+'OneSided.mixing_of_fiber_eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.mixing_of_inverse_eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Cocycle.FrameChange.equation11_iff_of_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Cocycle.equation11_iff_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Cocycle.equation11_of_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.transitive_of_splitting {M E : Type} [MetricSpace M] [CompactSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [Nontrivial E] [FiniteDimensional ℝ E] {f : M ≃ₜ M} (C : Cocycle (⇑f) E) {γ ε τ : ℝ} [ConnectedSpace M]
+  (m : C.MeasurableSteps) (splits : C.HasSplittings m) (H : C.HolderFrames) (cores : ContractingCores f γ ε τ)
+  (shadow : CyclicShadowing ⇑f) (geometry : GeometricInputs C) (periodic : C.leastPeriodModuli) : Transitive ⇑f
+'OneSided.transitive_of_splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Cocycle.equation11_of_globalHolder' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.transitive_of_detection {M E : Type} [MetricSpace M] [CompactSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [Nontrivial E] [ConnectedSpace M] {f : M ≃ₜ M} (C : Cocycle (⇑f) E) (h : DetectsPositiveGaps (⇑f) C.logDist)
+  (geometry : GeometricInputs C) (periodic : C.leastPeriodModuli) : Transitive ⇑f
+OneSided.transitive_of_periodic_approximation {M E : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E] {f : M ≃ₜ M} (C : Cocycle (⇑f) E)
+  (approx : C.PeriodicApproximation) (geometry : GeometricInputs C) (periodic : C.leastPeriodModuli) : Transitive ⇑f
+'OneSided.transitive_of_detection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.mixing_of_detection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_periodic_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.transitive_of_coneBlocks {M : Type} [MetricSpace M] {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [CompactSpace M] [Nontrivial E] {f : M ≃ₜ M} (C : Cocycle (⇑f) E) {γ ε τ : ℝ} [ConnectedSpace M]
+  (H : ContractingCores f γ ε τ) (h : CyclicShadowing ⇑f) (hb : C.ConeBlocks τ) (geometry : GeometricInputs C)
+  (periodic : C.leastPeriodModuli) : Transitive ⇑f
+'OneSided.transitive_of_coneBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.no_repeller {M : Type} [MetricSpace M] {d : ℕ} {D : ℕ → ℝ} {g : M ≃ₜ M} [CompactSpace M] [PreconnectedSpace M]
+  (geometry : LeafGeometry g d D) (hs : Subexp D) : IsEmpty (Repeller g)
+'OneSided.transitive_of_periodic_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.mixing_of_periodic_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.BlockCharts.original_product {M S U : Type} [MetricSpace M] [CompactSpace M] {g : M ≃ₜ M}
+  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup U] [NormedSpace ℝ U]
+  [FiniteDimensional ℝ U] (B : BlockCharts g S U) (hf : LocallyLipschitz ⇑g) (hi : LocallyLipschitz ⇑g.symm) :
+  ∃ N, ∃ (_ : 0 < N), ∃ W, (∀ (x : M), Set.range (W.incl x) = Dynamics.stableSet g x) ∧ LocalProduct g W.S W.o W.incl
+OneSided.BlockCharts.mixing_of_adapted {M S U : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {g : M ≃ₜ M}
+  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S] [Nontrivial S] [NormedAddCommGroup U]
+  [NormedSpace ℝ U] [FiniteDimensional ℝ U] [Nontrivial M] [MeasurableSpace M] [BorelSpace M] (B : BlockCharts g S U)
+  (hf : LocallyLipschitz ⇑g) (hi : LocallyLipschitz ⇑g.symm) (J : M → M → S ≃ₗᵢ[ℝ] S)
+  (hJ : FiberCocycle.ContinuousInFrames B.stable J) (I : (B.adapted hf hi).pair.Slides (B.cocycle J hJ))
+  (h : B.ZeroRate) : Mixing ⇑g
+OneSided.BlockCharts.linear_closing {M S U : Type} [MetricSpace M] {g : M ≃ₜ M} [CompactSpace M] [NormedAddCommGroup S]
+  [NormedSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup U] [NormedSpace ℝ U] [FiniteDimensional ℝ U]
+  (B : BlockCharts g S U) :
+  ∃ K δ,
+    0 < K ∧
+      0 < δ ∧
+        ∀ (n : ℕ),
+          0 < n →
+            ∀ (x : M),
+              dist ((⇑g)^[n] x) x < δ →
+                ∃ p,
+                  Function.IsPeriodicPt (⇑g) n p ∧
+                    ∀ i ≤ n, dist ((⇑g)^[i] x) ((⇑g)^[i] p) ≤ K * dist ((⇑g)^[n] x) x * ↑(B.a + B.b) ^ min i (n - i)
+'OneSided.BlockCharts.original_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BlockCharts.mixing_of_adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BlockCharts.linear_closing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BlockCharts.zeroRate_of_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BlockCharts.mixing_of_invariant_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.FiberCocycle.restricted_equation11_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit passed for 8620 declarations (220 theorems, including generated ones).
+'OneSided.AnosovSplitting.holderProjection_of_frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.consequences_of_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.paper_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.classification_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.direct_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.analytic_conclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.based_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.theoremA_of_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusClassification.intertwines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusClassification.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.theoremA_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.theoremA_unstable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.theoremA_of_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.transport_and_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.cat_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.manifoldTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Separate check of the private declaration tables (RawAudit.lean)
+Compiler-generated recursion implementation (no theorem): OneSided.BlockCharts.travelMap._unsafe_rec
+Compiler-generated recursion implementation (no theorem): _private.OneSided.BorelRotation.0.OneSided.BlockCharts.HolderChords.chain._unsafe_rec
+Compiler-generated recursion implementation (no theorem): OneSided.LogCoordinates.GroupChart.centralSpace._unsafe_rec
+Compiler-generated recursion implementation (no theorem): OneSided.FiberCocycle.along._unsafe_rec
+Compiler-generated recursion implementation (no theorem): OneSided.travel._unsafe_rec
+Compiler-generated recursion implementation (no theorem): OneSided.segment._unsafe_rec
+OneSided.AbelianModel  12 declarations
+OneSided.ActualDisks  46 declarations
+OneSided.Adapted  26 declarations
+OneSided.Adjoint  24 declarations
+OneSided.AffineClassification  14 declarations
+OneSided.AffineCover  51 declarations
+OneSided.AffineNormalizer  11 declarations
+OneSided.AffineRealization  10 declarations
+OneSided.AffineShadow  4 declarations
+OneSided.AffineStable  28 declarations
+OneSided.AmbientCriterion  2 declarations
+OneSided.AmbientFrames  3 declarations
+OneSided.AmbientLipschitz  11 declarations
+OneSided.AnosovCharts  2 declarations
+OneSided.AnosovClassification  2 declarations
+OneSided.AnosovMixing  8 declarations
+OneSided.AnosovSplitting  13 declarations
+OneSided.AnosovTransitivity  2 declarations
+OneSided.AtlasTests  36 declarations
+OneSided.AtlasTransitivity  66 declarations
+OneSided.AtlasVolume  59 declarations
+OneSided.BallLifting  2 declarations
+OneSided.BallPoincare  10 declarations
+OneSided.BallSegments  9 declarations
+OneSided.BallSlope  8 declarations
+OneSided.Basin  43 declarations
+OneSided.BlockAtlas  29 declarations
+OneSided.BlockBounds  4 declarations
+OneSided.BlockCharts  42 declarations
+OneSided.BlockChordBounds  14 declarations
+OneSided.BlockChords  5 declarations
+OneSided.BlockConjugate  27 declarations
+OneSided.BlockCoordinates  2 declarations
+OneSided.BlockDerivative  30 declarations
+OneSided.BlockDiagonal  4 declarations
+OneSided.BlockDifferential  12 declarations
+OneSided.BlockHausdorff  4 declarations
+OneSided.BlockLeafChart  3 declarations
+OneSided.BlockMixing  5 declarations
+OneSided.BlockPeriodic  2 declarations
+OneSided.BlockPowers  26 declarations
+OneSided.BlockRemainder  26 declarations
+OneSided.BlockSelection  5 declarations
+OneSided.BlockSettings  37 declarations
+OneSided.BlockTransitivity  5 declarations
+OneSided.BorelPoint  3 declarations
+OneSided.BorelRotation  19 declarations
+OneSided.Boundary  65 declarations
+OneSided.Bracket  36 declarations
+OneSided.BracketArea  10 declarations
+OneSided.BundleHolder  4 declarations
+OneSided.BundleHolderAdapted  3 declarations
+OneSided.BundleHolderAlpha  2 declarations
+OneSided.BundleHolderAlphaAdapted  2 declarations
+OneSided.BundleHolderAlphaAtlas  4 declarations
+OneSided.BundleHolderAlphaAuxiliary  1 declarations
+OneSided.BundleHolderAlphaChart  19 declarations
+OneSided.BundleHolderAlphaClassification  3 declarations
+OneSided.BundleHolderAlphaColumns  3 declarations
+OneSided.BundleHolderAlphaComparison  4 declarations
+OneSided.BundleHolderAlphaComposition  3 declarations
+OneSided.BundleHolderAlphaDerivative  6 declarations
+OneSided.BundleHolderAlphaDynamics  4 declarations
+OneSided.BundleHolderAlphaFrames  4 declarations
+OneSided.BundleHolderAlphaInverse  2 declarations
+OneSided.BundleHolderAlphaLipschitz  4 declarations
+OneSided.BundleHolderAlphaOperations  5 declarations
+OneSided.BundleHolderAlphaPositive  3 declarations
+OneSided.BundleHolderAlphaProjector  3 declarations
+OneSided.BundleHolderAlphaRanks  4 declarations
+OneSided.BundleHolderAlphaRecurrence  1 declarations
+OneSided.BundleHolderAlphaUniform  1 declarations
+OneSided.BundleHolderAxes  21 declarations
+OneSided.BundleHolderBounds  8 declarations
+OneSided.BundleHolderChange  16 declarations
+OneSided.BundleHolderCharts  3 declarations
+OneSided.BundleHolderChoice  23 declarations
+OneSided.BundleHolderColumns  1 declarations
+OneSided.BundleHolderCompare  6 declarations
+OneSided.BundleHolderConstruct  1 declarations
+OneSided.BundleHolderExtend  2 declarations
+OneSided.BundleHolderFrames  5 declarations
+OneSided.BundleHolderGram  24 declarations
+OneSided.BundleHolderLine  8 declarations
+OneSided.BundleHolderLineBounded  11 declarations
+OneSided.BundleHolderLineContraction  3 declarations
+OneSided.BundleHolderLineFixed  8 declarations
+OneSided.BundleHolderLineForward  4 declarations
+OneSided.BundleHolderLineGraph  1 declarations
+OneSided.BundleHolderLineHolonomy  5 declarations
+OneSided.BundleHolderLineInverse  3 declarations
+OneSided.BundleHolderLineLattice  5 declarations
+OneSided.BundleHolderLineMetric  3 declarations
+OneSided.BundleHolderLineModel  1 declarations
+OneSided.BundleHolderLineRank  4 declarations
+OneSided.BundleHolderLineSplitting  5 declarations
+OneSided.BundleHolderLocal  11 declarations
+OneSided.BundleHolderMetric  1 declarations
+OneSided.BundleHolderNormalize  1 declarations
+OneSided.BundleHolderOffDiagonal  3 declarations
+OneSided.BundleHolderProjection  17 declarations
+OneSided.BundleHolderProjector  7 declarations
+OneSided.BundleHolderRank  3 declarations
+OneSided.BundleHolderRecurrence  3 declarations
+OneSided.BundleHolderRoot  1 declarations
+OneSided.BundleHolderStep  9 declarations
+OneSided.BundleHolderUniform  1 declarations
+OneSided.BundleMetric  2 declarations
+OneSided.BundleMetricAuxiliary  2 declarations
+OneSided.BundleMetricDirections  8 declarations
+OneSided.BundleMetricDistance  6 declarations
+OneSided.BundleMetricDistortion  6 declarations
+OneSided.BundleMetricJordan  4 declarations
+OneSided.BundleMetricJordanAtlas  15 declarations
+OneSided.BundleMetricJordanDerivative  6 declarations
+OneSided.BundleMetricJordanFlat  17 declarations
+OneSided.BundleMetricJordanRestriction  16 declarations
+OneSided.BundleMetricJordanSplit  5 declarations
+OneSided.BundleMetricJordanTangent  12 declarations
+OneSided.BundleMetricLocal  10 declarations
+OneSided.BundleMetricModel  2 declarations
+OneSided.BundleMetricNorm  22 declarations
+OneSided.BundleMetricPositive  24 declarations
+OneSided.BundleMetricRate  9 declarations
+OneSided.BundleMetricSection  1 declarations
+OneSided.BundleMetricSmooth  7 declarations
+OneSided.Canonical  6 declarations
+OneSided.CenteredAtlas  2 declarations
+OneSided.CenteredFamily  24 declarations
+OneSided.CenteredLog  22 declarations
+OneSided.CenteredMixing  5 declarations
+OneSided.CenteredTransitivity  2 declarations
+OneSided.CentralCoordinates  11 declarations
+OneSided.ChangeOfVariables  8 declarations
+OneSided.ChartLower  7 declarations
+OneSided.ChartVolume  42 declarations
+OneSided.ChordArea  6 declarations
+OneSided.ChordTransportArea  5 declarations
+OneSided.Classification  25 declarations
+OneSided.ClassificationReduction  3 declarations
+OneSided.ClosedAnosov  4 declarations
+OneSided.ClosedClassification  7 declarations
+OneSided.Closing  25 declarations
+OneSided.CoarseContinuity  2 declarations
+OneSided.CoarseDynamics  21 declarations
+OneSided.CoarseOrbit  8 declarations
+OneSided.Cocycle  26 declarations
+OneSided.CompactSelection  2 declarations
+OneSided.Comparison  52 declarations
+OneSided.Cone  10 declarations
+OneSided.ConeAssembly  12 declarations
+OneSided.ConeRates  38 declarations
+OneSided.ConjugateLift  1 declarations
+OneSided.Conjugation  27 declarations
+OneSided.ConservativeMixing  23 declarations
+OneSided.Continuation  55 declarations
+OneSided.ContinuousDynamics  4 declarations
+OneSided.CoreArcs  1 declarations
+OneSided.CoreDecay  2 declarations
+OneSided.CoreTrap  14 declarations
+OneSided.CoverConjugacy  6 declarations
+OneSided.CoverSeparation  3 declarations
+OneSided.CoverTransport  12 declarations
+OneSided.CoverUniform  4 declarations
+OneSided.CriticalMean  7 declarations
+OneSided.CrossCharts  33 declarations
+OneSided.CrossClosing  9 declarations
+OneSided.CrossDisks  11 declarations
+OneSided.CrossExpansive  2 declarations
+OneSided.CrossPerturbation  7 declarations
+OneSided.CrossSequence  10 declarations
+OneSided.CrossShadowing  6 declarations
+OneSided.CutoffBranch  31 declarations
+OneSided.CutoffDisk  45 declarations
+OneSided.CutoffEnergy  16 declarations
+OneSided.CutoffPartition  34 declarations
+OneSided.CyclicTracing  5 declarations
+OneSided.DeckClassification  2 declarations
+OneSided.DeckGenerators  5 declarations
+OneSided.DeckRigidity  18 declarations
+OneSided.Detection  5 declarations
+OneSided.Direct  7 declarations
+OneSided.DirectClassification  1 declarations
+OneSided.DirectDistortion  4 declarations
+OneSided.DirectMixing  31 declarations
+OneSided.DirectionRate  10 declarations
+OneSided.DiscreteRepresentation  2 declarations
+OneSided.DiskArea  30 declarations
+OneSided.DiskEstimates  50 declarations
+OneSided.DiskExtension  25 declarations
+OneSided.DiskMeasurable  6 declarations
+OneSided.DiskScales  60 declarations
+OneSided.DiskTransitivity  22 declarations
+OneSided.Distortion  40 declarations
+OneSided.Dyadic  4 declarations
+OneSided.DynamicRealization  2 declarations
+OneSided.Energy  104 declarations
+OneSided.EnvelopeNorm  19 declarations
+OneSided.Equation11  16 declarations
+OneSided.ExactDegree  3 declarations
+OneSided.Exclusion  4 declarations
+OneSided.ExplicitClassification  3 declarations
+OneSided.FiberCounting  5 declarations
+OneSided.FiberProducts  45 declarations
+OneSided.Fibers  4 declarations
+OneSided.FixedScale  8 declarations
+OneSided.FrameAtlas  49 declarations
+OneSided.FrameCriterion  28 declarations
+OneSided.FrameDifferential  8 declarations
+OneSided.FrameEstimates  17 declarations
+OneSided.FrameGerms  46 declarations
+OneSided.FrameHolder  35 declarations
+OneSided.FrameJoint  8 declarations
+OneSided.FrameRegularity  10 declarations
+OneSided.FrameSelection  3 declarations
+OneSided.FrameSplitting  21 declarations
+OneSided.FranksNewhouse  7 declarations
+OneSided.FromSplitting  11 declarations
+OneSided.FundamentalGrowth  3 declarations
+OneSided.Gelfand  47 declarations
+OneSided.GeometricCore  4 declarations
+OneSided.Geometry  36 declarations
+OneSided.GlobalHolder  23 declarations
+OneSided.GraphArc  3 declarations
+OneSided.GraphBox  39 declarations
+OneSided.GraphCriterion  11 declarations
+OneSided.GraphFrames  32 declarations
+OneSided.GraphTangent  1 declarations
+OneSided.GraphTransition  7 declarations
+OneSided.GromovGrowth  5 declarations
+OneSided.GroupInputs  6 declarations
+OneSided.Growth  10 declarations
+OneSided.HausdorffArea  16 declarations
+OneSided.HausdorffDisks  31 declarations
+OneSided.HolderClassification  5 declarations
+OneSided.HolderFrames  8 declarations
+OneSided.HolderLengthCriterion  4 declarations
+OneSided.HolonomyBracket  3 declarations
+OneSided.HolonomyChart  7 declarations
+OneSided.HolonomyChords  37 declarations
+OneSided.HolonomyDerivative  6 declarations
+OneSided.HolonomyDisks  27 declarations
+OneSided.HolonomyFrames  17 declarations
+OneSided.HolonomyLimit  7 declarations
+OneSided.HolonomyProduct  12 declarations
+OneSided.HolonomySecants  7 declarations
+OneSided.HolonomySlopes  5 declarations
+OneSided.HolonomyStop  11 declarations
+OneSided.HolonomyStrict  5 declarations
+OneSided.HorizontalBorel  3 declarations
+OneSided.HorizontalMetric  7 declarations
+OneSided.HorizontalProbes  7 declarations
+OneSided.IntegralLift  5 declarations
+OneSided.IntrinsicBack  14 declarations
+OneSided.IntrinsicBoxes  6 declarations
+OneSided.IntrinsicLift  62 declarations
+OneSided.IntrinsicMean  7 declarations
+OneSided.IntrinsicPatch  55 declarations
+OneSided.IntrinsicRegularity  9 declarations
+OneSided.InvariantBlocks  1 declarations
+OneSided.InvariantSubspaces  14 declarations
+OneSided.InverseTorus  3 declarations
+OneSided.JacobianFrames  39 declarations
+OneSided.Jordan  5 declarations
+OneSided.JordanBlocks  31 declarations
+OneSided.JordanBounds  3 declarations
+OneSided.JordanClassification  25 declarations
+OneSided.JordanDerivative  27 declarations
+OneSided.JordanDistortion  10 declarations
+OneSided.JordanEigen  9 declarations
+OneSided.JordanExact  13 declarations
+OneSided.JordanIntegral  34 declarations
+OneSided.JordanIntrinsic  16 declarations
+OneSided.JordanLift  33 declarations
+OneSided.JordanMixing  6 declarations
+OneSided.JordanPlane  35 declarations
+OneSided.JordanRealization  18 declarations
+OneSided.JordanRestriction  10 declarations
+OneSided.JordanSpectrum  62 declarations
+OneSided.JordanStable  3 declarations
+OneSided.JordanTorus  18 declarations
+OneSided.JumpChords  33 declarations
+OneSided.LateVisits  14 declarations
+OneSided.LatticeGrowth  39 declarations
+OneSided.LatticeMatching  5 declarations
+OneSided.LeafBalls  7 declarations
+OneSided.LeafCore  28 declarations
+OneSided.LeafDifferential  24 declarations
+OneSided.LeafDynamics  22 declarations
+OneSided.LeafExtent  3 declarations
+OneSided.LeafLength  7 declarations
+OneSided.LeafMeasureSum  53 declarations
+OneSided.LeafRadial  13 declarations
+OneSided.LeafSecants  2 declarations
+OneSided.LeafVariation  8 declarations
+OneSided.LeafWindow  6 declarations
+OneSided.LeastPeriod  11 declarations
+OneSided.LiftNeighborhoods  8 declarations
+OneSided.LiftPaths  6 declarations
+OneSided.LiftSpectrum  4 declarations
+OneSided.Lifting  31 declarations
+OneSided.LinearClosing  15 declarations
+OneSided.LinearCorrection  7 declarations
+OneSided.LocalAddition  1 declarations
+OneSided.LocalAdditionCentered  11 declarations
+OneSided.LocalAdditionCompact  1 declarations
+OneSided.LocalAdditionCoordinates  7 declarations
+OneSided.LocalAdditionDerivative  5 declarations
+OneSided.LocalAdditionDiffeomorph  1 declarations
+OneSided.LocalAdditionFamily  40 declarations
+OneSided.LocalAdditionHolder  1 declarations
+OneSided.LocalAdditionHolderParameters  3 declarations
+OneSided.LocalAdditionHolderStep  3 declarations
+OneSided.LocalAdditionInverse  13 declarations
+OneSided.LocalAdditionJoint  11 declarations
+OneSided.LocalAdditionLog  23 declarations
+OneSided.LocalAdditionParameters  18 declarations
+OneSided.LocalAdditionPartition  1 declarations
+OneSided.LocalAdditionPatch  43 declarations
+OneSided.LocalAdditionRegularRow  3 declarations
+OneSided.LocalAdditionSmoothLog  1 declarations
+OneSided.LocalAdditionStep  4 declarations
+OneSided.LocalCoordinates  5 declarations
+OneSided.LocalCriterion  12 declarations
+OneSided.LocalFrames  13 declarations
+OneSided.LocalHolonomy  55 declarations
+OneSided.LocalJumps  15 declarations
+OneSided.LocalLengthCriterion  4 declarations
+OneSided.LocalLengthMetric  11 declarations
+OneSided.LocalMixing  34 declarations
+OneSided.LocalProjections  12 declarations
+OneSided.LocalRectangle  29 declarations
+OneSided.LocalScale  4 declarations
+OneSided.LocalVolume  23 declarations
+OneSided.Main  3 declarations
+OneSided.MalcevRep  5 declarations
+OneSided.MalcevRepBlock  67 declarations
+OneSided.MalcevRepChart  13 declarations
+OneSided.MalcevRepCoordinates  61 declarations
+OneSided.MalcevRepCube  7 declarations
+OneSided.MalcevRepExact  2 declarations
+OneSided.MalcevRepExtension  27 declarations
+OneSided.MalcevRepFunctor  47 declarations
+OneSided.MalcevRepGraph  8 declarations
+OneSided.MalcevRepGrid  7 declarations
+OneSided.MalcevRepGroup  45 declarations
+OneSided.MalcevRepHaar  19 declarations
+OneSided.MalcevRepHirsch  19 declarations
+OneSided.MalcevRepImage  4 declarations
+OneSided.MalcevRepJacobian  5 declarations
+OneSided.MalcevRepKernel  4 declarations
+OneSided.MalcevRepLog  15 declarations
+OneSided.MalcevRepOrbit  23 declarations
+OneSided.MalcevRepPoly  44 declarations
+OneSided.MalcevRepPolynomial  14 declarations
+OneSided.MalcevRepPowers  12 declarations
+OneSided.MalcevRepRank  12 declarations
+OneSided.MalcevRepReal  29 declarations
+OneSided.MalcevRepRecurrence  21 declarations
+OneSided.MalcevRepSummation  18 declarations
+OneSided.MalcevRepTriangular  10 declarations
+OneSided.MalcevRepUniversal  5 declarations
+OneSided.ManifoldClassification  1 declarations
+OneSided.ManifoldDerivative  5 declarations
+OneSided.ManifoldRate  2 declarations
+OneSided.ManifoldStable  8 declarations
+OneSided.ManifoldStatement  10 declarations
+OneSided.ManuscriptGeometry  3 declarations
+OneSided.MarkedClassification  4 declarations
+OneSided.MeanCharts  4 declarations
+OneSided.MeanTransfer  17 declarations
+OneSided.MeasuredCharts  70 declarations
+OneSided.MeasuredMixing  1 declarations
+OneSided.MetricChange  46 declarations
+OneSided.MetricSpeed  19 declarations
+OneSided.MinimalSaturated  3 declarations
+OneSided.ModelRigidity  1 declarations
+OneSided.ModelSpectrum  50 declarations
+OneSided.NilCorrection  2 declarations
+OneSided.NilCyclic  7 declarations
+OneSided.NilTorsion  6 declarations
+OneSided.NormalizedCharts  45 declarations
+OneSided.NormalizedDisk  16 declarations
+OneSided.NormalizedMean  7 declarations
+OneSided.OrbitCounting  5 declarations
+OneSided.OrbitDistance  95 declarations
+OneSided.OrbitJoin  5 declarations
+OneSided.OrbitLimits  3 declarations
+OneSided.OrbitMatching  9 declarations
+OneSided.OrbitShift  3 declarations
+OneSided.OrbitSplice  16 declarations
+OneSided.OrbitSubarc  2 declarations
+OneSided.PaperClassification  4 declarations
+OneSided.PaperLib  7 declarations
+OneSided.Patch  41 declarations
+OneSided.PatchRealization  51 declarations
+OneSided.PathIndependence  21 declarations
+OneSided.PathTransport  4 declarations
+OneSided.Periodic  44 declarations
+OneSided.Plaques  49 declarations
+OneSided.Pointwise  4 declarations
+OneSided.PointwiseClassification  1 declarations
+OneSided.PointwiseCriterion  1 declarations
+OneSided.PointwiseTangent  15 declarations
+OneSided.PointwiseUniform  5 declarations
+OneSided.PolynomialProduct  86 declarations
+OneSided.PowerDisks  7 declarations
+OneSided.PowerLengths  19 declarations
+OneSided.PowerRates  19 declarations
+OneSided.ProductCover  8 declarations
+OneSided.ProductCoverAnalysis  21 declarations
+OneSided.ProductCoverAnosov  6 declarations
+OneSided.ProductCoverArcs  14 declarations
+OneSided.ProductCoverAsymptotic  5 declarations
+OneSided.ProductCoverAxes  37 declarations
+OneSided.ProductCoverClassification  5 declarations
+OneSided.ProductCoverConjugacy  5 declarations
+OneSided.ProductCoverContinuation  7 declarations
+OneSided.ProductCoverCriterion  15 declarations
+OneSided.ProductCoverDeck  20 declarations
+OneSided.ProductCoverDynamics  11 declarations
+OneSided.ProductCoverFixed  4 declarations
+OneSided.ProductCoverFundamental  3 declarations
+OneSided.ProductCoverGeodesic  5 declarations
+OneSided.ProductCoverGraphs  6 declarations
+OneSided.ProductCoverHoles  9 declarations
+OneSided.ProductCoverIntrinsic  9 declarations
+OneSided.ProductCoverLegs  14 declarations
+OneSided.ProductCoverLength  21 declarations
+OneSided.ProductCoverLinear  2 declarations
+OneSided.ProductCoverMetric  16 declarations
+OneSided.ProductCoverMonodromy  4 declarations
+OneSided.ProductCoverOuter  7 declarations
+OneSided.ProductCoverPeriodic  4 declarations
+OneSided.ProductCoverPolynomial  2 declarations
+OneSided.ProductCoverPower  13 declarations
+OneSided.ProductCoverProjection  18 declarations
+OneSided.ProductCoverRadial  37 declarations
+OneSided.ProductCoverRealize  2 declarations
+OneSided.ProductCoverSections  28 declarations
+OneSided.ProductCoverSegments  3 declarations
+OneSided.ProductCoverShadow  2 declarations
+OneSided.ProductCoverSimplyConnected  35 declarations
+OneSided.ProductCoverSlices  17 declarations
+OneSided.ProductCoverSubdivision  3 declarations
+OneSided.ProductCoverTotal  36 declarations
+OneSided.ProductCoverTracking  1 declarations
+OneSided.ProductCoverTransfer  9 declarations
+OneSided.ProductCoverTransport  71 declarations
+OneSided.ProductCoverUnique  2 declarations
+OneSided.Profiles  2 declarations
+OneSided.ProjectedLog  18 declarations
+OneSided.Radial  19 declarations
+OneSided.RadialCutoff  21 declarations
+OneSided.RadialDisk  29 declarations
+OneSided.RankOneDistortion  7 declarations
+OneSided.RateSplit  77 declarations
+OneSided.RealHyperbolic  6 declarations
+OneSided.RealPlaques  46 declarations
+OneSided.Recenter  9 declarations
+OneSided.RectangleGerms  10 declarations
+OneSided.RegularCharts  14 declarations
+OneSided.RegularReturns  8 declarations
+OneSided.Rescale  29 declarations
+OneSided.RescaledPatch  44 declarations
+OneSided.ReverseSplitting  6 declarations
+OneSided.RiemannianHorizontal  4 declarations
+OneSided.RiemannianRate  6 declarations
+OneSided.RiemannianTransitivity  3 declarations
+OneSided.RootCount  2 declarations
+OneSided.RootCountSpectrum  11 declarations
+OneSided.RotatedCriterion  5 declarations
+OneSided.RotatingPlane  2 declarations
+OneSided.Scope  7 declarations
+OneSided.ShadowCone  3 declarations
+OneSided.SharpWordGrowth  5 declarations
+OneSided.ShortTests  1 declarations
+OneSided.SingularWitness  5 declarations
+OneSided.SliceEstimates  5 declarations
+OneSided.SlideConstruction  3 declarations
+OneSided.SlideExtension  15 declarations
+OneSided.SlidePrefix  45 declarations
+OneSided.SlideSlice  13 declarations
+OneSided.SlideTrace  3 declarations
+OneSided.SmoothCriterion  4 declarations
+OneSided.SomePartner  1 declarations
+OneSided.Source  3 declarations
+OneSided.SpatialDerivative  4 declarations
+OneSided.Spectral  44 declarations
+OneSided.SpectrumBridge  3 declarations
+OneSided.SpectrumBridgeAbelian  10 declarations
+OneSided.SpectrumBridgeAffineLift  45 declarations
+OneSided.SpectrumBridgeAnosov  2 declarations
+OneSided.SpectrumBridgeAutomatic  6 declarations
+OneSided.SpectrumBridgeAutomaticCover  3 declarations
+OneSided.SpectrumBridgeBoundary  17 declarations
+OneSided.SpectrumBridgeBounded  13 declarations
+OneSided.SpectrumBridgeBox  6 declarations
+OneSided.SpectrumBridgeClassification  2 declarations
+OneSided.SpectrumBridgeColor  1 declarations
+OneSided.SpectrumBridgeCriterion  1 declarations
+OneSided.SpectrumBridgeCutoff  8 declarations
+OneSided.SpectrumBridgeCyclic  10 declarations
+OneSided.SpectrumBridgeDimension  4 declarations
+OneSided.SpectrumBridgeEnergy  20 declarations
+OneSided.SpectrumBridgeFaces  16 declarations
+OneSided.SpectrumBridgeFree  2 declarations
+OneSided.SpectrumBridgeGlobalShadow  7 declarations
+OneSided.SpectrumBridgeGraphs  3 declarations
+OneSided.SpectrumBridgeGroup  2 declarations
+OneSided.SpectrumBridgeGroupExpansive  4 declarations
+OneSided.SpectrumBridgeHaar  4 declarations
+OneSided.SpectrumBridgeInteger  20 declarations
+OneSided.SpectrumBridgeIntrinsic  11 declarations
+OneSided.SpectrumBridgeIterate  2 declarations
+OneSided.SpectrumBridgeLattice  2 declarations
+OneSided.SpectrumBridgeLeaf  39 declarations
+OneSided.SpectrumBridgeLinear  11 declarations
+OneSided.SpectrumBridgeLinearExpansive  5 declarations
+OneSided.SpectrumBridgeLinearGap  2 declarations
+OneSided.SpectrumBridgeMeans  11 declarations
+OneSided.SpectrumBridgeModel  31 declarations
+OneSided.SpectrumBridgeOpenOrbit  17 declarations
+OneSided.SpectrumBridgeOrbit  6 declarations
+OneSided.SpectrumBridgeOrigin  3 declarations
+OneSided.SpectrumBridgePivot  14 declarations
+OneSided.SpectrumBridgePowers  6 declarations
+OneSided.SpectrumBridgeRank  3 declarations
+OneSided.SpectrumBridgeSimplex  11 declarations
+OneSided.SpectrumBridgeSource  7 declarations
+OneSided.SpectrumBridgeSourceBlock  5 declarations
+OneSided.SpectrumBridgeSourceScale  2 declarations
+OneSided.SpectrumBridgeStability  2 declarations
+OneSided.SpectrumBridgeSteps  7 declarations
+OneSided.SpectrumBridgeTangent  4 declarations
+OneSided.SpectrumBridgeTorsion  9 declarations
+OneSided.SpectrumBridgeTorusDimension  3 declarations
+OneSided.SpectrumBridgeTorusGroup  4 declarations
+OneSided.SpectrumBridgeTwist  3 declarations
+OneSided.SpectrumBridgeVirtual  1 declarations
+OneSided.SpectrumBridgeVirtualClassification  2 declarations
+OneSided.SpectrumBridgeVirtualLiminf  1 declarations
+OneSided.SpectrumExhaustion  9 declarations
+OneSided.Splitting  29 declarations
+OneSided.StableCoordinates  10 declarations
+OneSided.StableHolder  12 declarations
+OneSided.StableJacobian  20 declarations
+OneSided.StableLimit  22 declarations
+OneSided.StableModel  35 declarations
+OneSided.StablePartners  4 declarations
+OneSided.StablePowers  21 declarations
+OneSided.StableRestriction  17 declarations
+OneSided.StableRoots  7 declarations
+OneSided.StableStretch  19 declarations
+OneSided.StableTangent  12 declarations
+OneSided.StableUniform  12 declarations
+OneSided.StatementA  4 declarations
+OneSided.Stretch  5 declarations
+OneSided.StrictTravel  3 declarations
+OneSided.Subexponential  24 declarations
+OneSided.SuppliedRestriction  15 declarations
+OneSided.TangentCone  68 declarations
+OneSided.TangentMetric  6 declarations
+OneSided.TangentOnto  5 declarations
+OneSided.Tempered  5 declarations
+OneSided.TheoremA  3 declarations
+OneSided.TopologicalSource  2 declarations
+OneSided.TorusClassification  42 declarations
+OneSided.TorusDescent  43 declarations
+OneSided.TorusHolonomy  8 declarations
+OneSided.TorusNormalizer  4 declarations
+OneSided.TorusOrbits  16 declarations
+OneSided.TorusProjection  16 declarations
+OneSided.Tracks  3 declarations
+OneSided.Transitivity  2 declarations
+OneSided.TranslationQuotient  7 declarations
+OneSided.TransportVariation  13 declarations
+OneSided.UniformBlocks  2 declarations
+OneSided.UniformFamily  5 declarations
+OneSided.UniformGraph  17 declarations
+OneSided.UniversalConjugacy  1 declarations
+OneSided.UniversalDeck  6 declarations
+OneSided.UnstableRegular  4 declarations
+OneSided.UnstableRegularAllPoints  1 declarations
+OneSided.UnstableRegularAmbient  2 declarations
+OneSided.UnstableRegularAnosov  3 declarations
+OneSided.UnstableRegularApprox  4 declarations
+OneSided.UnstableRegularAtlas  4 declarations
+OneSided.UnstableRegularAxes  15 declarations
+OneSided.UnstableRegularBoxes  1 declarations
+OneSided.UnstableRegularBunching  22 declarations
+OneSided.UnstableRegularBundleChart  19 declarations
+OneSided.UnstableRegularCalculus  9 declarations
+OneSided.UnstableRegularCentered  3 declarations
+OneSided.UnstableRegularCompact  15 declarations
+OneSided.UnstableRegularCoordinateEstimate  4 declarations
+OneSided.UnstableRegularCoordinateStep  4 declarations
+OneSided.UnstableRegularFrames  2 declarations
+OneSided.UnstableRegularGerm  5 declarations
+OneSided.UnstableRegularGraph  21 declarations
+OneSided.UnstableRegularHolonomy  6 declarations
+OneSided.UnstableRegularImmersion  1 declarations
+OneSided.UnstableRegularIsometry  5 declarations
+OneSided.UnstableRegularJacobian  2 declarations
+OneSided.UnstableRegularJet  10 declarations
+OneSided.UnstableRegularLeaves  5 declarations
+OneSided.UnstableRegularLemma  4 declarations
+OneSided.UnstableRegularLocal  2 declarations
+OneSided.UnstableRegularOperator  23 declarations
+OneSided.UnstableRegularOriginal  2 declarations
+OneSided.UnstableRegularParam  11 declarations
+OneSided.UnstableRegularPower  12 declarations
+OneSided.UnstableRegularStep  30 declarations
+OneSided.UnstableRegularStraighten  36 declarations
+OneSided.UnstableRegularSystems  29 declarations
+OneSided.UnstableRegularTransport  5 declarations
+OneSided.UnstableRegularTrivialization  12 declarations
+OneSided.UnstableRestriction  14 declarations
+OneSided.VectorModel  54 declarations
+OneSided.VectorModelAdjoint  10 declarations
+OneSided.VectorModelAutomorphism  15 declarations
+OneSided.VectorModelAverage  7 declarations
+OneSided.VectorModelCanonical  15 declarations
+OneSided.VectorModelCentral  18 declarations
+OneSided.VectorModelCharacter  9 declarations
+OneSided.VectorModelCharacteristic  6 declarations
+OneSided.VectorModelChart  3 declarations
+OneSided.VectorModelClassification  2 declarations
+OneSided.VectorModelCocycle  47 declarations
+OneSided.VectorModelCompletion  2 declarations
+OneSided.VectorModelContraction  5 declarations
+OneSided.VectorModelData  3 declarations
+OneSided.VectorModelDecay  5 declarations
+OneSided.VectorModelDeck  35 declarations
+OneSided.VectorModelDeckLift  36 declarations
+OneSided.VectorModelFixed  2 declarations
+OneSided.VectorModelGeometry  6 declarations
+OneSided.VectorModelGraph  4 declarations
+OneSided.VectorModelGroup  2 declarations
+OneSided.VectorModelHaar  5 declarations
+OneSided.VectorModelHull  14 declarations
+OneSided.VectorModelInfinitesimal  37 declarations
+OneSided.VectorModelInfranil  2 declarations
+OneSided.VectorModelJacobi  23 declarations
+OneSided.VectorModelJacobian  7 declarations
+OneSided.VectorModelLattice  4 declarations
+OneSided.VectorModelLatticeUnique  3 declarations
+OneSided.VectorModelLength  26 declarations
+OneSided.VectorModelLine  28 declarations
+OneSided.VectorModelLog  36 declarations
+OneSided.VectorModelMalcev  38 declarations
+OneSided.VectorModelMetric  30 declarations
+OneSided.VectorModelNet  17 declarations
+OneSided.VectorModelNilpotent  4 declarations
+OneSided.VectorModelNormalizer  32 declarations
+OneSided.VectorModelOrbit  4 declarations
+OneSided.VectorModelProper  4 declarations
+OneSided.VectorModelQuotient  44 declarations
+OneSided.VectorModelRealForm  6 declarations
+OneSided.VectorModelRealization  3 declarations
+OneSided.VectorModelRoots  29 declarations
+OneSided.VectorModelSegments  3 declarations
+OneSided.VectorModelSpan  7 declarations
+OneSided.VectorModelStable  34 declarations
+OneSided.VectorModelSubgroup  28 declarations
+OneSided.VectorModelTrotter  4 declarations
+OneSided.Volume  107 declarations
+OneSided.VolumeCover  51 declarations
+OneSided.WordGrowth  7 declarations
+SmoothDynamics.JacobianDistortion  8 declarations
+SmoothDynamics.StableGraph  37 declarations
+SmoothDynamics.BallVolume  6 declarations
+Direct local check passed for 9470 declarations (6425 theorems, including generated ones).
+Transitivity alone uses all 17 tested steps, without the mixing proof.
+Direct mixing uses endpoint tracing and connectedness without cyclic source data.
+Polynomial product and model rigidity dependencies verified.
+Topological dependencies correct.
+Graph construction passes 13 local and two external dependency checks.
+Measured charts use all 25 tested steps.
+Local volume and conditional energy dependencies verified.
+The direct proof uses all 18 checked steps from (1.1) to transitivity.
+The detection proof uses 44 checked local steps and all 3 required dependencies.
+The cone argument uses exponential closing, recurrence, the cone chain and return growth.
+The optional splitting proof uses all 21 checked steps.
+Verified 22 product steps, block mixing, conservative mixing and closing.
+Checked 46 steps from the tangent splitting through local slides and energy.
+Checked pointwise lengths, mixing at the original time scale and least periods.
+Verified the local frame criterion, pointwise lower limit and all three conclusions.
+Verified 25 classification steps, the second realization and the equivalence.
+Verified stable rank and the final theorem statement.
+Theorem A uses OneSided.AnosovSplitting.theoremA
+Theorem A uses OneSided.AnosovSplitting.smooth_replacement
+Theorem A uses OneSided.BundleMetric.equation11_iff
+Theorem A uses OneSided.AnosovSplitting.localCharts
+Theorem A uses OneSided.AnosovSplitting.localCharts_of_frames
+Theorem A uses OneSided.AnosovSplitting.holder_and_adapted
+Theorem A uses OneSided.growthTheorem
+Theorem A uses OneSided.PolynomialGrowth.virtuallyNilpotent
+Theorem A uses FormalConjecturesCheck.gromov_forward
+Theorem A uses OneSided.discreteRepresentation
+Theorem A uses OneSided.MalcevRep.representation
+Theorem A uses OneSided.nil_torsion_quotient
+Theorem A uses OneSided.nil_cyclic_induction
+Theorem A uses OneSided.MalcevRep.Coordinates.extend
+Theorem A uses OAI.CriticalPercolation.nilpotent_subgroup_fg
+Theorem A uses OneSided.TorusClassification.integer_spectrum
+Theorem A uses OneSided.isRoot_integer_iff
+Theorem A uses OneSided.integral_lift_matrix
+Checked 18 additional proof dependencies and the independent dynamics route.
+Standalone manifold statement checked. The proof uses Theorem A, the endpoint differential, the orbit fibres, and both algebraic multiplicities.
+Growth proof uses OneSided.PolynomialGrowth.virtuallyNilpotent
+Growth proof uses FormalConjecturesCheck.gromov_forward
+Growth proof uses FormalConjecturesCheck.coe_normGen_pow
+Growth proof uses GeneratesNS.main_gromov_theorem
+Growth proof uses GeneratesNS.theorem_3_1
+Growth proof uses GeneratesNS.three_two_kernel_poly_growth
+Growth proof uses GeneratesNS.three_two_gamma_m_generates
+Growth proof uses GeneratesNS.exists_theorem_3_1_input
+Growth proof uses GeneratesNS.exists_nontrivial_harmonic
+Growth proof uses GeneratesNS.theorem_3_23
+Growth proof uses GeneratesNS.theorem_3_8_real
+Growth proof uses compact_lie_virtually_abelian
+Growth proof uses unipotent_commutator_trivial
+Growth proof passed 13 dependency checks. Audited 2096 theorem entries.

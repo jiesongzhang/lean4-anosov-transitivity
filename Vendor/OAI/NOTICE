@@ -1,0 +1,12 @@
+Sources from the OpenAI Math repository
+https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/Probability/CriticalPercolation/Nilpotent
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+The five Lean files are the import closure of
+OAI.Probability.CriticalPercolation.Nilpotent.NilpotentSubgroupFG.
+The upstream toolchain is Lean v4.34.1 with mathlib revision
+d13f23b723b8a846827a245b89c10fc7d3f11612.
+
+Local changes for Lean v4.36.0 add module declarations, expose the proof
+helpers, and replace umbrella Mathlib imports with targeted imports.
+The finite generation result is used in OneSided/MalcevRep.lean.

@@ -23,3 +23,15 @@ and licenses. See the applications in
 [Canonical](../OneSided/Canonical.lean), [FixedScale](../OneSided/FixedScale.lean),
 [TopologicalSource](../OneSided/TopologicalSource.lean) and
 [PaperLib](../OneSided/PaperLib.lean).
+
+## Nilpotent groups
+
+The five Lean files under `OAI/Probability/CriticalPercolation/Nilpotent`
+are adapted from [OpenAI Math](https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/Probability/CriticalPercolation/Nilpotent).
+They supply the finite generation of subgroups of finitely generated
+nilpotent groups. See [OAI/NOTICE](OAI/NOTICE) for the source, changes
+and [license](OAI/LICENSE). The coordinate construction, extension by
+polynomial identities and the lattice argument are in the OneSided modules.
+
+Gromov's polynomial growth theorem is a separate pinned Git dependency.
+See [the compatibility notes](../compat/README.md).

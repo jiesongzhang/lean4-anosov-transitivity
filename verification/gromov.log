@@ -1,0 +1,26 @@
+def OneSided.PolynomialGrowth.{u_2} : (G : Type u_2) → [Group G] → ℕ → Prop :=
+fun G [Group G] d =>
+  Group.FG G ∧
+    ∀ (S : Set G),
+      S.Finite →
+        ∃ C, 0 < C ∧ ∀ (n : ℕ), (OneSided.wordBall S n).Finite ∧ ↑(OneSided.wordBall S n).ncard ≤ C * (1 + ↑n) ^ d
+OneSided.PolynomialGrowth.virtuallyNilpotent.{u_1} {Γ : Type u_1} [Group Γ] {d : ℕ}
+  (h : OneSided.PolynomialGrowth Γ d) : Group.IsVirtuallyNilpotent Γ
+'OneSided.PolynomialGrowth.virtuallyNilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.growthTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Separate proof dependency checks (RawAudit.lean)
+Growth proof uses OneSided.PolynomialGrowth.virtuallyNilpotent
+Growth proof uses FormalConjecturesCheck.gromov_forward
+Growth proof uses FormalConjecturesCheck.coe_normGen_pow
+Growth proof uses GeneratesNS.main_gromov_theorem
+Growth proof uses GeneratesNS.theorem_3_1
+Growth proof uses GeneratesNS.three_two_kernel_poly_growth
+Growth proof uses GeneratesNS.three_two_gamma_m_generates
+Growth proof uses GeneratesNS.exists_theorem_3_1_input
+Growth proof uses GeneratesNS.exists_nontrivial_harmonic
+Growth proof uses GeneratesNS.theorem_3_23
+Growth proof uses GeneratesNS.theorem_3_8_real
+Growth proof uses compact_lie_virtually_abelian
+Growth proof uses unipotent_commutator_trivial
+Growth proof passed 13 dependency checks. Audited 2096 theorem entries.

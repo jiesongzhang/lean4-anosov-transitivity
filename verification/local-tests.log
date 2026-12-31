@@ -1,0 +1,1034 @@
+Passed CheckAtlas.lean
+OneSided.transitive_or_repeller_of_topologicalAnosov {M : Type} [MetricSpace M] [CompactSpace M] {g : M ≃ₜ M}
+  [Nonempty M] (hg : Dynamics.IsTopologicalAnosov g) : Transitive ⇑g ∨ Nonempty (Repeller g)
+OneSided.transitive_of_measured_charts {M E : Type} [MetricSpace M] [CompactSpace M] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [Nontrivial E] {f : M ≃ₜ M} {N : ℕ} [MeasurableSpace M] [BorelSpace M] [FiniteDimensional ℝ E]
+  [ConnectedSpace M] [Nontrivial M] (C : Cocycle (⇑f) E) {A : PathAtlas (power f N)} {U : PathAtlas (power f N).symm}
+  (hb : FixedScale A.toOrbitRates U.toOrbitRates) (I : MeasuredSlides C A U hb) (h : C.Equation11) : Transitive ⇑f
+OneSided.transitive_of_measured_graphs {M E : Type} [MetricSpace M] [CompactSpace M] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [Nontrivial E] {f : M ≃ₜ M} {N : ℕ} [MeasurableSpace M] [BorelSpace M] [FiniteDimensional ℝ E]
+  [ConnectedSpace M] [Nontrivial M] (C : Cocycle (⇑f) E) (R : OrbitRates (power f N)) (V : OrbitRates (power f N).symm)
+  (S : LocalGraphBoxes (power f N) R.γ) (T : LocalGraphBoxes (power f N).symm V.γ) (hB : FixedScale R V)
+  (I : MeasuredSlides C (R.ofGraphs S) (V.ofGraphs T) hB) (h : C.Equation11) : Transitive ⇑f
+OneSided.PathAtlas.full_radii {M : Type} [MetricSpace M] [CompactSpace M] {g : M ≃ₜ M} (A : PathAtlas g)
+  [ConnectedSpace M] [Nontrivial M] (U : PathAtlas g.symm) (hb : FixedScale A.toOrbitRates U.toOrbitRates) (x : M)
+  (t : ℝ) (ht : 0 ≤ t) : ∃ y, Asymptotic (⇑g) y x ∧ A.leafDist x y = t
+OneSided.measuredSlides_iff_transitive_power {M : Type} [MetricSpace M] {f : M ≃ₜ M} [CompactSpace M] [ConnectedSpace M]
+  [Nontrivial M] [MeasurableSpace M] [BorelSpace M] {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E]
+  [FiniteDimensional ℝ E] {N : ℕ} (C : Cocycle (⇑f) E) (A : PathAtlas (power f N)) (U : PathAtlas (power f N).symm)
+  (hb : FixedScale A.toOrbitRates U.toOrbitRates) (h : C.Equation11) :
+  Nonempty (MeasuredSlides C A U hb) ↔ Transitive ⇑(power f N)
+'OneSided.transitive_of_measured_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.PathAtlas.full_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.measuredSlides_iff_transitive_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_measured_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_or_repeller_of_topologicalAnosov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.FixedScale.shadowing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AtlasVolumeData.forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.PathAtlas.intersection_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.graph_plaques {M : Type} [MetricSpace M] {g : M ≃ₜ M} [CompactSpace M] (R : OrbitRates g)
+  (graphs : LocalGraphBoxes g R.γ) (hs : Dynamics.HasTwoSidedShadowing g) (U : BackwardRate g R.γ) :
+  ∃ W, (∀ (x : M), range (W.incl x) = Dynamics.stableSet g x) ∧ LocalProduct g W.S W.o W.incl
+OneSided.transitive_of_graphs {M : Type} [MetricSpace M] {f : M ≃ₜ M} {N : ℕ} [CompactSpace M] [ConnectedSpace M]
+  {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (C : Cocycle (⇑f) E) (R : OrbitRates (power f N))
+  (graphs : LocalGraphBoxes (power f N) R.γ) (hs : Dynamics.HasTwoSidedShadowing (power f N))
+  (U : BackwardRate (power f N) R.γ)
+  (I : SlideInputs (R.ofGraphs graphs) (R.intersections hs U) (Module.finrank ℝ E) fun j => C.envelope (N * j))
+  (h : C.Equation11) : Transitive ⇑f
+'OneSided.graph_plaques' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_fiber_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.OrbitLeaf.least_ambient_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.OrbitLeaf.variation_eq_ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.PathAtlas.radial_of_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.EnergyData.dist_le_of_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas import check passed. No Spectral, Mixing, periodic route, PaperLib.Probability or TauCeti.
+
+Passed CheckBlockCharts.lean
+'OneSided.BlockCharts.topologicalAnosov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BlockCharts.original_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BlockCharts.transitive_of_adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Block transitivity uses no mixing, cyclic closing, scope converse or periodic route.
+
+Passed CheckBundleHolder.lean
+'OneSided.BundleHolder.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BundleHolder.uniform_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BundleHolder.proj_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BundleHolder.cross_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BundleHolder.stable_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BundleHolder.projector_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BundleHolder.metric_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BundleHolder.square_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BundleHolder.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BundleHolder.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BundleHolder.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.constant_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.holder_and_adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.localCharts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.smooth_classification_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.smooth_paper_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed CheckBundleHolderAlpha.lean
+'OneSided.COneHolder.of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.COneHolder.of_preferred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.COneHolder.of_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.COneHolder.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.COneHolder.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BundleHolder.derivative_eq_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BundleHolder.uniform_carry_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BundleHolder.recurrence_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BundleHolder.projector_holder_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BundleHolder.frame_of_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BundleMetric.riemannian_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.constant_ranks_c1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.ranks_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.equation11_of_line_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.holder_and_adapted_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.localCharts_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.classification_criterion_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.continuous_dynamics_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.continuous_classification_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.theoremA_alpha_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.classification_line_at_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.unstable_classification_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed CheckBundleHolderLine.lean
+'OneSided.TorusLine.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusLine.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusLine.two_sided_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusLine.bounded_iff_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusLine.backward_bounded_iff_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusLine.integer_backward_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusLine.integer_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusLine.fixed_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusClassification.translations_of_rank_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusLine.graph_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusLine.rank_le_of_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.model_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.model_subspaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.translations_of_line_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.torus_of_stable_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusLine.inverse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.torus_of_unstable_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.torus_of_codimension_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.torus_of_dimension_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed CheckClassical.lean
+'_private.CheckClassical.0.OneSided.classicalStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed CheckClassification.lean
+OneSided.AnosovSplitting.paper_classification {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [MetricSpace M] [ChartedSpace H M]
+  [RiemannianBundle fun x => TangentSpace I x] [IsManifold I 1 M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} [CompactSpace M] [ConnectedSpace M] [Nontrivial M]
+  [FiniteDimensional ℝ W] [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [IsRiemannianManifold I M]
+  (A : AnosovSplitting I f S U) (hf : ContMDiff I I 2 ⇑f) (hi : ContMDiff I I 2 ⇑f.symm)
+  (localCharts : HasLocalCharts I f S U) (rate : stableSpace.Equation11 ⋯ ⋯) (growth : GrowthTheorem)
+  (discrete : DiscreteRepresentationTheorem) :
+  Mixing ⇑f ∧ ∃ Δ x r, 0 < r ∧ r < 1 ∧ Nonempty (TorusClassification (⇑f) (Module.finrank ℝ W) Δ r)
+OneSided.AnosovSplitting.classification_criterion {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [MetricSpace M] [ChartedSpace H M]
+  [RiemannianBundle fun x => TangentSpace I x] [IsManifold I 1 M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} [CompactSpace M] [ConnectedSpace M] [Nontrivial M]
+  [FiniteDimensional ℝ W] [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [IsRiemannianManifold I M]
+  (A : AnosovSplitting I f S U) (hf : ContMDiff I I 2 ⇑f) (hi : ContMDiff I I 2 ⇑f.symm)
+  (localCharts : HasLocalCharts I f S U) (rate : stableSpace.Equation11 ⋯ ⋯) (x : M) :
+  Mixing ⇑f ∧
+    (∃ d, ∀ (y : M), PolynomialGrowth (FundamentalGroup M y) d) ∧
+      ((∃ Δ x r, 0 < r ∧ r < 1 ∧ Nonempty (TorusClassification (⇑f) (Module.finrank ℝ W) Δ r)) ↔
+        ∃ B, B.FiniteIndex ∧ IsMulCommutative ↥B)
+def OneSided.HasLocalCharts : {W H M : Type} →
+  [inst : NormedAddCommGroup W] →
+    [inst_1 : NormedSpace ℝ W] →
+      [inst_2 : TopologicalSpace H] →
+        [inst_3 : MetricSpace M] →
+          [inst_4 : ChartedSpace H M] →
+            (I : ModelWithCorners ℝ W H) →
+              [RiemannianBundle fun x => TangentSpace I x] →
+                [IsManifold I 1 M] →
+                  M ≃ₜ M →
+                    ((x : M) → Submodule ℝ (TangentSpace I x)) → ((x : M) → Submodule ℝ (TangentSpace I x)) → Prop :=
+fun {W H M} [NormedAddCommGroup W] [NormedSpace ℝ W] [TopologicalSpace H] [MetricSpace M] [ChartedSpace H M] I
+    [RiemannianBundle fun x => TangentSpace I x] [IsManifold I 1 M] f S U =>
+  ∃ T E V x,
+    ∃ (_ : CompactSpace T),
+      ∃ x_2 x_3,
+        ∃ (_ : FiniteDimensional ℝ E),
+          ∃ x_5 x_6,
+            ∃ (_ : FiniteDimensional ℝ V),
+              ∃ C log,
+                C.Smooth I ∧
+                  C.JointParam I ∧
+                    C.CommonLog I log ∧
+                      C.Adapted I S U ∧
+                        AnosovSplitting.HolderFrames S U E V ∧ AnosovSplitting.SmoothLog I log ∧ C.RegularRow I log f
+def OneSided.GrowthTheorem : Prop :=
+∀ (Γ : Type) [inst : Group Γ] (d : ℕ), PolynomialGrowth Γ d → Group.IsVirtuallyNilpotent Γ
+def OneSided.DiscreteRepresentationTheorem : Prop :=
+∀ (Γ : Type) [inst : Group Γ] [Group.FG Γ] [Group.IsNilpotent Γ],
+  ∃ G x x_1, ∃ (_ : IsTopologicalGroup G) (_ : Group.IsNilpotent G), ∃ d x_4 i, Finite ↥i.ker ∧ IsDiscrete ↑i.range
+'OneSided.AnosovSplitting.paper_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.classification_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.direct_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.based_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.fundamental_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusClassification.fundamental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevLattice.dynamic_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.DiscreteRepresentationTheorem.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.AnosovSplitting.theoremA_of_inputs {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ W H} [MetricSpace M] [ChartedSpace H M] [RiemannianBundle fun x => TangentSpace I x]
+  {f : M ≃ₜ M} {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) [IsManifold I 1 M]
+  [CompactSpace M] [ConnectedSpace M] [FiniteDimensional ℝ W] [IsContinuousRiemannianBundle W fun x => TangentSpace I x]
+  [IsRiemannianManifold I M] (hf : ContMDiff I I 2 ⇑f) (hi : ContMDiff I I 2 ⇑f.symm)
+  (dimS : ∀ (x : M), 2 ≤ Module.finrank ℝ ↥(S x)) (rate : stableSpace.Equation11 ⋯ ⋯)
+  (localCharts : HasLocalCharts I f S U) (growth : GrowthTheorem) (discrete : DiscreteRepresentationTheorem) :
+  Mixing ⇑f ∧ ∃ Δ x r, 0 < r ∧ r < 1 ∧ Nonempty (TorusClassification (⇑f) (Module.finrank ℝ W) Δ r)
+OneSided.AnosovSplitting.reduction {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ W H} [MetricSpace M] [ChartedSpace H M] [RiemannianBundle fun x => TangentSpace I x]
+  {f : M ≃ₜ M} {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) [IsManifold I 1 M]
+  [CompactSpace M] [ConnectedSpace M] [FiniteDimensional ℝ W] [IsContinuousRiemannianBundle W fun x => TangentSpace I x]
+  [IsRiemannianManifold I M] (hf : ContMDiff I I 2 ⇑f) (hi : ContMDiff I I 2 ⇑f.symm)
+  (dimS : ∀ (x : M), 2 ≤ Module.finrank ℝ ↥(S x)) (rate : stableSpace.Equation11 ⋯ ⋯)
+  (localCharts : HasLocalCharts I f S U) (x : M) :
+  Mixing ⇑f ∧
+    (∃ d, ∀ (y : M), PolynomialGrowth (FundamentalGroup M y) d) ∧
+      ProductCover.BasedClassification f f ∧
+        ((∃ Δ x r, 0 < r ∧ r < 1 ∧ Nonempty (TorusClassification (⇑f) (Module.finrank ℝ W) Δ r)) ↔
+          ∃ B, B.FiniteIndex ∧ IsMulCommutative ↥B)
+'OneSided.AnosovSplitting.theoremA_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed CheckDirectMixing.lean
+OneSided.OrbitBrackets.mixing_of_transitive {M : Type} [MetricSpace M] {g : M ≃ₜ M} {S : M → Type}
+  [(x : M) → MetricSpace (S x)] {o : (x : M) → S x} {incl : (x : M) → S x → M} [CompactSpace M] [PreconnectedSpace M]
+  (B : OrbitBrackets g S o incl) (ht : Transitive ⇑g) : Mixing ⇑g
+OneSided.mixing_of_zero_rate {M : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M} {N : ℕ}
+  {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (C : Cocycle (⇑f) E) (hN : 0 < N)
+  (leaves : LeafGeometry (power f N) (Module.finrank ℝ E) fun j => C.envelope (N * j)) (h : C.Equation11) : Mixing ⇑f
+OneSided.mixing_of_intrinsic_zero_rate {M : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {N d : ℕ} {V : M → Type} [(x : M) → NormedAddCommGroup (V x)] [(x : M) → NormedSpace ℝ (V x)]
+  (C : FiberCocycle (⇑f) V) (hN : 0 < N) (leaves : LeafGeometry (power f N) d fun j => C.envelope (N * j))
+  (h : C.Equation11) : Mixing ⇑f
+'OneSided.OrbitBrackets.mixing_of_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.mixing_of_zero_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.mixing_of_intrinsic_zero_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Direct mixing import check passed.
+
+Passed CheckEq11.lean
+OneSided.transitive_of_eq11 {M E : Type} [MetricSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompactSpace M]
+  [ConnectedSpace M] {f : M ≃ₜ M} (C : Cocycle (⇑f) E) (geometry : GeometricInputs C) (h : C.Equation11) : Transitive ⇑f
+OneSided.mixing_of_eq11 {M E : Type} [MetricSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompactSpace M]
+  [ConnectedSpace M] {f : M ≃ₜ M} (C : Cocycle (⇑f) E) (geometry : GeometricInputs C) (h : C.Equation11) : Mixing ⇑f
+'OneSided.mixing_of_eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.no_repeller_of_eq11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Cocycle.equation11_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Cocycle.equation11_iff_good_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Direct import check passed. No project periodic route, PaperLib or TauCeti.
+
+Passed CheckExactDegree.lean
+def OneSided.PolynomialGrowth.{u_2} : (G : Type u_2) → [Group G] → ℕ → Prop :=
+fun G [Group G] d =>
+  Group.FG G ∧
+    ∀ (S : Set G), S.Finite → ∃ C, 0 < C ∧ ∀ (n : ℕ), (wordBall S n).Finite ∧ ↑(wordBall S n).ncard ≤ C * (1 + ↑n) ^ d
+OneSided.LatticeGrowth.upper.{u_1} {G : Type u_1} [Group G] {d : ℕ} {N : Subgroup G} [N.Normal]
+  (e : ↥N ≃* Multiplicative (Fin d → ℤ)) [N.FiniteIndex] [Group.FG G] : PolynomialGrowth G d
+OneSided.LatticeGrowth.lower.{u_1} {G : Type u_1} [Group G] {d : ℕ} {N : Subgroup G}
+  (e : ↥N ≃* Multiplicative (Fin d → ℤ)) :
+  ∃ S, S.Finite ∧ ∀ (n : ℕ), (wordBall S n).Finite → (n + 1) ^ d ≤ (wordBall S n).ncard
+OneSided.AnosovSplitting.fundamental_growth_degree {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [FiniteDimensional ℝ W] [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M]
+  [ChartedSpace H M] [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : ContMDiff I I 2 ⇑f)
+  (hi : ContMDiff I I 2 ⇑f.symm) (dimS : ∀ (x : M), 2 ≤ Module.finrank ℝ ↥(S x)) (rate : stableSpace.Equation11 ⋯ ⋯)
+  (x : M) (k : ℕ) : PolynomialGrowth (FundamentalGroup M x) k ↔ Module.finrank ℝ W ≤ k
+'OneSided.LatticeGrowth.polynomial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.fundamental_growth_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.AnosovSplitting.fundamental_growth_bounds {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [FiniteDimensional ℝ W] [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M]
+  [ChartedSpace H M] [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : ContMDiff I I 2 ⇑f)
+  (hi : ContMDiff I I 2 ⇑f.symm) (dimS : ∀ (x : M), 2 ≤ Module.finrank ℝ ↥(S x)) (rate : stableSpace.Equation11 ⋯ ⋯)
+  (x : M) {S₀ : Set (FundamentalGroup M x)} (hgen : Subgroup.closure S₀ = ⊤) (hs : S₀.Finite) :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∀ (n : ℕ),
+          (wordBall S₀ n).Finite ∧
+            c * (1 + ↑n) ^ Module.finrank ℝ W ≤ ↑(wordBall S₀ n).ncard ∧
+              ↑(wordBall S₀ n).ncard ≤ C * (1 + ↑n) ^ Module.finrank ℝ W
+'OneSided.LatticeGrowth.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.fundamental_growth_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed CheckGromov.lean
+def OneSided.PolynomialGrowth.{u_2} : (G : Type u_2) → [Group G] → ℕ → Prop :=
+fun G [Group G] d =>
+  Group.FG G ∧
+    ∀ (S : Set G),
+      S.Finite →
+        ∃ C, 0 < C ∧ ∀ (n : ℕ), (OneSided.wordBall S n).Finite ∧ ↑(OneSided.wordBall S n).ncard ≤ C * (1 + ↑n) ^ d
+OneSided.PolynomialGrowth.virtuallyNilpotent.{u_1} {Γ : Type u_1} [Group Γ] {d : ℕ}
+  (h : OneSided.PolynomialGrowth Γ d) : Group.IsVirtuallyNilpotent Γ
+'OneSided.PolynomialGrowth.virtuallyNilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.growthTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed CheckHolderClassification.lean
+structure OneSided.COneHolder {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [TopologicalSpace H]
+  [TopologicalSpace M] [ChartedSpace H M] (I : ModelWithCorners ℝ W H) (f : M → M) : Prop
+number of parameters: 10
+fields:
+  OneSided.COneHolder.c1 : ContMDiff I I 1 f
+  OneSided.COneHolder.chart : ∀ {a b x : M},
+      x ∈ (extChartAt I a).source →
+        f x ∈ (extChartAt I b).source →
+          BundleHolder.LocalHolder (fderiv ℝ (↑(extChartAt I b) ∘ f ∘ ↑(extChartAt I a).symm)) (↑(extChartAt I a) x)
+constructor:
+  OneSided.COneHolder.mk {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [TopologicalSpace H]
+    [TopologicalSpace M] [ChartedSpace H M] {I : ModelWithCorners ℝ W H} {f : M → M} (c1 : ContMDiff I I 1 f)
+    (chart :
+      ∀ {a b x : M},
+        x ∈ (extChartAt I a).source →
+          f x ∈ (extChartAt I b).source →
+            BundleHolder.LocalHolder (fderiv ℝ (↑(extChartAt I b) ∘ f ∘ ↑(extChartAt I a).symm))
+              (↑(extChartAt I a) x)) :
+    COneHolder I f
+OneSided.AnosovSplitting.theoremA_holder {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : COneHolder I ⇑f)
+  (hi : MDiff ⇑f.symm) [Nontrivial M] (rate : stableSpace.Equation11 ⋯ hi) :
+  Mixing ⇑f ∧ ∃ Δ x r, 0 < r ∧ r < 1 ∧ Nonempty (TorusClassification (⇑f) (Module.finrank ℝ W) Δ r)
+OneSided.AnosovSplitting.theoremA_holder_vectors {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [FiniteDimensional ℝ W] [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M]
+  [ChartedSpace H M] [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : COneHolder I ⇑f)
+  (hi : MDiff ⇑f.symm) [Nontrivial M]
+  (hl :
+    ∀ (x : M) (ε : ℝ),
+      0 < ε →
+        ∃ n,
+          0 < n ∧
+            ∀ u ∈ S x,
+              ∀ v ∈ S x, ‖(mfderiv% (⇑f)^[n] x) u‖ * ‖v‖ ≤ Real.exp (ε * ↑n) * (‖u‖ * ‖(mfderiv% (⇑f)^[n] x) v‖)) :
+  Mixing ⇑f ∧ ∃ Δ x r, 0 < r ∧ r < 1 ∧ Nonempty (TorusClassification (⇑f) (Module.finrank ℝ W) Δ r)
+OneSided.AnosovSplitting.theoremA_unstable_holder {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [FiniteDimensional ℝ W] [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M]
+  [ChartedSpace H M] [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : COneHolder I ⇑f)
+  (hi : MDiff ⇑f.symm) [Nontrivial M] (hu : A.unstableEquation11 ⋯ hi) :
+  Mixing ⇑f ∧
+    ∃ Δ x r C,
+      0 < r ∧
+        r < 1 ∧
+          1 < r⁻¹ ∧
+            (∀ (v : RealCoords (Module.finrank ℝ W)), IntegerPoint (C.lift.symm v) ↔ IntegerPoint v) ∧
+              LiftHyperbolic ↑↑C.lift.symm ∧
+                (∀ (z : ℂ), RealEigenvalue (↑↑C.lift.symm) z → 1 < ‖z‖ → ‖z‖ = r⁻¹) ∧
+                  (∀ (v : RealCoords (Module.finrank ℝ W)), C.toral.symm (modOne v) = modOne (C.lift.symm v)) ∧
+                    (∀ (t : StandardTorus (Module.finrank ℝ W)),
+                        C.model.symm (Orbit.mk C.action t) = Orbit.mk C.action (C.toral.symm t)) ∧
+                      ∀ (x_1 : M), C.conj (f x_1) = C.model.symm (C.conj x_1)
+OneSided.AnosovSplitting.franks_newhouse {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [CompactSpace M] [ConnectedSpace M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : COneHolder I ⇑f)
+  (hi : MDiff ⇑f.symm) (x : M) (hx : Module.finrank ℝ ↥(S x) = 1 ∨ Module.finrank ℝ ↥(U x) = 1) :
+  Mixing ⇑f ∧
+    ∃ H T B,
+      (∀ (y : M), H (f y) = T (H y)) ∧
+        (∀ (v : RealCoords (Module.finrank ℝ W)), T (modOne v) = modOne (((↑B).map ⇑(Int.castRingHom ℝ)).mulVec v)) ∧
+          ∀ (z : ℂ), (Polynomial.map (Int.castRingHom ℂ) (↑B).charpoly).IsRoot z → ‖z‖ ≠ 1
+OneSided.AnosovSplitting.dimension_le_three {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [FiniteDimensional ℝ W] [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M]
+  [ChartedSpace H M] [IsManifold I (↑⊤) M] [CompactSpace M] [ConnectedSpace M]
+  [Bundle.RiemannianBundle fun x => TangentSpace I x] [IsContinuousRiemannianBundle W fun x => TangentSpace I x]
+  {f : M ≃ₜ M} {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : COneHolder I ⇑f)
+  (hi : MDiff ⇑f.symm) [Nontrivial M] (hd : Module.finrank ℝ W ≤ 3) :
+  Mixing ⇑f ∧
+    ∃ H T B,
+      (∀ (y : M), H (f y) = T (H y)) ∧
+        (∀ (v : RealCoords (Module.finrank ℝ W)), T (modOne v) = modOne (((↑B).map ⇑(Int.castRingHom ℝ)).mulVec v)) ∧
+          ∀ (z : ℂ), (Polynomial.map (Int.castRingHom ℂ) (↑B).charpoly).IsRoot z → ‖z‖ ≠ 1
+OneSided.AnosovSplitting.conjugacy_classification {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [FiniteDimensional ℝ W] [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M]
+  [ChartedSpace H M] [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : ContMDiff I I 2 ⇑f)
+  (hi : ContMDiff I I 2 ⇑f.symm) (rate : stableSpace.Equation11 ⋯ ⋯) {W' H' N : Type} [NormedAddCommGroup W']
+  [NormedSpace ℝ W'] [FiniteDimensional ℝ W'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ W' H'} [I'.Boundaryless]
+  [MetricSpace N] [ChartedSpace H' N] [IsManifold I' (↑⊤) N] [Bundle.RiemannianBundle fun x => TangentSpace I' x]
+  [IsContinuousRiemannianBundle W' fun x => TangentSpace I' x] [CompactSpace N] [ConnectedSpace N] {g : N ≃ₜ N}
+  {S' U' : (x : N) → Submodule ℝ (TangentSpace I' x)} (B : AnosovSplitting I' g S' U') (hg : ContMDiff I' I' 2 ⇑g)
+  (hj : ContMDiff I' I' 2 ⇑g.symm) (rate' : stableSpace.Equation11 ⋯ ⋯) : ProductCover.BasedClassification f g
+OneSided.AnosovSplitting.transport_and_product {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [FiniteDimensional ℝ W] [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M]
+  [ChartedSpace H M] [IsManifold I (↑⊤) M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M]
+  [ConnectedSpace M] [IsContMDiffRiemannianBundle I 1 W fun x => TangentSpace I x] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : ContMDiff I I 2 ⇑f)
+  (hi : ContMDiff I I 2 ⇑f.symm) (rate : stableSpace.Equation11 ⋯ ⋯) :
+  ∃ L r,
+    ∃ (p : ProductCover.Continuation L.pair.forward L.pair.backward),
+      0 < r ∧
+        ProductCover.Quantitative L.pair.forward L.pair.backward r ∧
+          (∀ (x : M),
+              Function.Surjective (p.project x) ∧
+                IsCoveringMap (p.project x) ∧
+                  SimplyConnectedSpace (ProductCover.Plane L.pair.forward L.pair.backward x)) ∧
+            (∀ (ε : ℝ),
+                0 < ε →
+                  ∃ K,
+                    0 < K ∧
+                      ∀ {x : M} (β : ↑unitInterval → OrbitLeaf L.pair.backward x),
+                        Continuous β →
+                          β 0 = OrbitLeaf.center L.pair.backward x →
+                            BoundedVariationOn (OrbitLeaf.pt ∘ β) Set.univ →
+                              (Continuous fun v => ((p.horizontal (β v.1)) v.2).pt) ∧
+                                (∀ (z : OrbitLeaf L.pair.forward x), ((p.horizontal (β 0)) z).pt = z.pt) ∧
+                                  (∀ (t : ↑unitInterval),
+                                      ((p.horizontal (β t)) (OrbitLeaf.center L.pair.forward x)).pt = (β t).pt) ∧
+                                    (∀ (z : OrbitLeaf L.pair.forward x),
+                                        ∃ γ,
+                                          Continuous γ ∧
+                                            ∀ (t : ↑unitInterval), (γ t).pt = ((p.horizontal (β t)) z).pt) ∧
+                                      ∀ (t : ↑unitInterval),
+                                        ∀ z ∈ Metric.closedBall (OrbitLeaf.center L.pair.forward x) r,
+                                          dist ((p.horizontal (β t)) z) (OrbitLeaf.center L.pair.forward (β t).pt) ≤
+                                            K * (1 + (eVariationOn (OrbitLeaf.pt ∘ β) Set.univ).toReal) ^ ε) ∧
+              ∃ C q,
+                0 < C ∧
+                  0 < q ∧
+                    ∀ {x : M} (e w : ProductCover.Total p ⋯ x),
+                      dist e w ≤ e.du (e.meet w) + w.ds (e.meet w) ∧
+                        e.du (e.meet w) + w.ds (e.meet w) ≤ C * (1 + dist e w) ^ q
+OneSided.AnosovSplitting.model_ranks {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} {n : ℕ} {Δ : Type} [Group Δ] {r : ℝ}
+  [R : Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [hR : IsContinuousRiemannianBundle W fun x => TangentSpace I x] (A : AnosovSplitting I f S U) (hf : COneHolder I ⇑f)
+  (hi : MDiff ⇑f.symm) (C : TorusClassification (⇑f) n Δ r) (x : M) :
+  Module.finrank ℝ ↥(TorusLine.bounded C.lift) = Module.finrank ℝ ↥(S x) ∧
+    Module.finrank ℝ ↥(TorusLine.bounded C.lift.symm) = Module.finrank ℝ ↥(U x)
+'OneSided.AnosovSplitting.theoremA_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.theoremA_holder_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.theoremA_holder_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.theoremA_holder_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.theoremA_unstable_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.franks_newhouse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.dimension_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.stable_line_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.unstable_line_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.model_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.model_subspaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusClassification.normalizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusClassification.commutes_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusClassification.holonomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusClassification.holonomy_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusClassification.of_translations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.conjugacy_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.transport_and_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed CheckJordan.lean
+'OneSided.Jordan.matrix_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.matrix_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.semiconj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.Spectrum.anosov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.Spectrum.stable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.Spectrum.unstable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.restriction_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.Spectrum.orthonormal_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.Spectrum.actual_Ks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.Spectrum.exact_Ks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.Spectrum.Ks_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.Spectrum.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.Spectrum.diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.Spectrum.actual_equation11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.Spectrum.actual_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.Spectrum.riemannian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.Spectrum.eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.Spectrum.hyperbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.Spectrum.mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.Spectrum.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.example_of_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.example_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.Jordan.cat_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed CheckJordanIntegration.lean
+'_private.CheckJordanIntegration.0.OneSided.Jordan.cat_classified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Passed CheckLocalAddition.lean
+'OneSided.LocalAddition.exists_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LocalAddition.inverse_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LocalAddition.Patch.Good.diffeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LocalAddition.Patch.Good.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LocalAddition.Patch.Good.step_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LocalAddition.Family.Valid.step_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.localCharts_of_frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.AnosovSplitting.localCharts_of_frames {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] {E V : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] [FiniteDimensional ℝ W] [CompactSpace M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] {f : M ≃ₜ M} {S U : (x : M) → Submodule ℝ (TangentSpace I x)}
+  (hf : ContMDiff I I 2 ⇑f) (frames : OneSided.AnosovSplitting.HolderFrames S U E V)
+  (adapt : OneSided.AnosovSplitting.LocalAdaptedFrames S U E V) : OneSided.HasLocalCharts I f S U
+'OneSided.LocalAddition.spatial_holder_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LocalAddition.Patch.Good.step_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LocalAddition.Family.Valid.regularRow_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.localCharts_of_holder_frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneSided.AnosovSplitting.localCharts_of_holder_frames {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] {E V : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] [FiniteDimensional ℝ W] [CompactSpace M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] {f : M ≃ₜ M} {S U : (x : M) → Submodule ℝ (TangentSpace I x)}
+  (hf : OneSided.COneHolder I ⇑f) (frames : OneSided.AnosovSplitting.HolderFrames S U E V)
+  (adapt : OneSided.AnosovSplitting.LocalAdaptedFrames S U E V) : OneSided.HasLocalCharts I f S U
+
+Passed CheckLocalCriterion.lean
+'OneSided.CenteredFamily.transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.transitive_of_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.unstable_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.eventual_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.stable_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.FrameAtlas.Adapted.transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BlockCharts.transitive_of_local_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BlockCharts.transitive_of_riemannian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BlockCharts.transitive_of_stable_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tangent-space proof uses no mixing, closing, scope converse or periodic route.
+
+Passed CheckMalcevRep.lean
+'OAI.CriticalPercolation.nilpotent_subgroup_fg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.nil_torsion_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.nil_cyclic_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.Poly.discrete_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.Tri.polynomial_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.Flow.integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.Coordinates.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.RealLaw.pow_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.RealLaw.log_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.RealLaw.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.Point.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.RealLaw.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.Coordinates.embed_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.Coordinates.embed_discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.discreteRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.malcevCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.Tri.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.Coordinates.embed_cocompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LogCoordinates.GroupChart.extend_lattice_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LogCoordinates.GroupChart.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.RealCompletion.exists_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.RealCompletion.mem_kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.RealCompletion.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.RealCompletion.map_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.RealCompletion.equiv_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.RealCompletion.map_bijective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.RealCompletion.range_map_eq_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.RealCompletion.dim_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.Coordinates.prolong_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.Coordinates.prolong_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.malcevRank_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.malcevRank_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.malcevRank_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.malcevRank_finiteIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.malcevRank_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.Tri.det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.Tri.measurePreserving_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevRep.Coordinates.fundamental' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed CheckManifold.lean
+def OneSided.ManifoldStatement : Prop :=
+∀ {W H M : Type} [inst : NormedAddCommGroup W] [inst_1 : NormedSpace ℝ W] [FiniteDimensional ℝ W]
+  [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [inst_5 : TopologicalSpace M] [T2Space M]
+  [inst_7 : ChartedSpace H M] [inst_8 : IsManifold I (↑⊤) M] [CompactSpace M] [ConnectedSpace M]
+  [inst_11 : Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] (f : Diffeomorph I I M M 2)
+  (S U : (x : M) → Submodule ℝ (TangentSpace I x)),
+  (∀ (x : M), IsCompl (S x) (U x)) →
+    (∀ (x : M), ∀ v ∈ S x, (mfderiv% ⇑f x) v ∈ S (f x)) →
+      (∀ (x : M), ∀ v ∈ U x, (mfderiv% ⇑f x) v ∈ U (f x)) →
+        (∃ C q,
+            0 < C ∧
+              0 < q ∧
+                q < 1 ∧
+                  ∀ (n : ℕ) (x : M),
+                    (∀ v ∈ S x, ‖(mfderiv% (⇑f)^[n] x) v‖ ≤ C * q ^ n * ‖v‖) ∧
+                      ∀ v ∈ U x, ‖v‖ ≤ C * q ^ n * ‖(mfderiv% (⇑f)^[n] x) v‖) →
+          (∀ (x : M), 2 ≤ Module.finrank ℝ ↥(S x)) →
+            Filter.Tendsto
+                (fun n =>
+                  Real.log
+                      (⨆ x,
+                        ‖mfderiv% (⇑f)^[n] x ∘SL (S x).subtypeL‖ *
+                          ‖mfderiv% (⇑f.symm)^[n] ((⇑f)^[n] x) ∘SL (S ((⇑f)^[n] x)).subtypeL‖) /
+                    ↑n)
+                Filter.atTop (nhds 0) →
+              (∀ (O P : Set M), IsOpen O → O.Nonempty → IsOpen P → P.Nonempty → ∃ N, ∀ n ≥ N, ∃ x ∈ O, (⇑f)^[n] x ∈ P) ∧
+                have m := Module.finrank ℝ W;
+                have proj := fun v i => ↑(v i);
+                ∃ Δ x ρ B r T p,
+                  Finite Δ ∧
+                    (∀ (a : Δ) (t : UnitAddTorus (Fin m)), (ρ a) t = t → a = 1) ∧
+                      (∀ (a : Δ), ∃ L, ∀ (v : Fin m → ℝ), (ρ a) (proj v) = proj (L v)) ∧
+                        0 < r ∧
+                          r < 1 ∧
+                            (∀ (z : ℂ),
+                                (Polynomial.map (Int.castRingHom ℂ) (↑B).charpoly).IsRoot z → ‖z‖ = r ∨ 1 < ‖z‖) ∧
+                              (∀ (x : M),
+                                  have χ := Polynomial.map (Int.castRingHom ℂ) (↑B).charpoly;
+                                  (Multiset.filter (fun z => ‖z‖ < 1) χ.roots).card = Module.finrank ℝ ↥(S x) ∧
+                                    (Multiset.filter (fun z => 1 < ‖z‖) χ.roots).card = Module.finrank ℝ ↥(U x)) ∧
+                                (∀ (v : Fin m → ℝ), T (proj v) = proj (((↑B).map ⇑(Int.castRingHom ℝ)).mulVec v)) ∧
+                                  IsCoveringMap p ∧
+                                    Function.Surjective p ∧
+                                      (∀ (x : M), Nat.card { t // p t = x } = Nat.card Δ) ∧
+                                        (∀ (s t : UnitAddTorus (Fin m)), p s = p t ↔ ∃ a, (ρ a) t = s) ∧
+                                          ∀ (t : UnitAddTorus (Fin m)), p (T t) = f (p t)
+OneSided.manifoldTheorem : OneSided.ManifoldStatement
+OneSided.AnosovSplitting.direct_Ks {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ W H} [MetricSpace M] [ChartedSpace H M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  {f : M ≃ₜ M} {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : OneSided.AnosovSplitting I f S U) (hf : MDiff ⇑f)
+  (hi : MDiff ⇑f.symm) (n : ℕ) :
+  A.Ks hf hi n =
+    ⨆ x, ‖mfderiv% (⇑f)^[n] x ∘SL (S x).subtypeL‖ * ‖mfderiv% (⇑f.symm)^[n] ((⇑f)^[n] x) ∘SL (S ((⇑f)^[n] x)).subtypeL‖
+'OneSided.AnosovSplitting.backwardNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.direct_equation11_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.manifoldTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed CheckProductCover.lean
+'OneSided.ProductCover.Tests.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.quantitative_of_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.Continuation.covering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.planeSimplyConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.Continuation.polynomial_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.Continuation.polynomial_global_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSided.ProductCover.Total.polynomial_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.Total.deck_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.Total.bounded_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.HasQuantitativePower.deck_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.universalProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.polynomialCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.polynomialCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.HasPolynomialCover.any_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.quantitativePower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.quantitativePower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.Total.stable_almost_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.Total.lift_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.Total.tracking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.SpectrumBridge.source_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.Total.global_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.HasQuantitativePower.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.HasQuantitativePower.fixed_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.HasQuantitativePower.no_periodic_class' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSided.ProductCover.HasQuantitativePower.torsion_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.HasQuantitativePower.shadow_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.HasQuantitativePower.fundamental_torsion_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSided.ProductCover.HasQuantitativePower.conjugacy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.basedDeck_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.HasQuantitativePower.fundamental_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.HasQuantitativePower.outer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.HasQuantitativePower.realize_fundamental' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSided.ProductCover.HasQuantitativePower.realize_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.based_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.based_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed CheckRiemannianMixing.lean
+'OneSided.CenteredFamily.mixing_of_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.mixing_of_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.mixing_of_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.all_large_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.mixing_of_unstable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.mixing_of_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.stableSpace.exponent_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.consequences_of_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed CheckRootCount.lean
+'OneSided.RootCount.eigenform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.RootCount.contracting_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.RootCount.expanding_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.RootCount.factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.RootCount.count_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusClassification.charpoly_of_toral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.model_root_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed CheckSpectrumBridge.lean
+'OneSided.SpectrumBridge.LogChart.jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.SpectrumBridge.LogChart.right_haar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.SpectrumBridge.LogChart.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.SpectrumBridge.LiftedLeaf.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.SpectrumBridge.LiftedLeaf.equal_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BlockCharts.RegularCharts.one_circle_of_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.one_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.SpectrumBridge.Dominance.fully_colored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.SpectrumBridge.simplex.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.SpectrumBridge.finrank_eq_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.stable_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.one_circle_of_conjugacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.one_circle_of_conjugacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.SpectrumBridge.no_fixed_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AffineLift.unique_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.classification_of_nilpotent_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.classification_of_nilpotent_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.SpectrumBridge.linear_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.SpectrumBridge.bounded_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.SpectrumBridge.hyperbolic_dynamics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.SpectrumBridge.affine_expansive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.SpectrumBridge.source_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.SpectrumBridge.automatic_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.HasQuantitativePower.automatic_hyperbolic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSided.MalcevLattice.finite_torsion_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.HasQuantitativePower.lattice_torsion_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSided.ProductCover.HasQuantitativePower.affine_of_lattice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSided.SpectrumBridge.Integer.free_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.SpectrumBridge.Integer.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ProductCover.HasQuantitativePower.virtually_abelian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSided.AnosovSplitting.classification_of_virtually_abelian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OneSided.CenteredFamily.classification_of_virtually_abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.classification_of_virtual_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusClassification.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusClassification.fundamental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.torus_iff_virtually_abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed CheckTheoremA.lean
+OneSided.AnosovSplitting.theoremA {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : ContMDiff I I 2 ⇑f)
+  (hi : ContMDiff I I 2 ⇑f.symm) (dimS : ∀ (x : M), 2 ≤ Module.finrank ℝ ↥(S x)) (rate : stableSpace.Equation11 ⋯ ⋯) :
+  Mixing ⇑f ∧ ∃ Δ x r, 0 < r ∧ r < 1 ∧ Nonempty (TorusClassification (⇑f) (Module.finrank ℝ W) Δ r)
+OneSided.AnosovSplitting.theoremA_explicit {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [FiniteDimensional ℝ W] [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M]
+  [ChartedSpace H M] [IsManifold I ∞ M] [RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : ContMDiff I I 2 ⇑f)
+  (hi : ContMDiff I I 2 ⇑f.symm) (dimS : ∀ (x : M), 2 ≤ Module.finrank ℝ ↥(S x))
+  (rate :
+    Tendsto
+      (fun n =>
+        Real.log
+            (⨆ x,
+              have L := A.stableRestriction ⋯ ⋯ n x;
+              ‖↑L‖ * ‖↑L.symm‖) /
+          ↑n)
+      atTop (𝓝 0)) :
+  (∀ (O P : Set M), IsOpen O → O.Nonempty → IsOpen P → P.Nonempty → ∀ᶠ (n : ℕ) in atTop, ∃ x ∈ O, (⇑f)^[n] x ∈ P) ∧
+    have n := Module.finrank ℝ W;
+    ∃ Δ x ρ B r T g h q,
+      Finite Δ ∧
+        (∀ (a : Δ) (t : StandardTorus n), (ρ a) t = t → a = 1) ∧
+          (∀ (a : Δ), ∃ L, ∀ (v : RealCoords n), (ρ a) (modOne v) = modOne (L v)) ∧
+            0 < r ∧
+              r < 1 ∧
+                (∀ (z : ℂ), (Polynomial.map (Int.castRingHom ℂ) (↑B).charpoly).IsRoot z → ‖z‖ = r ∨ 1 < ‖z‖) ∧
+                  (∀ (v : RealCoords n), T (modOne v) = modOne ((↑B).map ⇑(Int.castRingHom ℝ) *ᵥ v)) ∧
+                    (∀ (t : StandardTorus n), g (Orbit.mk ρ t) = Orbit.mk ρ (T t)) ∧
+                      (∀ (x_1 : M), h (f x_1) = g (h x_1)) ∧
+                        IsCoveringMap q ∧
+                          Surjective q ∧
+                            (∀ (x : M), Nat.card { t // q t = x } = Nat.card Δ) ∧
+                              (∀ (t : StandardTorus n), h (q t) = Orbit.mk ρ t) ∧
+                                ∀ (t : StandardTorus n), q (T t) = f (q t)
+OneSided.AnosovSplitting.theoremA_unstable {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [FiniteDimensional ℝ W] [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M]
+  [ChartedSpace H M] [IsManifold I ∞ M] [RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : ContMDiff I I 2 ⇑f)
+  (hi : ContMDiff I I 2 ⇑f.symm) (dimU : ∀ (x : M), 2 ≤ Module.finrank ℝ ↥(U x)) (hu : A.unstableEquation11 ⋯ ⋯) :
+  Mixing ⇑f ∧
+    ∃ Δ x r C,
+      0 < r ∧
+        r < 1 ∧
+          1 < r⁻¹ ∧
+            (∀ (v : RealCoords (Module.finrank ℝ W)), IntegerPoint (C.lift.symm v) ↔ IntegerPoint v) ∧
+              LiftHyperbolic ↑↑C.lift.symm ∧
+                (∀ (z : ℂ), RealEigenvalue (↑↑C.lift.symm) z → 1 < ‖z‖ → ‖z‖ = r⁻¹) ∧
+                  (∀ (v : RealCoords (Module.finrank ℝ W)), C.toral.symm (modOne v) = modOne (C.lift.symm v)) ∧
+                    (∀ (t : StandardTorus (Module.finrank ℝ W)),
+                        C.model.symm (Orbit.mk C.action t) = Orbit.mk C.action (C.toral.symm t)) ∧
+                      ∀ (x_1 : M), C.conj (f x_1) = C.model.symm (C.conj x_1)
+OneSided.AnosovSplitting.theoremA_of_liminf {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [FiniteDimensional ℝ W] [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M]
+  [ChartedSpace H M] [IsManifold I ∞ M] [RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : ContMDiff I I 2 ⇑f)
+  (hi : ContMDiff I I 2 ⇑f.symm) (dimS : ∀ (x : M), 2 ≤ Module.finrank ℝ ↥(S x))
+  (hl : ∀ (x : M), liminf (fun n => Real.log (FiberCocycle.condition (A.stableRestriction ⋯ ⋯ n x)) / ↑n) atTop = 0) :
+  Mixing ⇑f ∧ ∃ Δ x r, 0 < r ∧ r < 1 ∧ Nonempty (TorusClassification (⇑f) (Module.finrank ℝ W) Δ r)
+OneSided.AnosovSplitting.fundamental_lattice {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [FiniteDimensional ℝ W] [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M]
+  [ChartedSpace H M] [IsManifold I ∞ M] [RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : ContMDiff I I 2 ⇑f)
+  (hi : ContMDiff I I 2 ⇑f.symm) (dimS : ∀ (x : M), 2 ≤ Module.finrank ℝ ↥(S x)) (rate : stableSpace.Equation11 ⋯ ⋯)
+  (x : M) :
+  ∃ B, B.Normal ∧ B.FiniteIndex ∧ IsMulCommutative ↥B ∧ Nonempty (↥B ≃* Multiplicative (Fin (Module.finrank ℝ W) → ℤ))
+structure OneSided.AnosovSplitting {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [TopologicalSpace H]
+  [MetricSpace M] [ChartedSpace H M] (I : ModelWithCorners ℝ W H) [RiemannianBundle fun x => TangentSpace I x]
+  (f : M ≃ₜ M) (S U : (x : M) → Submodule ℝ (TangentSpace I x)) : Prop
+number of parameters: 13
+fields:
+  OneSided.AnosovSplitting.split : ∀ (x : M), IsCompl (S x) (U x)
+  OneSided.AnosovSplitting.stable : ∀ (x : M), ∀ v ∈ S x, (mfderiv% ⇑f x) v ∈ S (f x)
+  OneSided.AnosovSplitting.unstable : ∀ (x : M), ∀ v ∈ U x, (mfderiv% ⇑f x) v ∈ U (f x)
+  OneSided.AnosovSplitting.bounds : ∃ C q,
+      0 < C ∧
+        0 < q ∧
+          q < 1 ∧
+            ∀ (n : ℕ) (x : M),
+              (∀ v ∈ S x, ‖(mfderiv% (⇑f)^[n] x) v‖ ≤ C * q ^ n * ‖v‖) ∧
+                ∀ v ∈ U x, ‖v‖ ≤ C * q ^ n * ‖(mfderiv% (⇑f)^[n] x) v‖
+constructor:
+  OneSided.AnosovSplitting.mk {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [TopologicalSpace H]
+    [MetricSpace M] [ChartedSpace H M] {I : ModelWithCorners ℝ W H} [RiemannianBundle fun x => TangentSpace I x]
+    {f : M ≃ₜ M} {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (split : ∀ (x : M), IsCompl (S x) (U x))
+    (stable : ∀ (x : M), ∀ v ∈ S x, (mfderiv% ⇑f x) v ∈ S (f x))
+    (unstable : ∀ (x : M), ∀ v ∈ U x, (mfderiv% ⇑f x) v ∈ U (f x))
+    (bounds :
+      ∃ C q,
+        0 < C ∧
+          0 < q ∧
+            q < 1 ∧
+              ∀ (n : ℕ) (x : M),
+                (∀ v ∈ S x, ‖(mfderiv% (⇑f)^[n] x) v‖ ≤ C * q ^ n * ‖v‖) ∧
+                  ∀ v ∈ U x, ‖v‖ ≤ C * q ^ n * ‖(mfderiv% (⇑f)^[n] x) v‖) :
+    AnosovSplitting I f S U
+def OneSided.stableSpace.Equation11 : {W H M : Type} →
+  [inst : NormedAddCommGroup W] →
+    [inst_1 : NormedSpace ℝ W] →
+      [inst_2 : TopologicalSpace H] →
+        {I : ModelWithCorners ℝ W H} →
+          [inst_3 : MetricSpace M] →
+            [inst_4 : ChartedSpace H M] →
+              [RiemannianBundle fun x => TangentSpace I x] → {f : M ≃ₜ M} → MDiff ⇑f → MDiff ⇑f.symm → Prop :=
+fun {W H M} [NormedAddCommGroup W] [NormedSpace ℝ W] [TopologicalSpace H] {I} [MetricSpace M] [ChartedSpace H M]
+    [RiemannianBundle fun x => TangentSpace I x] {f} hf hi =>
+  Tendsto (fun n => Real.log (stableSpace.Ks hf hi n) / ↑n) atTop (𝓝 0)
+structure OneSided.TorusClassification.{u_1, u_3} {X : Type u_1} [TopologicalSpace X] (f : X → X) (n : ℕ) (H : Type u_3)
+  [Group H] (r : ℝ) : Type (max u_1 u_3)
+number of parameters: 7
+fields:
+  OneSided.TorusClassification.finite : Finite H
+  OneSided.TorusClassification.action : H →* StandardTorus n ≃ₜ StandardTorus n
+  OneSided.TorusClassification.free : ∀ (g : H) (t : StandardTorus n), (self.action g) t = t → g = 1
+  OneSided.TorusClassification.affine : ∀ (g : H), ∃ a, ∀ (x : RealCoords n), (self.action g) (modOne x) = modOne (a x)
+  OneSided.TorusClassification.covering : IsCoveringMap (Orbit.mk self.action)
+  OneSided.TorusClassification.lift : RealCoords n ≃L[ℝ] RealCoords n
+  OneSided.TorusClassification.integral : ∀ (x : RealCoords n), IntegerPoint (self.lift x) ↔ IntegerPoint x
+  OneSided.TorusClassification.hyperbolic : LiftHyperbolic ↑↑self.lift
+  OneSided.TorusClassification.stable : ∀ (z : ℂ), RealEigenvalue (↑↑self.lift) z → ‖z‖ < 1 → ‖z‖ = r
+  OneSided.TorusClassification.toral : StandardTorus n ≃ₜ StandardTorus n
+  OneSided.TorusClassification.linear_lift : ∀ (x : RealCoords n), self.toral (modOne x) = modOne (self.lift x)
+  OneSided.TorusClassification.model : Orbit.Space self.action ≃ₜ Orbit.Space self.action
+  OneSided.TorusClassification.descends : ∀ (t : StandardTorus n),
+      self.model (Orbit.mk self.action t) = Orbit.mk self.action (self.toral t)
+  OneSided.TorusClassification.conj : X ≃ₜ Orbit.Space self.action
+  OneSided.TorusClassification.conjugacy : ∀ (x : X), self.conj (f x) = self.model (self.conj x)
+constructor:
+  OneSided.TorusClassification.mk.{u_1, u_3} {X : Type u_1} [TopologicalSpace X] {f : X → X} {n : ℕ} {H : Type u_3}
+    [Group H] {r : ℝ} (finite : Finite H) (action : H →* StandardTorus n ≃ₜ StandardTorus n)
+    (free : ∀ (g : H) (t : StandardTorus n), (action g) t = t → g = 1)
+    (affine : ∀ (g : H), ∃ a, ∀ (x : RealCoords n), (action g) (modOne x) = modOne (a x))
+    (covering : IsCoveringMap (Orbit.mk action)) (lift : RealCoords n ≃L[ℝ] RealCoords n)
+    (integral : ∀ (x : RealCoords n), IntegerPoint (lift x) ↔ IntegerPoint x) (hyperbolic : LiftHyperbolic ↑↑lift)
+    (stable : ∀ (z : ℂ), RealEigenvalue (↑↑lift) z → ‖z‖ < 1 → ‖z‖ = r) (toral : StandardTorus n ≃ₜ StandardTorus n)
+    (linear_lift : ∀ (x : RealCoords n), toral (modOne x) = modOne (lift x))
+    (model : Orbit.Space action ≃ₜ Orbit.Space action)
+    (descends : ∀ (t : StandardTorus n), model (Orbit.mk action t) = Orbit.mk action (toral t))
+    (conj : X ≃ₜ Orbit.Space action) (conjugacy : ∀ (x : X), conj (f x) = model (conj x)) : TorusClassification f n H r
+'_private.CheckTheoremA.0.manuscriptStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.theoremA_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.theoremA_unstable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.theoremA_of_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.fundamental_virtually_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.fundamental_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.classification_stable_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.equation11_iff_pointwise_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.equation11_iff_local_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.stable_dynamics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.TorusClassification.integer_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.BundleMetric.equation11_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.growthTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.discreteRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.malcevCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed CheckTransitivity.lean
+OneSided.transitive_of_zero_rate {M : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M} {N : ℕ}
+  {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (C : Cocycle (⇑f) E)
+  (leaves : LeafGeometry (power f N) (Module.finrank ℝ E) fun j => C.envelope (N * j)) (h : C.Equation11) :
+  Transitive ⇑f
+OneSided.transitive_of_pointwise_zero {M : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {N : ℕ} {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (C : Cocycle (⇑f) E) [Nontrivial E]
+  (leaves : LeafGeometry (power f N) (Module.finrank ℝ E) fun j => C.envelope (N * j))
+  (h : ∀ (x : M), Tendsto (fun n => C.logDist n x / ↑n) atTop (𝓝 0)) : Transitive ⇑f
+OneSided.transitive_of_zero_step {M : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M} {N : ℕ}
+  {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (C : Cocycle (⇑f) E) [Nontrivial E]
+  (leaves : LeafGeometry (power f N) (Module.finrank ℝ E) fun j => C.envelope (N * j))
+  (h : ∀ (x : M), Real.log (distortion (C.step x)) = 0) : Transitive ⇑f
+OneSided.transitive_of_intrinsic_zero_rate {M : Type} [MetricSpace M] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {N d : ℕ} {V : M → Type} [(x : M) → NormedAddCommGroup (V x)] [(x : M) → NormedSpace ℝ (V x)]
+  (C : FiberCocycle (⇑f) V) (leaves : LeafGeometry (power f N) d fun j => C.envelope (N * j)) (h : C.Equation11) :
+  Transitive ⇑f
+'OneSided.OrbitBrackets.transitive_or_repeller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_zero_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_pointwise_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_zero_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.transitive_of_intrinsic_zero_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transitivity import check passed. No Spectral, Mixing, periodic route, PaperLib or TauCeti.
+
+Passed CheckUnstableImmersion.lean
+OneSided.AnosovSplitting.immersed_holonomies {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [FiniteDimensional ℝ W] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} [ConnectedSpace M] [Nontrivial M]
+  [IsContMDiffRiemannianBundle I 1 W fun x => TangentSpace I x] (A : AnosovSplitting I f S U) (hf : COneHolder I ⇑f)
+  (hi : MDiff ⇑f.symm) (rate : stableSpace.Equation11 ⋯ hi) (p : M) : UnstableRegular.ImmersedLeaves I f S ↥(S p)
+OneSided.UnstableRegular.ImmersedLeaves {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [TopologicalSpace H]
+  [MetricSpace M] [CompactSpace M] [ChartedSpace H M] (I : ModelWithCorners ℝ W H)
+  [Bundle.RiemannianBundle fun x => TangentSpace I x] (f : M ≃ₜ M) (S : (x : M) → Submodule ℝ (TangentSpace I x))
+  (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] : Prop
+OneSided.UnstableRegular.Immersed {M E : Type} [MetricSpace M] [CompactSpace M] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [MeasurableSpace E] {f : M ≃ₜ M} {N : ℕ} {C : Cocycle (⇑f) E} {A : PathAtlas (power f N)}
+  {D : LeafDifferential A C} {W H : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [TopologicalSpace H]
+  [ChartedSpace H M] (I : ModelWithCorners ℝ W H) [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  (S : (x : M) → Submodule ℝ (TangentSpace I x)) (K : TangentAtlas D) : Prop
+OneSided.UnstableRegular.Immersed.derivative {M E : Type} [MetricSpace M] [CompactSpace M] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [MeasurableSpace E] {f : M ≃ₜ M} {N : ℕ} {C : Cocycle (⇑f) E} {A : PathAtlas (power f N)}
+  {D : LeafDifferential A C} {K : TangentAtlas D} {W H : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [ChartedSpace H M]
+  [Bundle.RiemannianBundle fun x => TangentSpace I x] {S : (x : M) → Submodule ℝ (TangentSpace I x)}
+  (h : UnstableRegular.Immersed I S K) {x : M} (z : OrbitLeaf A x) {t : E} (ht : t ∈ (K.chart x z).source) :
+  ∃ e, ∀ (v : E), (mfderiv% (UnstableRegular.plaque K z) t) v = ↑(e v)
+OneSided.UnstableRegular.RegularBrackets {M E : Type} [MetricSpace M] [CompactSpace M] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] {f : M ≃ₜ M} {N : ℕ} {C : Cocycle (⇑f) E}
+  {A : PathAtlas (power f N)} {U : PathAtlas (power f N).symm} {D : LeafDifferential A C} (K : TangentAtlas D)
+  (B : LocalRectangle A U) : Prop
+OneSided.UnstableRegular.RegularGerm {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  (H : E → E) (ε : ℝ) : Prop
+'OneSided.UnstableRegular.centered_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.UnstableRegular.plaque_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.UnstableRegular.Immersed.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.UnstableRegular.immersed_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.immersed_holonomies' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed CheckUnstableRegular.lean
+OneSided.AnosovSplitting.local_regularity_lemma {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [FiniteDimensional ℝ W] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : ContMDiff I I 2 ⇑f)
+  (hi : ContMDiff I I 2 ⇑f.symm) [IsRiemannianManifold I M]
+  [IsContMDiffRiemannianBundle I 1 W fun x => TangentSpace I x] (dimS : ∀ (x : M), 2 ≤ Module.finrank ℝ ↥(S x))
+  (rate : stableSpace.Equation11 ⋯ ⋯) (p : M) :
+  UnstableRegular.HasTrivialization U p ∧ UnstableRegular.HasFrame U p ∧ UnstableRegular.RegularLeaves f ↥(S p)
+OneSided.UnstableRegular.HasTrivialization {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ W H} [MetricSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M]
+  (U : (x : M) → Submodule ℝ (TangentSpace I x)) (p : M) : Prop
+OneSided.UnstableRegular.HasFrame {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ W H} [MetricSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M]
+  [Bundle.RiemannianBundle fun x => TangentSpace I x] (U : (x : M) → Submodule ℝ (TangentSpace I x)) (p : M) : Prop
+OneSided.UnstableRegular.RegularLeaves {M : Type} [MetricSpace M] [CompactSpace M] (f : M ≃ₜ M) (E : Type)
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] : Prop
+OneSided.UnstableRegular.RegularBrackets {M E : Type} [MetricSpace M] [CompactSpace M] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] {f : M ≃ₜ M} {N : ℕ} {C : Cocycle (⇑f) E}
+  {A : PathAtlas (power f N)} {U : PathAtlas (power f N).symm} {D : LeafDifferential A C} (K : TangentAtlas D)
+  (B : LocalRectangle A U) : Prop
+OneSided.UnstableRegular.RegularGerm {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  (H : E → E) (ε : ℝ) : Prop
+OneSided.AnosovSplitting.unstable_local_frame {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M] [ChartedSpace H M]
+  [IsManifold I (↑⊤) M] [FiniteDimensional ℝ W] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [CompactSpace M] [ConnectedSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : AnosovSplitting I f S U) (hf : ContMDiff I I 2 ⇑f)
+  (hi : ContMDiff I I 2 ⇑f.symm) (rate : stableSpace.Equation11 ⋯ ⋯) (p : M) : UnstableRegular.HasFrame U p
+OneSided.AnosovSplitting.regular_holonomies {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ W H} [I.Boundaryless] [MetricSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M]
+  [FiniteDimensional ℝ W] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] [IsRiemannianManifold I M] [CompactSpace M] {f : M ≃ₜ M}
+  {S U : (x : M) → Submodule ℝ (TangentSpace I x)} [ConnectedSpace M] [Nontrivial M]
+  [IsContMDiffRiemannianBundle I 1 W fun x => TangentSpace I x] (A : AnosovSplitting I f S U) (hf : COneHolder I ⇑f)
+  (hi : MDiff ⇑f.symm) (rate : stableSpace.Equation11 ⋯ hi) (p : M) : UnstableRegular.RegularLeaves f ↥(S p)
+'OneSided.AnosovSplitting.unstable_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.unstable_trivialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.unstable_local_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.stable_local_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.regular_holonomies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.local_regularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.local_regularity_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.local_regularity_of_stable_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.local_regularity_of_unstable_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed CheckVectorModel.lean
+'OneSided.VectorLog.of_isLieAbelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.VectorLog.isZLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.VectorLog.exists_standard_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.VectorLog.exists_torus_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.unstable_contraction_of_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.abelian_model_of_eq11_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LogCoordinates.dyadic_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LogCoordinates.GroupChart.jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LogCoordinates.GroupChart.toExponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LogCoordinates.GroupChart.lie_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ExponentialChart.mul_mod_derived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ExponentialChart.complexLinear_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.complexLieInclusion_realForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.ExponentialChart.stable_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.classification_of_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.classification_of_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AffineDeck.metric_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AffineDeck.metric_deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AffineDeck.metric_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AffineDeck.orbitNet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.classification_of_infranil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.CenteredFamily.classification_of_infranil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LogCoordinates.GroupChart.linearCosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LogCoordinates.GroupChart.rooted_normalizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LogCoordinates.GroupChart.hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LogCoordinates.GroupChart.discrete_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LogCoordinates.GroupChart.log_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LogCoordinates.GroupChart.extend_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.LogCoordinates.GroupChart.extensions_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevLattice.of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevLattice.characteristic_of_virtual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevLattice.exact_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevLattice.affine_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.MalcevLattice.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed Shear.lean
+'Shear.equation11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shear.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]

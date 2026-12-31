@@ -1,6 +1,11 @@
 name = "oneSidedTransitivity"
-version = "0.2.0"
+version = "0.3.0"
 defaultTargets = ["OneSided"]
+
+[[require]]
+name = "gromov"
+git = "https://github.com/Aaron1011/gromov.git"
+rev = "8db79f13cf211b570e3116301d91379fbc01cf3e"
 
 [[require]]
 name = "mathlib"
@@ -22,4 +27,9 @@ srcDir = "Vendor"
 
 [[lean_lib]]
 name = "PaperLib"
+srcDir = "Vendor"
+
+
+[[lean_lib]]
+name = "OAI"
 srcDir = "Vendor"

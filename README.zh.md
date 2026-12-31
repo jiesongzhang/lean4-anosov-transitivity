@@ -1,10 +1,37 @@
-# 单侧次指数畸变、Anosov 混合性与分类
+# 单侧次指数畸变与 Anosov 拓扑分类
 
-[English](README.md) · [分块坐标测试](CheckBlockCharts.lean) · [传递性测试](CheckTransitivity.lean) · [直接混合性测试](CheckDirectMixing.lean) · [外部定理与源码清单](SOURCES.md) · [公理审计](Audit.lean) · [构建记录](verification.txt)
+[English](README.md) · [主定理](OneSided/ClosedClassification.lean) · [独立陈述](CheckTheoremA.lean) · [证明路线](ProofMap.zh.md) · [外部来源](SOURCES.md) · [验证记录](verification.txt)
 
-本项目是 [JZM:2612.0003v1](https://jiesongzhang.github.io/jzm/2612.0003v1/) 的 **Lean 4 部分形式化**。从正文的单侧次指数畸变条件 (1.1) 和某个正次迭代的叶几何输入出发，Lean 证明了拓扑混合性，无需循环分解或周期逼近。另在明确的几何和分析假设下证明了多项式整体乘积估计和模型李代数的交换性。**尚未从光滑 Anosov 定义出发完整证明定理 A。**
+本项目用 Lean 4 证明了 [JZM:2612.0003v1](https://jiesongzhang.github.io/jzm/2612.0003v1/) 的定理 A。入口是 `OneSided.AnosovSplitting.theoremA`。结论同时给出原映射 $f$ 的拓扑混合、同维环面的有限自由仿射商、拓扑共轭和稳定特征值等模。
 
-## 畸变条件与已证明的条件性结论
+[ManifoldStatement.lean](OneSided/ManifoldStatement.lean) 只导入 Mathlib。它直接用微分同胚和两个环境导数写出定理 A，无需给底空间选择距离。[ManifoldClassification.lean](OneSided/ManifoldClassification.lean) 证明这个版本，同时给出轨道纤维和同一矩阵的收缩及扩张根数，按代数重数计。见[独立检查](CheckManifold.lean)和[根数检查](CheckRootCount.lean)。
+
+**独立核对建议先看 [CheckTheoremA.lean](CheckTheoremA.lean) 的 `manuscriptStatement`。** 它逐项列出切空间分解、导数不变性、收缩与扩张的量词、式 (1.1)、整数矩阵的特征多项式、商空间、有限覆盖和共轭方程。旧版的三个额外前提保留在 [theoremA_of_inputs](OneSided/StatementA.lean)，以便复查各步骤。主定理已经给出这三项的证明。
+
+| 原有前提 | 证明入口 |
+|---|---|
+| 适配图册及局部正则性 | [公共局部对数](OneSided/LocalAddition.lean)、[Hölder 标架](OneSided/BundleHolder.lean)、[辅助度量](OneSided/BundleMetric.lean) |
+| 多项式增长推出虚幂零 | [字球比较](OneSided/GromovGrowth.lean) 接入 [Aaron Hill 的 Gromov 证明](compat/README.md) |
+| 有限生成幂零群的有限核离散表示 | [挠群有限性](OneSided/NilTorsion.lean)、[中心循环商](OneSided/NilCyclic.lean)、[多项式坐标](OneSided/MalcevRep.lean) |
+
+主定理假设在有限维、紧、连通、无边界的光滑流形上，给定相容的距离与连续黎曼度量，$f$ 和逆映射均为 $C^2$，存在 Anosov 分解，稳定秩至少为二，且满足下方的式 (1.1)。形式化采用 Lean 的 `Type` 宇宙。分解只含互补、两个方向的不变性及一致双曲估计。
+
+[CheckClassical.lean](CheckClassical.lean) 采用稳定向前、不稳定向后收缩的双曲估计，只在一点要求稳定秩至少为二。结论同时给出任意有限生成集下的字球精确增长次数与时间一的分类。
+
+### 从哪里复核关键结论
+
+* [展开的分类结论](OneSided/ExplicitClassification.lean) 给出 $m=\dim M$ 和 $B\in GL(m,\mathbb Z)$，并直接使用这个矩阵的特征多项式刻画谱。所有根的模等于同一个 $r\in(0,1)$ 或大于一。
+* [有限覆盖](OneSided/TorusProjection.lean) 计算各纤维基数。[正规化](OneSided/TorusNormalizer.lean)和[线性部分](OneSided/TorusHolonomy.lean)给出有限作用的整可逆线性部及其与某个正迭代的交换关系。若作用全为平移，可以[更换格子](OneSided/TranslationQuotient.lean)消去有限商。
+* [不稳定方向](OneSided/UnstableRestriction.lean)直接使用 $Df^n|_{E^u}$。入口 `theoremA_unstable` 给出原映射的正向共轭及公共扩张模。
+* [混合、最小周期与基本群增长](OneSided/ContinuousDynamics.lean)独立于 Gromov 定理。另有[两个系统的带标记分类](OneSided/MarkedClassification.lean)。
+* [几何估计](OneSided/ManuscriptGeometry.lean)在同一万有覆盖上得到路径输运与两条叶方向的多项式估计。[Jordan 例子](CheckJordanIntegration.lean)把主定理用于一个稳定畸变无界的四维环面自同构。
+* [较低正则性](OneSided/HolderClassification.lean)允许正向一阶导数局部 Hölder 连续。每个点和每个精度只需找到一个好长度。
+* [余维一](OneSided/FranksNewhouse.lean)或非平凡、维数至多三时，直接得到标准环面上的双曲整矩阵，无需畸变条件。
+* [精确增长次数](OneSided/ExactDegree.lean)给出基本群在任意有限生成集下的字球增长次数，恰为流形维数。
+
+形式化有若干步骤另取证明。论文中间命题的对应范围见[证明路线](ProofMap.zh.md)。
+
+## 畸变条件
 
 设 $f$ 是紧连通度量空间上的同胚，$A$ 为可逆实线性余循环，各时刻的畸变函数连续。目标应用取 $A_n(x)=Df_x^n|_{E^s_x}$，假设
 
@@ -14,6 +41,23 @@ K_s(n)=\sup_{x\in M}\bigl(\lVert A_n(x)\rVert\,\lVert A_n(x)^{-1}\rVert\bigr),
 $$
 
 两项范数取自同一条长度恰为 $n$ 的轨道段。另一方向不加指数条件。
+
+### 从切空间出发的主定理
+
+只看传递性，可读 [CheckLocalCriterion.lean](CheckLocalCriterion.lean)。它单独检查证明没有导入混合性、闭合引理、周期指数判据或 `Scope` 中的反向蕴含。更强结论的完整量词在 [CheckRiemannianMixing.lean](CheckRiemannianMixing.lean)。
+
+* [AnosovSplitting](OneSided/AnosovSplitting.lean) 给出切空间上的互补不变分解 $S_x\oplus U_x$，稳定方向正向收缩和不稳定方向反向收缩的上界均可取 $Cq^n$。Lean 证明 $S_x$ 恰好由满足 $\lVert Df_x^n v\rVert\to0$ 的向量组成，并通过[反转时间](OneSided/ReverseSplitting.lean)刻画 $U_x$。
+* [StableRestriction](OneSided/StableRestriction.lean) 在实际稳定子空间之间定义导数的限制及其逆。两者的算子范数之积记为 $K_s(n,x)$。[StablePowers](OneSided/StablePowers.lean) 证明 $N>0$ 时 $K_s(f^N,n)=K_s(f,Nn)$。对紧流形上的 $C^1$ 微分同胚，最大畸变的[对数增长率存在](OneSided/StableLimit.lean)，这一结论可先于双曲分解证明。
+* [CenteredFamily.transitive](OneSided/CenteredTransitivity.lean) 从分解、适配图册的局部条件和式 (1.1) 得到传递性。[CenteredFamily.mixing_of_projection](OneSided/SmoothCriterion.lean) 使用沿 $U$ 投向 $S$ 的局部 Hölder 矩阵和固定坐标内的 $C^1$ 对数映射公式。如果某一点的 $S_x$ 是一维，`mixing_of_line` 无需任何畸变假设。
+* [CenteredFamily.mixing_of_lengths](OneSided/SmoothCriterion.lean) 只要求对每个 $x$、每个 $\varepsilon>0$ 能选到一个正整数 $n$，使所有 $u,v\in S_x$ 满足 $\lVert Df_x^n u\rVert\lVert v\rVert\le e^{\varepsilon n}\lVert u\rVert\lVert Df_x^n v\rVert$。也可以用 $n^{-1}\log K_s(n,x)$ 的[逐点下极限](OneSided/AnosovMixing.lean)为零。若混合性失败，则存在**同一个** $x$ 和 $\varepsilon>0$，使**每个**正整数 $n$ 都满足 $\log K_s(n,x)\ge\varepsilon n$。
+* [CenteredFamily.consequences_of_liminf](OneSided/PointwiseCriterion.lean) 在非平凡空间上，从逐点下极限为零及上述图册和对数的局部条件，同时推出式 (1.1)、混合性和最小周期结论。[局部 Hölder 标架](OneSided/HolderFrames.lean)的正向矩阵经求逆即可给出同指数的稳定投影估计，无需另给逆矩阵的一致界。
+* [周期点结论](OneSided/LocalMixing.lean) 在非平凡空间上给出更精确的量词。对任一非空开集 $O$，存在 $N(O)$，使每个 $n\ge N(O)$ 都是 $O$ 内某一点对原映射的**最小周期**。
+
+### 主定理如何构造叶上的数据
+
+[紧标架族](OneSided/FrameSelection.lean) 允许不连续地选取标架。[水平标架旋转](OneSided/RotatedCriterion.lean) 保持每一时刻的畸变，并使所需坐标可测。[GraphCriterion](OneSided/GraphCriterion.lean) 对反证中假设存在的真排斥子构造滑移数据。这里用到[滑移的严格导数](OneSided/HolonomyDerivative.lean)、[叶上 Hausdorff 面积](OneSided/HausdorffArea.lean)、[圆盘延拓](OneSided/DiskExtension.lean)和从[欧氏球均值估计](OneSided/BallPoincare.lean)到[内在球](OneSided/IntrinsicMean.lean)的换元。延拓论证只需每段已定义滑移的位移有界。原先的连续性假设可通过 `Transport.bounded_of_continuous` 推出这一点。
+
+下文保留了分步定理和独立路线。分步定理中显式出现的叶几何输入，在上述主定理中由局部条件构造。
 
 ### 从局部导数得到局部乘积
 
@@ -38,14 +82,15 @@ $$
 
 ### 分类部分的证明范围
 
-| 正文 | Lean 已证明 | 仍需给出的输入 |
-|---|---|---|
-| [引理 7.1](OneSided/PathIndependence.lean) | 由扩张性证明两个输运映射在重合点附近相等，再由连通性证明整体相等并得到切片的逆映射公式。 | 整体输运映射、局部叶片和轨迹估计，以及乘积覆盖的构造。 |
-| [命题 7.2](OneSided/PolynomialProduct.lean) | `LiftedProduct.polynomial_of_eq11` 证明 (7.2)、两条投影估计和两个叶距离之和的多项式上界。 | 覆盖空间的乘积结构、短弧投影估计，以及包含局部能量和内半径控制的径向数据。`CoverCharts` 不要求真排斥子。 |
-| [引理 8.1 和命题 8.2](OneSided/ModelSpectrum.lean) | `translation_bound_of_local` 证明局部估计的积分与分段步骤。`model_average_cutoff` 在给定收缩和体积等条件下证明 (8.4)。`model_modulus_of_eq11` 证明支集分离，比较增长率，得到稳定特征值等模。 | `ModelComparison` 接收 (8.2)–(8.5) 和体积伸缩公式。前两个辅助定理分别处理其中一部分。局部分析估计、能量代价、慢方向向量和实际谱的识别仍待构造。 |
-| [§8.4](OneSided/AbelianModel.lean) | 广义特征空间的乘积法则推出导代数位于不稳定空间，再用收缩性与离散性证明格子交换，最后由紧代表集和幂零性证明李代数交换。 | 代数模型、对数映射的恒等式、格子、复化数据和不稳定方向的逆向收缩。 |
+| 步骤 | 已形式化的内容 |
+|---|---|
+| 万有覆盖 | [乘积估计](OneSided/ProductCoverTransfer.lean)、[提升的轨道跟踪](OneSided/ProductCoverFundamental.lean) |
+| 基本群 | [基本群增长](OneSided/FundamentalGrowth.lean)从有限轨道编码推出所有基点的多项式增长 |
+| 仿射实现 | [第一种证明](OneSided/ClassificationReduction.lean)构造仿射作用再匹配轨道，[第二种证明](OneSided/DirectClassification.lean)先匹配平移格子再证明所有覆叠变换仿射 |
+| 稳定谱与交换性 | [谱比较](OneSided/VectorModelClassification.lean)给出等模性和李代数交换性，[仿射商](OneSided/AffineClassification.lean)与[有限覆盖](OneSided/TorusProjection.lean)给出原系统上的结论 |
+| 不依赖两条群论结果的判据 | [虚交换判据](OneSided/SpectrumBridgeCriterion.lean)和[基本群诱导作用判据](OneSided/ProductCoverCriterion.lean) |
 
-[ModelRigidity.lean](OneSided/ModelRigidity.lean) 中的 **`abelian_model_of_eq11`** 串联最后两步。能量比较中的对数增长率来自同一列特征值的模，结论同时给出等模性和 `IsLieAbelian L`。Hammerlindl 分类定理、提升共轭的构造以及下降到环面的自由有限仿射商都未在本工程中形式化。
+论文在第 7 节末引用 Hammerlindl 的分类判据。本工程给出另一条证明路线，具体依赖见[说明](ProofMap.zh.md)。
 
 ### 只证明拓扑传递性
 
@@ -74,9 +119,9 @@ open OneSided
 * [局部图](OneSided/GraphBox.lean) 借助 SmoothDynamics 的稳定图定理产生轨道核内的一致短弧。也可以直接给短弧条件。对完整的正向渐近类 $W^s(x)$，在连接两点的路径 $c$ 上最小化满足 $\operatorname{Lip}(g^n\circ c)\le\theta^n L$ 对所有 $n\ge0$ 成立的 $L$。[紧性](OneSided/OrbitLimits.lean) 保证最小值取到。[叶闭球紧且存在极小线段](OneSided/LeafBalls.lean)。[长度定理](OneSided/LeafVariation.lean) 证明叶内连续曲线的内在总变差与环境总变差相等，叶距离就是最小环境长度。这里用的是 `eVariationOn`，尚未和光滑曲线的弧长积分对接。
 * [局部乘积](OneSided/IntrinsicBoxes.lean) 给出两侧任意小内在叶球的交会及充分小尺度下的唯一性。在至少有两点的紧连通空间上，[每一条稳定叶都有不同于中心的点，并实现任意非负半径](OneSided/StablePartners.lean)。这些结论不使用排斥子、余循环或滑移数据。
 * [反向体积](OneSided/AtlasVolume.lean) 由两个方向的内在距离得到盒子、球的可测性和轨迹收缩，由一步换元上界得到任意次拉回的有限性。[局部体积](OneSided/LocalVolume.lean) 从局部度量与密度比较推出正性、有限性、倍增及可积性。另给截断函数的传输条件及弱 Poincaré 均值估计后，可推出临界直径界。该构造可以用来验证局部能量条件，尚未在光滑叶上构造这些截断函数。
-* [`transitive_of_measured_graphs`](OneSided/MeasuredCharts.lean) 将两侧轨道估计、局部图与固定尺度交会接入 (1.1) 的传递性证明。还需 `MeasuredSlides`，其中包含对每个假想真排斥子的测度、盘族、Jacobian 与分支换元控制、局部投影及首次接触处的 `Transport`。测度所在的空间和动力系统与原系统一致。
+* [`transitive_of_measured_graphs`](OneSided/MeasuredCharts.lean) 将两侧轨道估计、局部图与固定尺度交会接入 (1.1) 的传递性证明。此中间定理显式使用 `MeasuredSlides`，其中包含对每个假想真排斥子的测度、盘族、Jacobian 与分支换元控制、局部投影及首次接触处的 `Transport`。测度所在的空间和动力系统与原系统一致。
 
-**逻辑范围。** [Scope.lean](OneSided/Scope.lean) 证明，在上述轨道、叶和 (1.1) 条件固定后，`Nonempty (MeasuredSlides …)` 等价于所选迭代 $g=f^N$ 的传递性。反向蕴含利用传递系统没有真排斥子，因而按排斥子索引的条件为空。这解释了为何还需要从光滑假设独立构造滑移数据。以下证明不调用这个反向蕴含。
+**逻辑范围。** [Scope.lean](OneSided/Scope.lean) 证明，在上述轨道、叶和 (1.1) 条件固定后，`Nonempty (MeasuredSlides …)` 等价于所选迭代 $g=f^N$ 的传递性。反向蕴含利用传递系统没有真排斥子，因而按排斥子索引的条件为空。[图册构造](OneSided/GraphCriterion.lean) 不调用这一反向蕴含，直接用解析估计证明所需的 `MeasuredSlides` 存在。
 
 ### 如何省去谱分解
 
@@ -131,41 +176,35 @@ $$
 
 该路线证明[共轭算子范数等于畸变](OneSided/Adjoint.lean)，用[双向次指数控制](OneSided/Tempered.lean)构造[适应范数和正测度回归块](OneSided/Adapted.lean)，再[将锥估计转移到周期轨道](OneSided/ShadowCone.lean)。跟踪轨道的周期性与参考轨道回到同一坐标标签保证首尾坐标一致。这一步只构造所需的周期见证，无需假设 `ConeBlocks` 或全谱周期逼近。外部 Oseledets 定理与本项目可测投影接口之间仍需转换，详见 [SOURCES.md](SOURCES.md)。
 
-## 从光滑系统到主定理还缺什么
 
-| 输入 | 待验证的数学内容 |
-|---|---|
-| 分块坐标 | 从光滑 Anosov 分裂构造 `BlockCharts`，验证正反向局部 Lipschitz 界。在适应范数下把水平块与稳定切丛上的导数对应起来，并验证局部等距标架中单步矩阵的连续性。 |
-| 测度与滑移 | 在构造出的叶上给出测度和局部滑移，证明相应的 Jacobian 估计，验证短步延拓、位移连续性与轨道控制。 |
-| 几何分析 | 叶体积与 Jacobian 的坐标实现、截断函数的分支及导数控制、局部度量与密度比较、弱 Poincaré 不等式。 |
+## 复现主定理
 
-## 复现
+建议在 Linux 或 WSL 上从项目根目录运行。需要 elan、Git、Python 3、Bash 和 `sha256sum`。Git 检出依赖时请保留 LF 换行，建议为工具链、缓存与编译产物预留约 20 GiB。
 
-仅检查 (1.1) 路线，使用仓库锁定的 Lean 4.36.0 与依赖，在根目录执行
+使用仓库锁定的 Lean 4.36.0 和依赖清单。首条命令取得依赖。Gromov 工程原用另一版 Lean，需要在依赖的本地副本上应用[兼容修改](compat/README.md)。脚本逐一核对原文件和修改结果的哈希值，允许重复执行。
 
-```sh
+```bash
 lake exe cache get
-lake build OneSided.BlockPowers OneSided.CrossExpansive
-lake env lean -DwarningAsError=true CheckBlockCharts.lean
-lake build OneSided.Direct
-lake env lean -DwarningAsError=true CheckTransitivity.lean
-lake build OneSided.DirectMixing
-lake env lean -DwarningAsError=true CheckDirectMixing.lean
-lake build OneSided.Subexponential
-lake env lean -DwarningAsError=true CheckEq11.lean
-lake env lean -DwarningAsError=true Shear.lean
-```
-
-完整构建、公理审计和内核复核可用以下命令
-
-```sh
-(cd Vendor && sha256sum -c SHA256SUMS)
-lake exe cache get
+python3 compat/prepare_gromov.py
+python3 compat/prepare_gromov.py --check
 lake build
-lake env lean -DwarningAsError=true Audit.lean
-lake env bash replay.sh --vendor
+lake env bash replay.sh
 ```
 
-[Audit.lean](Audit.lean) 检查全部本地模块及所用的三个 SmoothDynamics 模块的声明与公理依赖，并分别遍历局部乘积、保守情形的混合性、直接混合性、多项式乘积、代数模型和周期点路线的证明项。`leanchecker` 逐模块复核，选项 `--vendor` 也会检查随仓库提供的外部模块。公理审计不会自动验证光滑实现的假设。
+只核对主定理和 Gromov 时，在准备好依赖后可运行
 
-许可为 [Apache-2.0](LICENSE)。[Vendor](Vendor/README.md) 记录了所用外部源文件的许可、版本和校验值。
+```bash
+lake build OneSided.ExplicitClassification
+lake env lean -DwarningAsError=true CheckTheoremA.lean
+lake env lean -DwarningAsError=true CheckGromov.lean
+```
+
+[ProofFootprint.lean](ProofFootprint.lean) 从编译结果追踪证明体。含代数重数的流形版本触及 Mathlib 基线外的 552 个模块，其中 62 个来自 Gromov 工程。混合性与基本群增长上界、局部正则性两条证明均未用到 Gromov。
+
+完成构建后，`lake env bash replay.sh --main` 先核对主定理的几种陈述、群论接口、四维例子和证明依赖。[独立公理检查](BoundaryAudit.lean) 从私有声明的类型和完整证明体追踪到基础环境，记录同名重复生成的定理并核对证明项。见[检查结果](verification/boundary.log)。
+
+完整复验包括上述检查、所有 `Check*.lean`、剪切矩阵计算、[公开声明的公理审计](Audit.lean) 和[含私有声明的证明依赖检查](RawAudit.lean)。也可分别执行 `lake env bash replay.sh --tests` 与 `lake env bash replay.sh --kernel`。[ReplayClosure.lean](ReplayClosure.lean) 以 Mathlib 和其依赖为信任起点，按依赖顺序用 Lean 内核重查其余模块，读取含私有证明体的文件。它逐项报告内核略去的 unsafe 或 partial 实现，若略去任何定理则报错。
+
+## 来源及许可
+
+原始项目代码沿用 [Apache-2.0](LICENSE)。第三方源码、版本和许可见[依赖清单](SOURCES.md)、[内置模块](Vendor/README.md)、[Gromov 说明](compat/README.md)。[本地验证记录](verification.txt)只对应本次快照。

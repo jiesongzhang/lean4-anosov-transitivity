@@ -10,19 +10,26 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 240
+    env:
+      LEAN_NUM_THREADS: "2"
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify dependency sources
+      - name: Verify vendored sources
         run: cd Vendor && sha256sum -c SHA256SUMS
       - uses: leanprover/lean-action@v1
         with:
           auto-config: "false"
           use-mathlib-cache: "true"
-          build: "true"
-      - name: Check proof dependencies and replay local modules
+          build: "false"
+      - name: Prepare the pinned polynomial growth theorem
         run: |
-          lake env lean -DwarningAsError=true Audit.lean
-          lake env bash replay.sh
+          lake exe cache get
+          python3 compat/prepare_gromov.py
+          python3 compat/prepare_gromov.py --check
+      - name: Build the classification
+        run: lake build
+      - name: Check the statement, dependencies and kernel replay
+        run: lake env bash replay.sh

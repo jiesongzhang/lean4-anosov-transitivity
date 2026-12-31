@@ -1,0 +1,57 @@
+def OneSided.ManifoldStatement : Prop :=
+∀ {W H M : Type} [inst : NormedAddCommGroup W] [inst_1 : NormedSpace ℝ W] [FiniteDimensional ℝ W]
+  [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ W H} [I.Boundaryless] [inst_5 : TopologicalSpace M] [T2Space M]
+  [inst_7 : ChartedSpace H M] [inst_8 : IsManifold I (↑⊤) M] [CompactSpace M] [ConnectedSpace M]
+  [inst_11 : Bundle.RiemannianBundle fun x => TangentSpace I x]
+  [IsContinuousRiemannianBundle W fun x => TangentSpace I x] (f : Diffeomorph I I M M 2)
+  (S U : (x : M) → Submodule ℝ (TangentSpace I x)),
+  (∀ (x : M), IsCompl (S x) (U x)) →
+    (∀ (x : M), ∀ v ∈ S x, (mfderiv% ⇑f x) v ∈ S (f x)) →
+      (∀ (x : M), ∀ v ∈ U x, (mfderiv% ⇑f x) v ∈ U (f x)) →
+        (∃ C q,
+            0 < C ∧
+              0 < q ∧
+                q < 1 ∧
+                  ∀ (n : ℕ) (x : M),
+                    (∀ v ∈ S x, ‖(mfderiv% (⇑f)^[n] x) v‖ ≤ C * q ^ n * ‖v‖) ∧
+                      ∀ v ∈ U x, ‖v‖ ≤ C * q ^ n * ‖(mfderiv% (⇑f)^[n] x) v‖) →
+          (∀ (x : M), 2 ≤ Module.finrank ℝ ↥(S x)) →
+            Filter.Tendsto
+                (fun n =>
+                  Real.log
+                      (⨆ x,
+                        ‖mfderiv% (⇑f)^[n] x ∘SL (S x).subtypeL‖ *
+                          ‖mfderiv% (⇑f.symm)^[n] ((⇑f)^[n] x) ∘SL (S ((⇑f)^[n] x)).subtypeL‖) /
+                    ↑n)
+                Filter.atTop (nhds 0) →
+              (∀ (O P : Set M), IsOpen O → O.Nonempty → IsOpen P → P.Nonempty → ∃ N, ∀ n ≥ N, ∃ x ∈ O, (⇑f)^[n] x ∈ P) ∧
+                have m := Module.finrank ℝ W;
+                have proj := fun v i => ↑(v i);
+                ∃ Δ x ρ B r T p,
+                  Finite Δ ∧
+                    (∀ (a : Δ) (t : UnitAddTorus (Fin m)), (ρ a) t = t → a = 1) ∧
+                      (∀ (a : Δ), ∃ L, ∀ (v : Fin m → ℝ), (ρ a) (proj v) = proj (L v)) ∧
+                        0 < r ∧
+                          r < 1 ∧
+                            (∀ (z : ℂ),
+                                (Polynomial.map (Int.castRingHom ℂ) (↑B).charpoly).IsRoot z → ‖z‖ = r ∨ 1 < ‖z‖) ∧
+                              (∀ (x : M),
+                                  have χ := Polynomial.map (Int.castRingHom ℂ) (↑B).charpoly;
+                                  (Multiset.filter (fun z => ‖z‖ < 1) χ.roots).card = Module.finrank ℝ ↥(S x) ∧
+                                    (Multiset.filter (fun z => 1 < ‖z‖) χ.roots).card = Module.finrank ℝ ↥(U x)) ∧
+                                (∀ (v : Fin m → ℝ), T (proj v) = proj (((↑B).map ⇑(Int.castRingHom ℝ)).mulVec v)) ∧
+                                  IsCoveringMap p ∧
+                                    Function.Surjective p ∧
+                                      (∀ (x : M), Nat.card { t // p t = x } = Nat.card Δ) ∧
+                                        (∀ (s t : UnitAddTorus (Fin m)), p s = p t ↔ ∃ a, (ρ a) t = s) ∧
+                                          ∀ (t : UnitAddTorus (Fin m)), p (T t) = f (p t)
+OneSided.manifoldTheorem : OneSided.ManifoldStatement
+OneSided.AnosovSplitting.direct_Ks {W H M : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ W H} [MetricSpace M] [ChartedSpace H M] [Bundle.RiemannianBundle fun x => TangentSpace I x]
+  {f : M ≃ₜ M} {S U : (x : M) → Submodule ℝ (TangentSpace I x)} (A : OneSided.AnosovSplitting I f S U) (hf : MDiff ⇑f)
+  (hi : MDiff ⇑f.symm) (n : ℕ) :
+  A.Ks hf hi n =
+    ⨆ x, ‖mfderiv% (⇑f)^[n] x ∘SL (S x).subtypeL‖ * ‖mfderiv% (⇑f.symm)^[n] ((⇑f)^[n] x) ∘SL (S ((⇑f)^[n] x)).subtypeL‖
+'OneSided.AnosovSplitting.backwardNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.AnosovSplitting.direct_equation11_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSided.manifoldTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
